@@ -1648,3 +1648,51 @@ site-search button {
 	font-weight: 500;
 	color: var(--sl-color-gray-3);
 }
+
+/* 모바일 하단 탭바. 50rem은 Starlight가 사이드바를 펼치는 폭 */
+.bottom-nav {
+	position: fixed;
+	inset: auto 0 0;
+	/* 본문 위. 모바일 메뉴는 popover(최상위 레이어)라 열리면 탭바를 덮는다 */
+	z-index: calc(var(--sl-z-index-menu) - 1);
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	padding-bottom: env(safe-area-inset-bottom);
+	border-top: 1px solid var(--sl-color-hairline);
+	background: var(--sl-color-bg-nav);
+}
+.bottom-nav-tab {
+	display: flex;
+	min-height: 56px;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.125rem;
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+	text-decoration: none;
+}
+.bottom-nav-tab svg {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+.bottom-nav-tab[aria-current='page'] {
+	font-weight: 600;
+	color: var(--sl-color-text-accent);
+}
+.bottom-nav-tab:focus-visible {
+	outline: 2px solid var(--sl-color-text-accent);
+	outline-offset: -4px;
+}
+/* 탭바에 가리지 않게 본문 아래 여백 */
+body {
+	padding-bottom: calc(56px + env(safe-area-inset-bottom));
+}
+@media (min-width: 50rem) {
+	.bottom-nav {
+		display: none;
+	}
+	body {
+		padding-bottom: 0;
+	}
+}

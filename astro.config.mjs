@@ -61,6 +61,7 @@ export default defineConfig({
 			components: {
 				PageTitle: './src/components/overrides/PageTitle.astro',
 				MarkdownContent: './src/components/overrides/MarkdownContent.astro',
+				SkipLink: './src/components/overrides/SkipLink.astro',
 			},
 			sidebar: [
 				{ label: '홈', link: '/' },

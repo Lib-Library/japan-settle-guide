@@ -1,4 +1,5 @@
-// 홈: 입국일과 체크 상태로 오늘 카드·이번 주 할 일·지금 시기를 채운다. 마크업은 Home.astro가 미리 그려 둔다.
+// 입국일과 체크 상태로 홈의 오늘 카드·이번 주 할 일(Home.astro)과 시기 흐름(PhaseFlow.astro)을 채운다.
+// 마크업은 각 컴포넌트가 미리 그려 두고, 이 파일은 그 페이지에 있는 부분만 채운다.
 import {
 	addDays,
 	currentPhase,
@@ -15,12 +16,13 @@ import {
 import { getArrival, onArrivalChange } from './arrival.ts';
 import { BADGE } from './calendar.ts';
 import { getProgress, PROGRESS_EVENT } from './checklist.ts';
+import { PHASES } from '../lib/taxonomy.ts';
 
 interface TaskMeta {
 	id: string;
-	title: string;
+	title?: string;
 	phase: string;
-	deadline: string;
+	deadline?: string;
 	due?: Due;
 }
 
@@ -36,12 +38,11 @@ function render() {
 	const done = new Set(Object.keys(progress).filter((id) => progress[id]));
 
 	// 지금 시기: 입국일이 있으면 날짜로, 없으면 다 끝내지 않은 첫 시기
-	const phaseEls = [...document.querySelectorAll<HTMLElement>('[data-home-phase]')];
 	const phase = arrival
 		? currentPhase(arrival, today)
-		: (phaseEls.map((li) => li.dataset.homePhase!).find((p) => tasks.some((t) => t.phase === p && !done.has(t.id))) ??
+		: (PHASES.map((p) => p.id as string).find((p) => tasks.some((t) => t.phase === p && !done.has(t.id))) ??
 			'pre-arrival');
-	phaseEls.forEach((li) => {
+	document.querySelectorAll<HTMLElement>('[data-home-phase]').forEach((li) => {
 		const here = li.dataset.homePhase === phase;
 		li.classList.toggle('is-current', here);
 		$('.home-here', li).hidden = !here;
@@ -50,7 +51,9 @@ function render() {
 			arrival && days ? `${formatKo(addDays(arrival, days), today)}까지 권장` : '';
 	});
 
-	$('[data-home-today]').classList.toggle('is-set', Boolean(arrival));
+	const todayCard = document.querySelector('[data-home-today]');
+	if (!todayCard) return;
+	todayCard.classList.toggle('is-set', Boolean(arrival));
 	document.querySelectorAll<HTMLElement>('[data-today-phase]').forEach((el) => {
 		el.hidden = !arrival || el.dataset.todayPhase !== phase;
 	});

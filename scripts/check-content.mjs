@@ -39,13 +39,14 @@ for await (const file of walk(ROOT)) {
 		}
 	});
 
-	const fm = text.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+	const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
 	const date = fm.match(/^lastVerified:\s*(\S+)/m)?.[1];
 	if (date) {
 		const days = Math.floor((now - new Date(date).getTime()) / 86_400_000);
 		if (days > STALE_DAYS) stale.push(`${rel}  (${date}, ${days}일 전)`);
 	}
-	if (rel.startsWith('docs/topics/') && !/^sources:/m.test(fm)) noSources.push(rel);
+	const posix = rel.replaceAll('\\', '/'); // Windows에서도 같은 경로 형식으로 비교
+	if (posix.startsWith('docs/topics/') && !posix.endsWith('/index.mdx') && !/^sources:/m.test(fm)) noSources.push(rel);
 }
 
 const section = (title, items) => {

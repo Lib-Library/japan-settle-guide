@@ -1,0 +1,36 @@
+---
+// 모바일 하단 탭바. 데스크톱(50rem 이상, Starlight 사이드바가 보이는 폭)에서는 숨긴다.
+const path = Astro.url.pathname;
+const TABS = [
+	{ href: '/', label: '홈', match: (p: string) => p === '/', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z' },
+	{ href: '/my/', label: '내 일정', match: (p: string) => p.startsWith('/my/'), icon: 'M4 6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14H4zM4 10h16M8 3v4M16 3v4' },
+	{
+		href: '/timeline/',
+		label: '체크리스트',
+		match: (p: string) => p.startsWith('/timeline/') || p.startsWith('/tasks/'),
+		icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2',
+	},
+	{
+		href: '/topics/',
+		label: '가이드',
+		match: (p: string) => p.startsWith('/topics/') || p.startsWith('/glossary/'),
+		icon: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7',
+	},
+];
+---
+
+<nav class="bottom-nav" aria-label="주요 메뉴" data-pagefind-ignore>
+	{
+		TABS.map((t) => {
+			const here = t.match(path);
+			return (
+				<a class="bottom-nav-tab" href={t.href} aria-current={here ? 'page' : undefined}>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d={t.icon} />
+					</svg>
+					<span>{t.label}</span>
+				</a>
+			);
+		})
+	}
+</nav>

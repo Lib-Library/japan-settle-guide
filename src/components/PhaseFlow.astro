@@ -1,0 +1,51 @@
+---
+// 시기별 체크리스트 목록(/timeline/): 세로 시기 흐름 + 진행 상황 초기화.
+// 지금 시기 표시와 권장 날짜는 브라우저에서 채운다 (src/scripts/home.ts).
+import { getCollection } from 'astro:content';
+import ProgressBar from './ProgressBar.astro';
+import { PHASES } from '../lib/taxonomy';
+
+const tasks = (await getCollection('tasks')).sort((a, b) => a.data.order - b.data.order);
+const json = JSON.stringify(tasks.map((t) => ({ id: t.id, phase: t.data.phase }))).replace(/</g, '\\u003c');
+const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map((t) => t.id);
+---
+
+<div class="home not-content">
+	<section class="home-card" aria-label="시기">
+		<ol class="home-flow">
+			{
+				PHASES.map((p) => {
+					const ids = idsOf(p.id);
+					return (
+						<li class="home-phase" data-home-phase={p.id}>
+							<span class="home-phase-dot" aria-hidden="true" />
+							<a class="home-phase-link" href={p.href}>
+								<span class="home-phase-head">
+									<span class="home-phase-label">{p.label}</span>
+									<span class="home-here" hidden>
+										지금 여기
+									</span>
+								</span>
+								{ids.length > 0 ? <ProgressBar ids={ids} label="완료" /> : <span class="phase-soon">준비 중</span>}
+								<span class="home-phase-when" data-phase-when />
+							</a>
+						</li>
+					);
+				})
+			}
+		</ol>
+		<div class="home-flow-foot">
+			<button type="button" class="reset-btn" data-progress-reset>진행 상황 초기화</button>
+			<p class="task-hint">체크한 내용은 서버로 전송되지 않고 지금 쓰는 브라우저에만 저장됩니다.</p>
+		</div>
+	</section>
+</div>
+
+<script type="application/json" id="jsg-home-data" set:html={json} />
+
+<script>
+	import { initChecklist } from '../scripts/checklist';
+	import { initHome } from '../scripts/home';
+	initChecklist();
+	initHome();
+</script>
