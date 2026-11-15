@@ -1,0 +1,58 @@
+---
+// 용어집 카드: 한 주제의 카드 격자(원어·독음·뜻·관련 할 일). 데이터는 src/content/glossary.yaml.
+// 주제 제목(##)은 glossary.mdx에 둔다. Starlight 목차는 마크다운 제목만 읽기 때문이다.
+import { getCollection, getEntry } from 'astro:content';
+import { topicOf, type TopicId } from '../lib/taxonomy';
+import raw from '../content/glossary.yaml?raw';
+
+interface Props {
+	topic: TopicId;
+}
+const { topic } = Astro.props;
+
+// getCollection은 id(원어) 유니코드 순으로 주므로, YAML에 적은 순서(관련 용어끼리 붙여 둔 순서)로 되돌린다
+// ponytail: 원문 위치로 정렬. 키 형식은 check-glossary.mjs가 보장한다
+const text = raw.replace(/\r\n/g, '\n');
+const pos = (id: string) => text.indexOf(`\n${id}:\n`);
+const terms = (await getCollection('glossary', (x) => x.data.topic === topic)).sort((a, b) => pos(a.id) - pos(b.id));
+if (terms.length === 0) throw new Error(`용어집 ${topic}: 용어가 없습니다 (glossary.yaml을 읽지 못했거나 주제 id가 틀림)`);
+
+const cards = await Promise.all(
+	terms.map(async (x) => ({
+		...x,
+		tasks: await Promise.all(
+			x.data.tasks.map(async (ref) => {
+				// 없는 할 일은 Astro가 경고만 하고 넘어가므로 여기서 빌드를 멈춘다
+				const task = await getEntry(ref);
+				if (!task) throw new Error(`용어집 ${x.id}: 없는 할 일 ${ref.id}`);
+				return task;
+			}),
+		),
+	})),
+);
+const label = topicOf(topic)?.label ?? topic;
+---
+
+<p class="glossary-topic-link"><a href={`/topics/${topic}/`}>{label} 가이드 보기</a></p>
+<ul class="glossary-grid not-content">
+	{
+		cards.map((x) => (
+			<li class="home-card glossary-card">
+				<p class="glossary-ja" lang="ja">
+					{x.id}
+				</p>
+				<p class="glossary-reading">{x.data.r}</p>
+				<p class="glossary-meaning">{x.data.meaning}</p>
+				{x.tasks.length > 0 && (
+					<ul class="glossary-tasks">
+						{x.tasks.map((k) => (
+							<li>
+								<a href={`/tasks/${k.id}/`}>→ {k.data.title}</a>
+							</li>
+						))}
+					</ul>
+				)}
+			</li>
+		))
+	}
+</ul>

@@ -1,0 +1,467 @@
+# 용어집 카드 데이터. 키 = 원어(중복 금지), 순서 = 화면 순서. 새 용어는 알맞은 주제 위치에 추가
+
+在留資格:
+  r: "자이류시카쿠"
+  meaning: "재류자격. 일본에서 할 수 있는 활동의 종류"
+  topic: pre-arrival
+  tasks: [coe-visa]
+在留資格認定証明書:
+  r: "자이류시카쿠 닌테이 쇼메이쇼"
+  meaning: "재류자격인정증명서(COE). 회사가 신청하며 받은 날부터 3개월 안에 입국"
+  topic: pre-arrival
+  tasks: [coe-visa]
+査証:
+  r: "사쇼"
+  meaning: "비자. 한국의 일본 공관에서 받음"
+  topic: pre-arrival
+  tasks: [coe-visa]
+上陸許可:
+  r: "조리쿠 교카"
+  meaning: "상륙허가. 입국 심사 때 여권에 찍는 허가"
+  topic: pre-arrival
+  tasks: [zairyu-card-kuko]
+在留カード:
+  r: "자이류 카도"
+  meaning: "재류카드. 중장기 체류자의 신분증, 항상 휴대"
+  topic: pre-arrival
+  tasks: [zairyu-card-kuko, tennyu-todoke]
+携帯品・別送品申告書:
+  r: "게이타이힌·벳소힌 신코쿠쇼"
+  meaning: "휴대품·별송품 신고서. 이삿짐을 따로 보냈다면 입국 때 2통 제출"
+  topic: pre-arrival
+  tasks: [bessouhin-shinkoku]
+別送品:
+  r: "벳소힌"
+  meaning: "별송품. 따로 부친 짐"
+  topic: pre-arrival
+  tasks: [bessouhin-shinkoku]
+市区町村役所:
+  r: "시쿠초손 야쿠쇼"
+  meaning: "시·구·정·촌 사무소(관공서)"
+  topic: registration
+  tasks: []
+転入届:
+  r: "덴뉴토도케"
+  meaning: "전입신고. 살 곳을 정한 날부터 14일 이내"
+  topic: registration
+  tasks: [tennyu-todoke]
+住居地の届出:
+  r: "주쿄치노 토도케데"
+  meaning: "주거지 신고. 전입신고 때 함께 처리됨"
+  topic: registration
+  tasks: [tennyu-todoke]
+転出届:
+  r: "덴슈쓰토도케"
+  meaning: "전출신고. 다른 시·구·정·촌이나 해외로 이사할 때"
+  topic: registration
+  tasks: [kikoku-nihon-tetsuzuki]
+転出証明書:
+  r: "덴슈쓰 쇼메이쇼"
+  meaning: "전출증명서. 전출신고 때 받아 새 주소지 전입신고에 제출"
+  topic: registration
+  tasks: []
+転居届:
+  r: "덴쿄토도케"
+  meaning: "전거신고. 같은 시·구·정·촌 안에서 이사할 때"
+  topic: registration
+  tasks: []
+住民票:
+  r: "주민효"
+  meaning: "주민표(한국의 주민등록에 해당)"
+  topic: registration
+  tasks: [tennyu-todoke]
+住民票の写し:
+  r: "주민효노 우쓰시"
+  meaning: "주민표 사본(등본)"
+  topic: registration
+  tasks: []
+マイナンバー:
+  r: "마이난바"
+  meaning: "마이넘버. 12자리 개인번호"
+  topic: registration
+  tasks: [mynumber-tsuchisho]
+個人番号通知書:
+  r: "고진방고 쓰치쇼"
+  meaning: "개인번호 통지서. 신분증으로는 쓸 수 없음"
+  topic: registration
+  tasks: [mynumber-tsuchisho]
+簡易書留:
+  r: "간이카키토메"
+  meaning: "간이등기 우편"
+  topic: registration
+  tasks: []
+不動産屋:
+  r: "후도산야"
+  meaning: "부동산 중개소"
+  topic: housing
+  tasks: [chintai-keiyaku]
+内見:
+  r: "나이켄"
+  meaning: "방 직접 보기(내견)"
+  topic: housing
+  tasks: [chintai-keiyaku]
+賃貸契約:
+  r: "진타이 게이야쿠"
+  meaning: "임대 계약"
+  topic: housing
+  tasks: [chintai-keiyaku]
+重要事項説明:
+  r: "주요지코 세쓰메이"
+  meaning: "중요사항 설명. 계약 전 중개소가 하는 설명"
+  topic: housing
+  tasks: [chintai-keiyaku]
+初期費用:
+  r: "쇼키 히요"
+  meaning: "초기비용. 계약할 때 한 번에 내는 돈"
+  topic: housing
+  tasks: []
+敷金:
+  r: "시키킨"
+  meaning: "보증금. 퇴거 때 정산 후 반환"
+  topic: housing
+  tasks: [nyukyo-jotai-kakunin]
+保証金:
+  r: "호쇼킨"
+  meaning: "보증금(지역에 따른 다른 이름)"
+  topic: housing
+  tasks: []
+礼金:
+  r: "레이킨"
+  meaning: "사례금. 집주인에게 주며 돌려받지 못함"
+  topic: housing
+  tasks: []
+敷引き:
+  r: "시키비키"
+  meaning: "시키킨에서 돌려주지 않을 금액을 미리 정하는 방식"
+  topic: housing
+  tasks: [chintai-keiyaku]
+仲介手数料:
+  r: "주카이 데스료"
+  meaning: "중개수수료"
+  topic: housing
+  tasks: []
+管理費:
+  r: "간리히"
+  meaning: "관리비"
+  topic: housing
+  tasks: []
+共益費:
+  r: "교에키히"
+  meaning: "공익비"
+  topic: housing
+  tasks: []
+火災保険:
+  r: "가사이 호켄"
+  meaning: "화재보험(손해보험)"
+  topic: housing
+  tasks: []
+家賃:
+  r: "야친"
+  meaning: "집세"
+  topic: housing
+  tasks: [chintai-keiyaku]
+保証料:
+  r: "호쇼료"
+  meaning: "보증회사에 내는 보증료"
+  topic: housing
+  tasks: []
+鍵交換:
+  r: "가기 고칸"
+  meaning: "입주할 때 하는 열쇠 교체"
+  topic: housing
+  tasks: []
+消毒料:
+  r: "쇼도쿠료"
+  meaning: "실내 소독·항균 비용"
+  topic: housing
+  tasks: []
+クリーニング費:
+  r: "구리닌구히"
+  meaning: "퇴거 청소비"
+  topic: housing
+  tasks: []
+24時間サポート:
+  r: "니주요지칸 사포토"
+  meaning: "24시간 생활 지원 서비스"
+  topic: housing
+  tasks: []
+家賃債務保証会社:
+  r: "야친 사이무 호쇼 가이샤"
+  meaning: "집세 채무 보증회사. 보험이 아님"
+  topic: housing
+  tasks: [chintai-keiyaku]
+連帯保証人:
+  r: "렌타이 호쇼닌"
+  meaning: "연대보증인"
+  topic: housing
+  tasks: [chintai-keiyaku]
+申込金:
+  r: "모시코미킨"
+  meaning: "입주 신청금"
+  topic: housing
+  tasks: [chintai-keiyaku]
+更新料:
+  r: "고신료"
+  meaning: "계약 갱신료"
+  topic: housing
+  tasks: []
+普通借家契約:
+  r: "후쓰 샤쿠야 게이야쿠"
+  meaning: "보통 임대차 계약. 원칙적으로 갱신됨"
+  topic: housing
+  tasks: []
+定期借家契約:
+  r: "데이키 샤쿠야 게이야쿠"
+  meaning: "정기 임대차 계약. 기간이 끝나면 종료"
+  topic: housing
+  tasks: []
+原状回復:
+  r: "겐조 가이후쿠"
+  meaning: "원상회복. 세입자가 망가뜨린 부분을 고치는 것"
+  topic: housing
+  tasks: [nyukyo-jotai-kakunin]
+現状確認:
+  r: "겐조 가쿠닌"
+  meaning: "입주 때 방 상태 확인"
+  topic: housing
+  tasks: [nyukyo-jotai-kakunin]
+社宅:
+  r: "샤타쿠"
+  meaning: "사택"
+  topic: housing
+  tasks: [shataku-kakunin]
+借上社宅:
+  r: "가리아게 샤타쿠"
+  meaning: "차상 사택. 회사가 빌려 직원에게 빌려주는 집"
+  topic: housing
+  tasks: [shataku-kakunin]
+寮:
+  r: "료"
+  meaning: "기숙사"
+  topic: housing
+  tasks: [shataku-kakunin]
+住宅手当:
+  r: "주타쿠 데아테"
+  meaning: "주택 수당"
+  topic: housing
+  tasks: [shataku-kakunin]
+銀行口座:
+  r: "긴코코자"
+  meaning: "은행 계좌"
+  topic: finance
+  tasks: [ginko-koza]
+印鑑:
+  r: "인칸"
+  meaning: "도장"
+  topic: finance
+  tasks: [ginko-koza]
+口座振替:
+  r: "고자 후리카에"
+  meaning: "계좌 자동이체"
+  topic: finance
+  tasks: []
+海外送金:
+  r: "가이가이 소킨"
+  meaning: "해외 송금. 마이넘버 신고 필요"
+  topic: finance
+  tasks: [kaigai-soukin]
+資金移動業者:
+  r: "시킨 이도 교샤"
+  meaning: "자금이동업자(금융청 등록 송금 회사)"
+  topic: finance
+  tasks: [kaigai-soukin]
+ヤミ金融:
+  r: "야미 긴유"
+  meaning: "불법 대부업"
+  topic: finance
+  tasks: []
+携帯電話:
+  r: "게이타이 덴와"
+  meaning: "휴대폰"
+  topic: living
+  tasks: [keitai-keiyaku]
+電気:
+  r: "덴키"
+  meaning: "전기"
+  topic: living
+  tasks: [denki-gas-suido]
+ガス:
+  r: "가스"
+  meaning: "가스"
+  topic: living
+  tasks: [denki-gas-suido]
+水道:
+  r: "스이도"
+  meaning: "수도"
+  topic: living
+  tasks: [denki-gas-suido]
+プロバイダ:
+  r: "프로바이다"
+  meaning: "인터넷 프로바이더"
+  topic: living
+  tasks: [internet-kaisen]
+インターネット回線:
+  r: "인타넷토 가이센"
+  meaning: "인터넷 회선"
+  topic: living
+  tasks: [internet-kaisen]
+ごみの分別:
+  r: "고미노 분베쓰"
+  meaning: "쓰레기 분리"
+  topic: living
+  tasks: [gomi-bunbetsu]
+可燃ごみ:
+  r: "가넨고미"
+  meaning: "타는 쓰레기"
+  topic: living
+  tasks: [gomi-bunbetsu]
+不燃ごみ:
+  r: "후넨고미"
+  meaning: "안 타는 쓰레기"
+  topic: living
+  tasks: [gomi-bunbetsu]
+粗大ごみ:
+  r: "소다이고미"
+  meaning: "대형 쓰레기"
+  topic: living
+  tasks: [gomi-bunbetsu]
+健康保険:
+  r: "겐코호켄"
+  meaning: "건강보험(회사)"
+  topic: insurance-tax
+  tasks: [shakai-hoken-kanyu]
+国民健康保険:
+  r: "고쿠민 겐코호켄"
+  meaning: "국민건강보험(시·구·정·촌)"
+  topic: insurance-tax
+  tasks: [shakai-hoken-kanyu]
+厚生年金:
+  r: "고세이넨킨"
+  meaning: "후생연금"
+  topic: insurance-tax
+  tasks: [shakai-hoken-kanyu]
+基礎年金番号:
+  r: "기소넨킨방고"
+  meaning: "기초연금번호"
+  topic: insurance-tax
+  tasks: [shakai-hoken-kanyu]
+雇用保険:
+  r: "고요호켄"
+  meaning: "고용보험"
+  topic: insurance-tax
+  tasks: [koyo-hoken-kakunin]
+マイナ保険証:
+  r: "마이나 호켄쇼"
+  meaning: "건강보험증으로 등록한 마이넘버카드"
+  topic: insurance-tax
+  tasks: [shakai-hoken-kanyu, byoin-sagashi]
+資格確認書:
+  r: "시카쿠카쿠닌쇼"
+  meaning: "자격확인서. 마이나 호켄쇼가 없는 사람용"
+  topic: insurance-tax
+  tasks: [shakai-hoken-kanyu]
+療養費:
+  r: "료요히"
+  meaning: "요양비. 보험증 없이 전액 낸 진료비를 나중에 돌려받는 것"
+  topic: insurance-tax
+  tasks: [shakai-hoken-kanyu]
+所得税:
+  r: "쇼토쿠제이"
+  meaning: "소득세"
+  topic: insurance-tax
+  tasks: []
+住民税:
+  r: "주민제이"
+  meaning: "주민세. 일본에 온 다음 해 6월부터 급여 공제"
+  topic: insurance-tax
+  tasks: [jumin-zei]
+扶養控除等申告書:
+  r: "후요코조토 신코쿠쇼"
+  meaning: "부양공제 등 신고서. 부양가족이 없어도 제출"
+  topic: insurance-tax
+  tasks: [fuyou-kojo-shinkokusho]
+年末調整:
+  r: "넨마쓰 초세이"
+  meaning: "연말정산"
+  topic: insurance-tax
+  tasks: [nenmatsu-chosei]
+源泉徴収票:
+  r: "겐센 조슈효"
+  meaning: "원천징수표"
+  topic: insurance-tax
+  tasks: [nenmatsu-chosei]
+確定申告:
+  r: "가쿠테이 신코쿠"
+  meaning: "확정신고"
+  topic: insurance-tax
+  tasks: [kakutei-shinkoku]
+非永住者:
+  r: "히에이주샤"
+  meaning: "비영주자. 일본 거주 5년 이하 외국인 등의 과세 구분"
+  topic: insurance-tax
+  tasks: []
+ふるさと納税:
+  r: "후루사토노제이"
+  meaning: "후루사토노제(지자체 기부 제도)"
+  topic: insurance-tax
+  tasks: []
+納税管理人:
+  r: "노제이 간리닌"
+  meaning: "납세관리인. 출국 후 세금 처리를 맡는 사람"
+  topic: insurance-tax
+  tasks: [kikoku-nihon-tetsuzuki, jumin-zei]
+診療所:
+  r: "신료조"
+  meaning: "진료소(클리닉)"
+  topic: health-safety
+  tasks: [byoin-sagashi]
+紹介状:
+  r: "쇼카이조"
+  meaning: "소개장. 큰 병원에 갈 때 클리닉에서 받음"
+  topic: health-safety
+  tasks: [byoin-sagashi]
+防災:
+  r: "보사이"
+  meaning: "방재(재난 대비)"
+  topic: health-safety
+  tasks: [bousai-junbi]
+避難場所:
+  r: "히난바쇼"
+  meaning: "대피 장소"
+  topic: health-safety
+  tasks: [bousai-junbi]
+避難所:
+  r: "히난조"
+  meaning: "대피소"
+  topic: health-safety
+  tasks: [bousai-junbi]
+在外国民登録:
+  r: "자이가이 고쿠민 도로쿠"
+  meaning: "재외국민등록"
+  topic: korea
+  tasks: [zaigai-kokumin-toroku]
+脱退一時金:
+  r: "닷타이 이치지킨"
+  meaning: "탈퇴일시금. 귀국 후 일본 연금 일부를 돌려받는 제도"
+  topic: korea
+  tasks: [dattai-ichijikin]
+外免切替:
+  r: "가이멘 기리카에"
+  meaning: "외국 면허를 일본 면허로 전환"
+  topic: transport
+  tasks: [menkyo-kirikae]
+通勤手当:
+  r: "쓰킨 데아테"
+  meaning: "통근수당"
+  topic: transport
+  tasks: [tsukin-teate]
+自転車:
+  r: "지텐샤"
+  meaning: "자전거"
+  topic: transport
+  tasks: [jitensha-rule]
+青切符:
+  r: "아오킷푸"
+  meaning: "청색 딱지(교통 반칙 통고)"
+  topic: transport
+  tasks: [jitensha-rule]

@@ -1,11 +1,15 @@
 ---
 // 홈: 오늘 카드(가장 급한 마감) · 이번 주 할 일. 시기 흐름은 /timeline/(PhaseFlow), 주제·도구는 /topics/(TopicGuide).
 // 입국일·체크에 따라 달라지는 부분은 브라우저에서 채운다 (src/scripts/home.ts).
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import ArrivalInput from './ArrivalInput.astro';
 import ProgressBar from './ProgressBar.astro';
 import TopicIcon from './TopicIcon.astro';
 import { PHASES } from '../lib/taxonomy';
+
+// 용어집 카드: 예시 용어 하나를 크게 (첫 주에 마주치는 서류 이름)
+const glossaryCount = (await getCollection('glossary')).length;
+const sampleTerm = (await getEntry('glossary', '転入届'))!;
 
 const tasks = (await getCollection('tasks')).sort((a, b) => a.data.order - b.data.order);
 const json = JSON.stringify(
@@ -71,6 +75,11 @@ const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map
 		<a class="home-card home-tool" href="/topics/">
 			<span class="topic-icon topic-icon-md" aria-hidden="true">📚</span>
 			주제별 가이드
+		</a>
+		<a class="home-card home-tool home-glossary" href="/glossary/">
+			<span class="home-glossary-ja" lang="ja">{sampleTerm.id}</span>
+			<span class="home-glossary-reading">{sampleTerm.data.r} · {sampleTerm.data.meaning.split(".")[0]}</span>
+			<span class="home-glossary-label">일본어 용어집 <span class="home-topic-count">용어 {glossaryCount}개</span></span>
 		</a>
 	</div>
 </div>

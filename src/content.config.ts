@@ -1,6 +1,6 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { z } from 'astro/zod';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 import { docsLoader } from '@astrojs/starlight/loaders';
 import { docsSchema } from '@astrojs/starlight/schema';
 import { PHASE_IDS, TOPIC_IDS } from './lib/taxonomy';
@@ -66,6 +66,17 @@ export const collections = {
 			sources: z.array(source).min(1, '공식 출처를 최소 1개 이상 적어야 합니다.'),
 			lastVerified: z.coerce.date(),
 			needsExpert: z.boolean().default(false),
+		}),
+	}),
+
+	// 용어집 카드. 키(id)가 원어. 관련 할 일 id가 틀리면 빌드가 실패한다.
+	glossary: defineCollection({
+		loader: file('src/content/glossary.yaml'),
+		schema: z.object({
+			r: z.string().min(1),
+			meaning: z.string().min(1),
+			topic: z.enum(TOPIC_IDS),
+			tasks: z.array(reference('tasks')).max(3).default([]),
 		}),
 	}),
 };
