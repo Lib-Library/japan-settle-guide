@@ -1707,14 +1707,41 @@ body {
 }
 
 /* 용어집 카드 (GlossaryCards.astro): 원어 하나만 크게, 나머지는 조용하게 */
-.glossary-topic-link {
-	margin-top: 0.25rem;
+/* 카테고리 페이지 위 링크 두 개 */
+.glossary-nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
 	font-size: var(--sl-text-sm);
+}
+/* 용어집 첫 페이지의 카테고리 카드 */
+.glossary-topic-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	height: 100%;
+	box-sizing: border-box;
+	color: var(--sl-color-white);
+	text-decoration: none;
+}
+.glossary-topic-card:hover {
+	border-color: var(--sl-color-gray-4);
+}
+.glossary-topic-name {
+	font-weight: 600;
+}
+.glossary-topic-sample {
+	font-size: var(--sl-text-lg);
+	color: var(--sl-color-gray-3);
+}
+.glossary-topic-term {
+	white-space: nowrap;
 }
 .glossary-grid {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-	align-items: start;
+	grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+	align-items: stretch; /* 한 줄의 카드 높이를 맞춘다 */
 	gap: 0.75rem;
 	margin: 1rem 0 0;
 	padding: 0;
@@ -1742,10 +1769,10 @@ body {
 	color: var(--sl-color-gray-3);
 }
 .glossary-card .glossary-meaning {
-	margin-top: 0.25rem;
+	margin: 0.25rem 0 0.5rem;
 }
 .glossary-tasks {
-	margin: 0.5rem 0 0;
+	margin: auto 0 0; /* 할 일 링크는 카드 바닥에 붙여 구분선 높이를 맞춘다 */
 	padding: 0.5rem 0 0;
 	border-top: 1px solid var(--sl-color-hairline);
 	list-style: none;
@@ -1779,4 +1806,10 @@ body {
 	align-items: baseline;
 	gap: 0.5rem;
 	margin-top: 0.5rem;
+}
+/* 데스크톱: 모든 줄을 가장 큰 카드 높이에 맞춰 카드 크기를 하나로. 1열인 모바일은 빈칸만 늘어서 제외 */
+@media (min-width: 50rem) {
+	.glossary-grid {
+		grid-auto-rows: 1fr;
+	}
 }

@@ -15,7 +15,7 @@
 
 - `src/content/tasks/*.md` — 체크리스트 항목(37개). 스키마는 `src/content.config.ts`
 - `src/content/docs/` — 홈, `timeline/`(시기 5개), `topics/`(주제 9개), `glossary.mdx`, `about.md`. 모든 페이지에 `lastVerified` 필수
-- `src/content/glossary.yaml` — 용어집 카드 데이터(키 = 원어). 화면은 `GlossaryCards.astro`, 중복 키·없는 할 일 id는 `scripts/check-glossary.mjs`가 잡는다 (로더는 경고만 하고 이전 데이터가 남을 수 있어서)
+- `src/content/glossary.yaml` — 용어집 카드 데이터(키 = 원어). 목록은 `glossary.mdx`(`GlossaryIndex`), 카테고리 페이지는 `src/pages/glossary/[topic].astro`(`GlossaryCards`, 정렬은 `src/lib/glossary.ts`), 중복 키·없는 할 일 id는 `scripts/check-glossary.mjs`가 잡는다 (로더는 경고만 하고 이전 데이터가 남을 수 있어서)
 - `src/lib/taxonomy.ts` — PHASES/TOPICS 단일 출처. 새 시기·주제는 여기에 추가 (`work`, `family` 주제는 정의만 있고 항목 없음)
 - `src/components/` — Home(홈: 오늘·이번 주)/PhaseFlow(`/timeline/`)/TopicGuide(`/topics/`)/BottomNav(모바일 하단 탭바, `overrides/SkipLink.astro`로 body에 붙임)/TaskRow(체크리스트 한 줄, 내 일정과 같은 마크업. 주제 페이지는 `readonly` 링크 목록)/TaskList/Rows·Row·Stat·TopicTasks(주제 페이지 구성 요소, CONTRIBUTING.md 참고)/ProgressBar/Sources/Ja/ExpertNote/VerifyText, `overrides/`는 Starlight 컴포넌트 교체
 - `src/plugins/remark-verify.mjs` — 본문 `[확인 필요]` → 노란 배지 (`astro.config.mjs`에서 unified 처리기로 등록)

@@ -1,0 +1,29 @@
+---
+// 용어집 첫 페이지의 카테고리 목록: 주제 이름·용어 개수·대표 원어 3개. 누르면 /glossary/<주제>/.
+import { glossaryTopics } from '../lib/glossary';
+
+const sections = await glossaryTopics();
+---
+
+<ul class="glossary-grid not-content">
+	{
+		sections.map(({ topic, terms }) => (
+			<li>
+				<a class="home-card glossary-topic-card" href={`/glossary/${topic.id}/`}>
+					<span class="glossary-topic-name">
+						{topic.label} <span class="home-topic-count">{terms.length}개</span>
+					</span>
+					<span class="glossary-topic-sample" lang="ja">
+						{/* 용어 안에서는 줄을 바꾸지 않고 용어 사이에서만 */}
+						{terms.slice(0, 3).map((x, i) => (
+							<>
+								{i > 0 && '・'}
+								<span class="glossary-topic-term">{x.id}</span>
+							</>
+						))}
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
