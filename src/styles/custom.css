@@ -439,6 +439,10 @@ site-search button {
 	text-decoration: underline;
 	cursor: pointer;
 }
+/* display를 주면 hidden 속성이 무시되므로 다시 숨긴다 (입국일이 없을 때의 "입국일 지우기") */
+.arrival-link[hidden] {
+	display: none;
+}
 .arrival-error {
 	margin: 0.5rem 0 0;
 	color: var(--c-mark-fg);
@@ -968,6 +972,9 @@ site-search button {
 	gap: 0.25rem;
 	padding-top: 1rem;
 	border-top: 1px solid var(--sl-color-hairline);
+}
+.home-urgent[hidden] {
+	display: none;
 }
 .home-urgent p {
 	margin: 0;
@@ -1812,4 +1819,39 @@ body {
 	.glossary-grid {
 		grid-auto-rows: 1fr;
 	}
+}
+
+/* 입국일 지우기 선택지 (ArrivalInput): 입국일만 / 체크 기록도 모두 */
+.arrival-confirm {
+	margin-top: 0.75rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-lg);
+}
+.arrival-confirm[hidden] {
+	display: none;
+}
+.arrival-confirm-title {
+	margin: 0 0 0.5rem;
+	font-weight: 600;
+}
+.arrival-confirm .arrival-hint {
+	margin: 0.5rem 0 0;
+}
+/* 되돌릴 수 없는 쪽만 위험 색 */
+.reset-btn.is-danger {
+	border-color: var(--c-danger-fg);
+	color: var(--c-danger-fg);
+}
+.reset-btn.is-danger:hover {
+	background: var(--c-danger-bg);
+	color: var(--c-danger-fg);
+}
+.arrival-done:empty {
+	display: none;
+}
+.arrival-done {
+	margin: 0.5rem 0 0;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-2);
 }

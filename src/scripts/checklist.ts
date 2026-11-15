@@ -61,6 +61,13 @@ function render() {
 	document.dispatchEvent(new CustomEvent(PROGRESS_EVENT));
 }
 
+/** 체크 표시·준비물 체크를 모두 지운다 (진행 상황 초기화, 입국일과 함께 지우기) */
+export function resetProgress() {
+	progress = {};
+	save(progress);
+	render();
+}
+
 let initialized = false;
 
 export function initChecklist() {
@@ -83,9 +90,7 @@ export function initChecklist() {
 		const btn = (e.target as HTMLElement).closest('[data-progress-reset]');
 		if (!btn) return;
 		if (!confirm('모든 체크 표시를 지울까요? 되돌릴 수 없습니다.')) return;
-		progress = {};
-		save(progress);
-		render();
+		resetProgress();
 	});
 
 	// 다른 탭에서 체크한 내용도 반영
