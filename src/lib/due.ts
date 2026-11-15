@@ -19,10 +19,14 @@ export interface PlanItem {
 	id: string;
 	date: string | null;
 	kind: PlanKind;
+	/** 입국 전 시기 항목. 입국일이 지나면 '지난 기한'이 아니라 '했는지 확인'으로 보여 준다 */
+	preArrival?: true;
 }
 
 export interface Schedule {
 	overdue: PlanItem[];
+	/** 입국일이 지났는데 안 끝낸 입국 전 항목 */
+	preArrival: PlanItem[];
 	thisWeek: PlanItem[];
 	upcoming: PlanItem[];
 	undated: PlanItem[];
@@ -93,6 +97,14 @@ export function dueDate(due: Exclude<Due, { kind: 'none' }>, arrival: string): s
 }
 
 export function planItem(task: PlanTask, arrival: string): PlanItem {
+	const item = basePlanItem(task, arrival);
+	return task.phase === 'pre-arrival' ? { ...item, preArrival: true } : item;
+}
+
+/** 입국일이 지난 입국 전 항목: 연체가 아니라 했는지 확인할 일 (출국 후에도 할 수 있는지는 항목의 deadline 문장이 알려 준다) */
+export const isPastPreArrival = (it: PlanItem, today: string) => Boolean(it.preArrival && it.date && it.date < today);
+
+function basePlanItem(task: PlanTask, arrival: string): PlanItem {
 	if (task.due?.kind === 'none') return { id: task.id, date: null, kind: 'none' };
 	if (task.due) {
 		return { id: task.id, date: dueDate(task.due, arrival), kind: task.due.kind === 'estimate' ? 'estimate' : 'exact' };
@@ -104,11 +116,12 @@ export function planItem(task: PlanTask, arrival: string): PlanItem {
 
 /** 이번 주 = 오늘 포함 7일 (오늘 ~ 6일 뒤). 각 묶음은 날짜순. */
 export function groupSchedule(items: PlanItem[], today: string, done: ReadonlySet<string>): Schedule {
-	const s: Schedule = { overdue: [], thisWeek: [], upcoming: [], undated: [], done: [] };
+	const s: Schedule = { overdue: [], preArrival: [], thisWeek: [], upcoming: [], undated: [], done: [] };
 	const sorted = [...items].sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'));
 	for (const it of sorted) {
 		if (done.has(it.id)) s.done.push(it);
 		else if (!it.date) s.undated.push(it);
+		else if (isPastPreArrival(it, today)) s.preArrival.push(it);
 		else {
 			const left = daysBetween(today, it.date);
 			if (left < 0) s.overdue.push(it);

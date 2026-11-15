@@ -1,6 +1,6 @@
 // 할 일 카드의 마감 칩([data-due-chip])과 시기 요약의 '입국 후 N일째'([data-arrival-days])를 입국일로 채운다.
 // 입국일이 없으면 모두 숨긴다.
-import { arrivalSummary, daysBetween, dLabel, formatKo, planItem, todayYmd, type Due } from '../lib/due.ts';
+import { arrivalSummary, daysBetween, dLabel, formatKo, isPastPreArrival, planItem, todayYmd, type Due } from '../lib/due.ts';
 import { getArrival, onArrivalChange } from './arrival.ts';
 
 function render() {
@@ -25,9 +25,10 @@ function render() {
 		if (!item?.date) return;
 		const left = daysBetween(today, item.date);
 		const date = formatKo(item.date, today);
-		chip.textContent = item.kind === 'window' ? `권장 · ${date}` : `${dLabel(left)} · ${date}`;
-		chip.classList.toggle('is-window', item.kind === 'window');
-		chip.classList.toggle('is-overdue', item.kind !== 'window' && left < 0);
+		const past = isPastPreArrival(item, today);
+		chip.textContent = past ? '입국 전 항목' : item.kind === 'window' ? `권장 · ${date}` : `${dLabel(left)} · ${date}`;
+		chip.classList.toggle('is-window', past || item.kind === 'window');
+		chip.classList.toggle('is-overdue', !past && item.kind !== 'window' && left < 0);
 	});
 }
 

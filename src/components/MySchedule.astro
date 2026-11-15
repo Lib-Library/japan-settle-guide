@@ -1,5 +1,5 @@
 ---
-// 내 일정: 입국일 입력칸 + 2주 날짜 띠 + 고른 날의 할 일 + 지난 기한/다가오는 일/날짜 없는 일/완료.
+// 내 일정: 입국일 입력칸 + 2주 날짜 띠 + 고른 날의 할 일 + 지난 기한/다가오는 일/입국 전 할 일/날짜 없는 일/완료.
 // 목록은 브라우저에서 그린다 (src/scripts/schedule.ts).
 import { getCollection } from 'astro:content';
 import ArrivalInput from './ArrivalInput.astro';
@@ -20,6 +20,7 @@ const json = JSON.stringify(tasks).replace(/</g, '\\u003c');
 const GROUPS = [
 	['overdue', '지난 기한'],
 	['upcoming', '다가오는 일'],
+	['preArrival', '입국 전 할 일 — 했는지 확인'],
 	['undated', '날짜 없는 일'],
 	['done', '완료한 일'],
 ] as const;

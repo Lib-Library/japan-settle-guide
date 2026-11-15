@@ -1,7 +1,7 @@
 // 내 일정 페이지: 입국일로 할 일을 묶어 그린다.
-// 2주 날짜 띠(오늘~13일 뒤)에서 고른 날의 할 일 / 지난 기한 / 다가오는 일(2주 뒤) / 날짜 없는 일 / 완료.
+// 2주 날짜 띠(오늘~13일 뒤)에서 고른 날의 할 일 / 지난 기한 / 다가오는 일(2주 뒤) / 입국 전 할 일(입국 뒤 확인용) / 날짜 없는 일 / 완료.
 // 체크칸은 기존 체크리스트와 같은 data-task-id를 써서 진행 상황이 공유된다.
-import { addDays, daysBetween, formatKo, groupSchedule, planItem, todayYmd, type Due, type PlanItem } from '../lib/due.ts';
+import { addDays, daysBetween, formatKo, groupSchedule, isPastPreArrival, planItem, todayYmd, type Due, type PlanItem } from '../lib/due.ts';
 import { taskEvent } from '../lib/ics.ts';
 import { getArrival, onArrivalChange } from './arrival.ts';
 import { BADGE, downloadIcs, dueText } from './calendar.ts';
@@ -44,20 +44,22 @@ function row(item: PlanItem, done: boolean, today: string, overdue: boolean): HT
 	const body = el('div', { className: 'schedule-item-body' });
 	body.append(el('a', { href: `/tasks/${t.id}/`, textContent: t.title, className: 'schedule-title' }));
 	if (t.optional) body.append(el('span', { className: 'task-tag', textContent: '선택' }));
+	// 입국일이 지난 입국 전 항목은 날짜 대신 기준 문장만 (출국 후에도 할 수 있는지가 여기 있다)
+	const past = isPastPreArrival(item, today);
 	const when = el('p', {
 		className: overdue ? 'schedule-when is-overdue' : 'schedule-when',
-		textContent: item.date ? dueText(item, today) : t.deadline,
+		textContent: item.date && !past ? dueText(item, today) : t.deadline,
 	});
 	body.append(when);
 	// 예상·권장 날짜는 원래 기준 문장을 함께 보여 준다
-	if (item.kind === 'estimate' || item.kind === 'window') {
+	if (!past && (item.kind === 'estimate' || item.kind === 'window')) {
 		body.append(el('p', { className: 'schedule-basis', textContent: `기준: ${t.deadline}` }));
 	}
 
 	li.append(label);
 	if (icon) li.append(icon);
 	li.append(body);
-	if (BADGE[item.kind]) li.append(el('span', { className: 'home-chip is-window', textContent: BADGE[item.kind] }));
+	if (BADGE[item.kind] && !past) li.append(el('span', { className: 'home-chip is-window', textContent: BADGE[item.kind] }));
 	return li;
 }
 
@@ -130,7 +132,7 @@ function render() {
 			: '앞으로 2주 안에 마감이 없어요. 아래 「다가오는 일」을 확인하세요.';
 	document.querySelector('[data-day-list]')!.replaceChildren(...dayItems.map((it) => row(it, false, today, false)));
 
-	const groups: Record<string, PlanItem[]> = { overdue: g.overdue, upcoming: later, undated: g.undated, done: g.done };
+	const groups: Record<string, PlanItem[]> = { overdue: g.overdue, preArrival: g.preArrival, upcoming: later, undated: g.undated, done: g.done };
 	document.querySelectorAll<HTMLDetailsElement>('[data-group]').forEach((el) => {
 		const key = el.dataset.group!;
 		const list = groups[key];
@@ -168,8 +170,9 @@ export function initSchedule() {
 
 	document.querySelector('[data-ics-all]')?.addEventListener('click', () => {
 		const progress = getProgress();
+		const today = todayYmd();
 		const events = items
-			.filter((it) => it.date && !progress[it.id])
+			.filter((it) => it.date && !progress[it.id] && !isPastPreArrival(it, today))
 			.map((it) => taskEvent(tasks.find((t) => t.id === it.id)!, it, location.origin));
 		downloadIcs(events, 'japan-settle-guide.ics');
 	});

@@ -53,6 +53,7 @@ assert.deepEqual(planItem({ id: 'b', phase: 'pre-arrival', due: { kind: 'arrival
 	id: 'b',
 	date: '2026-12-01',
 	kind: 'exact',
+	preArrival: true,
 });
 assert.deepEqual(planItem({ id: 'c', phase: 'first-3m' }, '2026-12-01'), { id: 'c', date: '2027-03-01', kind: 'window' });
 assert.deepEqual(planItem({ id: 'd', phase: 'leaving' }, '2026-12-01'), { id: 'd', date: null, kind: 'none' });
@@ -82,6 +83,24 @@ const future = groupSchedule(
 	new Set(),
 );
 assert.equal(future.overdue.length, 0);
+
+// 입국일이 지나면 입국 전 항목은 '지난 기한'이 아니라 '입국 전 할 일'로 (입국 11/10, 오늘 11/14)
+const after = groupSchedule(
+	[
+		planItem({ id: 'mil', phase: 'pre-arrival', due: { kind: 'estimate', days: 0 } }, '2026-11-10'),
+		planItem({ id: 'house', phase: 'pre-arrival' }, '2026-11-10'),
+		planItem({ id: 'late', phase: 'arrival-2w', due: { kind: 'arrival', days: 3 } }, '2026-11-10'),
+	],
+	'2026-11-14',
+	new Set(),
+);
+assert.deepEqual(after.preArrival.map((i) => i.id), ['mil', 'house']);
+assert.deepEqual(after.overdue.map((i) => i.id), ['late']);
+// 입국 당일까지는 입국 전 항목도 평소처럼 이번 주 할 일
+assert.deepEqual(
+	groupSchedule([planItem({ id: 'mil', phase: 'pre-arrival' }, '2026-11-10')], '2026-11-10', new Set()).thisWeek.length,
+	1,
+);
 
 // 표시 문구
 assert.equal(relLabel(6), '6일 남음');
