@@ -53,7 +53,7 @@ function render() {
 		const doneEl = el.querySelector('[data-progress-done]');
 		if (doneEl) doneEl.textContent = String(done);
 		el.querySelector('[role="progressbar"]')?.setAttribute('aria-valuenow', String(done));
-		el.querySelector<HTMLElement>('.progress-fill')?.style.setProperty('width', `${pct}%`);
+		el.querySelector<HTMLElement>('.progress-fill')?.style.setProperty('transform', `scaleX(${pct / 100})`);
 		el.style.setProperty('--pct', `${pct}%`); // 원형 진행 표시(.task-ring)용
 		el.classList.toggle('is-complete', ids.length > 0 && done === ids.length);
 	});

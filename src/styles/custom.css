@@ -85,6 +85,10 @@ body {
 a {
 	text-underline-offset: 0.2em;
 }
+/* not-content 안 링크도 브라우저 기본 파랑·보라 대신 사이트 강조색 하나로 (명시도 0이라 클래스 규칙이 이긴다) */
+:where(a) {
+	color: var(--sl-color-text-accent);
+}
 
 /* 제목은 Pretendard 굵은 산세리프 */
 h1,
@@ -94,7 +98,7 @@ h1,
 	letter-spacing: -0.01em;
 }
 h1 {
-	font-weight: 700;
+	font-weight: 600;
 }
 /* 소제목은 선 없이 여백으로 구분 (페이지 제목 아래 Starlight 기본선만 남긴다) */
 .sl-markdown-content h2 {
@@ -126,7 +130,7 @@ h1 {
 	border-radius: 0;
 	background: transparent;
 	color: var(--sl-color-text-accent);
-	font-weight: 700;
+	font-weight: 600;
 	box-shadow: inset 3px 0 0 var(--sl-color-accent);
 }
 .sidebar-content a {
@@ -219,7 +223,7 @@ site-search button {
 }
 .sources-heading {
 	margin: 0 0 0.3rem;
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .sources ul {
@@ -256,7 +260,8 @@ site-search button {
 .progress-fill {
 	height: 100%;
 	background: var(--sl-color-white);
-	transition: width 0.2s ease;
+	transform-origin: left;
+	transition: transform 0.2s ease-out;
 }
 .progress.is-complete .progress-fill {
 	background: var(--sl-color-accent);
@@ -358,7 +363,7 @@ site-search button {
 	border-top: 0;
 	font-family: var(--sl-font);
 	font-size: var(--sl-text-base);
-	font-weight: 700;
+	font-weight: 600;
 }
 
 /* 좁은 화면에서 표 열이 한 글자씩 쪼개지지 않도록: 열 최소 너비 + 표만 가로 스크롤 */
@@ -387,7 +392,7 @@ site-search button {
 }
 .arrival-label {
 	display: block;
-	font-weight: 700;
+	font-weight: 600;
 	margin-bottom: 0.5rem;
 }
 .arrival-row,
@@ -414,7 +419,7 @@ site-search button {
 	display: inline-flex;
 	align-items: center;
 	font: inherit;
-	font-weight: 700;
+	font-weight: 600;
 	border: 0;
 	border-radius: var(--radius);
 	background: var(--sl-color-accent);
@@ -423,6 +428,8 @@ site-search button {
 	cursor: pointer;
 }
 .arrival-link {
+	display: inline-flex;
+	align-items: center;
 	min-height: 44px;
 	padding: 0 0.5rem;
 	font: inherit;
@@ -435,7 +442,7 @@ site-search button {
 .arrival-error {
 	margin: 0.5rem 0 0;
 	color: var(--c-mark-fg);
-	font-weight: 700;
+	font-weight: 600;
 }
 .arrival-hint {
 	margin: 0.5rem 0 0;
@@ -444,7 +451,7 @@ site-search button {
 }
 .arrival-summary {
 	margin: 0 0 0.5rem;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 /* 할 일 개별 페이지 */
@@ -463,7 +470,7 @@ site-search button {
 .my-due-d {
 	flex-shrink: 0;
 	font-size: 2.5rem;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1;
 	color: var(--sl-color-text-accent);
 }
@@ -509,9 +516,9 @@ site-search button {
 	display: inline-block;
 	margin-left: 0.25rem;
 	padding: 0 0.5rem;
-	border-radius: 999px;
+	border-radius: var(--radius-sm);
 	font-size: var(--sl-text-xs);
-	font-weight: 700;
+	font-weight: 600;
 	vertical-align: middle;
 	background: var(--c-mark-bg);
 	color: var(--c-mark-fg);
@@ -541,7 +548,7 @@ site-search button {
 .schedule :is(.strip-title, .day-title) {
 	margin: 0;
 	font-size: var(--sl-text-lg);
-	font-weight: 800;
+	font-weight: 700;
 	color: var(--sl-color-white);
 }
 .strip-legend {
@@ -581,7 +588,7 @@ site-search button {
 }
 .strip-num {
 	font-size: var(--sl-text-lg);
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.2;
 }
 .strip-dot {
@@ -607,7 +614,7 @@ site-search button {
 	color: var(--sl-color-text-accent);
 }
 .strip-day[aria-pressed='true'] .strip-num {
-	font-weight: 800;
+	font-weight: 700;
 }
 .schedule-status {
 	display: flex;
@@ -616,7 +623,7 @@ site-search button {
 	padding: 0.5rem 0.875rem;
 	border-radius: var(--radius-lg);
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 }
 .schedule-status.is-ok {
 	background: var(--c-ok-bg);
@@ -640,7 +647,7 @@ site-search button {
 	align-items: center;
 	gap: 0.5rem;
 	font-size: var(--sl-text-lg);
-	font-weight: 800;
+	font-weight: 700;
 	color: var(--sl-color-white);
 	cursor: pointer;
 }
@@ -651,16 +658,16 @@ site-search button {
 .schedule-group[open] > summary::before {
 	content: '▾';
 }
+/* 개수는 상자 없이 흐린 숫자 */
 .schedule-count {
-	padding: 0 0.5rem;
-	border-radius: 999px;
+	margin-left: 0.25rem;
 	font-size: var(--sl-text-sm);
-	background: var(--sl-color-gray-6);
-	color: var(--sl-color-gray-2);
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+	color: var(--sl-color-gray-3);
 }
 .schedule-group[data-group='overdue'] .schedule-count {
-	background: var(--c-danger-bg);
-	color: var(--c-danger-fg);
+	color: var(--c-overdue);
 }
 .schedule-list {
 	list-style: none;
@@ -694,7 +701,7 @@ site-search button {
 	color: var(--sl-color-gray-3);
 }
 .schedule-title {
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 	text-decoration: none;
 }
@@ -710,7 +717,7 @@ site-search button {
 	opacity: 0.6;
 }
 .schedule-sample-title {
-	font-weight: 700;
+	font-weight: 600;
 }
 .schedule-ics {
 	justify-content: center;
@@ -733,7 +740,7 @@ site-search button {
 }
 .schedule-when.is-overdue {
 	color: var(--c-danger-fg);
-	font-weight: 700;
+	font-weight: 600;
 }
 
 /* 날짜 선택기 (KRDS calendar 모양) */
@@ -786,7 +793,7 @@ site-search button {
 }
 .datepicker-title {
 	margin: 0;
-	font-weight: 800;
+	font-weight: 700;
 }
 .datepicker-move {
 	width: 44px;
@@ -844,12 +851,12 @@ site-search button {
 }
 .datepicker-day[aria-current='date'] {
 	box-shadow: inset 0 0 0 1px var(--sl-color-accent);
-	font-weight: 700;
+	font-weight: 600;
 }
 .datepicker-day[aria-pressed='true'] {
 	background: var(--sl-color-accent);
 	color: var(--c-on-accent);
-	font-weight: 700;
+	font-weight: 600;
 }
 .datepicker-foot {
 	display: flex;
@@ -865,7 +872,7 @@ site-search button {
 	background: none;
 	color: var(--sl-color-text-accent);
 	font: inherit;
-	font-weight: 700;
+	font-weight: 600;
 	cursor: pointer;
 }
 .sr-only {
@@ -882,7 +889,7 @@ site-search button {
 	gap: 0.5rem;
 	min-height: 44px;
 	margin-bottom: 0.5rem;
-	font-weight: 700;
+	font-weight: 600;
 }
 
 /* 주제 아이콘 (TopicIcon.astro): 토스페이스 이모지를 상자 없이 글자처럼 둔다.
@@ -905,7 +912,7 @@ site-search button {
 }
 /* 크기 단계: 예전 아이콘 상자와 같은 크기의 이모지만 둔다 (상자는 없음) */
 .topic-icon-sm {
-	font-size: 2.25rem;
+	font-size: 1.5rem;
 	line-height: 1;
 }
 .topic-icon-md {
@@ -1020,7 +1027,7 @@ site-search button {
 	line-height: 1.45;
 }
 .home-week-title {
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 	text-decoration: none;
 }
@@ -1036,17 +1043,19 @@ site-search button {
 }
 .home-chip {
 	flex-shrink: 0;
-	padding: 0.15rem 0.6rem;
-	border-radius: 999px;
+	padding: 0.15rem 0.5rem;
+	border-radius: var(--radius-sm);
+	font-variant-numeric: tabular-nums;
 	font-size: var(--sl-text-sm);
-	font-weight: 800;
+	font-weight: 700;
 	background: var(--sl-color-accent-low);
 	color: var(--sl-color-text-accent);
 }
+/* 권장 시기는 거의 모든 행에 붙으므로 상자 없이 흐린 글자. 색 배지는 예상(due-badge)·기한에만 */
 .home-chip.is-window {
-	background: var(--c-mark-bg);
-	color: var(--c-mark-fg);
-	font-weight: 700;
+	background: none;
+	color: var(--sl-color-gray-3);
+	font-weight: 400;
 }
 .home-chip.is-overdue {
 	background: var(--c-danger-bg);
@@ -1057,7 +1066,7 @@ site-search button {
 	min-height: 48px;
 	align-items: center;
 	justify-content: center;
-	font-weight: 700;
+	font-weight: 600;
 	text-decoration: none;
 }
 
@@ -1132,16 +1141,16 @@ site-search button {
 	gap: 0.5rem;
 }
 .home-phase-label {
-	font-weight: 700;
+	font-weight: 600;
 }
 .home-phase-link:hover .home-phase-label {
 	text-decoration: underline;
 }
 .home-here {
 	padding: 0.1rem 0.5rem;
-	border-radius: 999px;
+	border-radius: var(--radius-sm);
 	font-size: var(--sl-text-xs);
-	font-weight: 700;
+	font-weight: 600;
 	background: var(--sl-color-accent);
 	color: var(--c-on-accent);
 }
@@ -1184,7 +1193,7 @@ site-search button {
 	min-height: 7rem;
 	box-sizing: border-box;
 	padding: 1rem;
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 	text-decoration: none;
 }
@@ -1202,7 +1211,7 @@ site-search button {
 	min-height: 52px;
 	display: flex;
 	align-items: center;
-	font-weight: 700;
+	font-weight: 600;
 	cursor: pointer;
 }
 
@@ -1266,19 +1275,19 @@ site-search button {
 	height: 3.5rem;
 	border-radius: 999px;
 	background: var(--sl-color-bg);
-	font-weight: 800;
+	font-weight: 700;
 	color: var(--sl-color-white);
 }
 .task-summary-text p {
 	margin: 0;
 }
 .task-summary-title {
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .task-summary-arrival {
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-text-accent);
 }
 .task-summary .task-hint {
@@ -1299,7 +1308,7 @@ site-search button {
 	gap: 0.625rem;
 	margin: 0 0 0.25rem;
 	font-size: var(--sl-text-lg);
-	font-weight: 800;
+	font-weight: 700;
 	color: var(--sl-color-white);
 }
 .task-step-num {
@@ -1320,7 +1329,7 @@ site-search button {
 	padding: 0.1rem 0.5rem;
 	border-radius: 999px;
 	font-size: var(--sl-text-xs);
-	font-weight: 700;
+	font-weight: 600;
 }
 /* 다 끝낸 단계: 초록 번호 + 완료 */
 .task-step.is-complete .task-step-num {
@@ -1367,12 +1376,12 @@ site-search button {
 }
 /* 할 일 페이지 머리: 주제 이모지만 크게 (주제 이름·원어 두 줄 높이에 맞춘다) */
 .task-page-head .topic-icon {
-	font-size: 52px;
+	font-size: 2.5rem;
 	line-height: 1;
 }
 .task-page-topic {
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-text-accent);
 }
 .task-page-term {
@@ -1380,7 +1389,7 @@ site-search button {
 }
 .task-page-term [lang='ja'] {
 	font-size: var(--sl-text-xl);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .task-page .my-due {
@@ -1403,7 +1412,7 @@ site-search button {
 	align-items: center;
 	gap: 0.375rem;
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-gray-3);
 }
 .task-page-fact-label svg {
@@ -1412,7 +1421,7 @@ site-search button {
 }
 .task-page-fact .task-page-fact-text {
 	margin-top: 0.375rem;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.5;
 	color: var(--sl-color-white);
 }
@@ -1425,7 +1434,7 @@ site-search button {
 .task-page-card-head h2 {
 	margin: 0;
 	font-size: var(--sl-text-lg);
-	font-weight: 800;
+	font-weight: 700;
 }
 .task-page-card-head .progress {
 	flex: 0 1 9rem;
@@ -1489,7 +1498,7 @@ site-search button {
 	padding: 0.75rem 1rem;
 	border: 2px solid var(--sl-color-accent);
 	border-radius: var(--radius-xl);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 	text-decoration: none;
 }
@@ -1513,7 +1522,7 @@ site-search button {
 }
 .stat-v {
 	font-size: var(--sl-text-2xl);
-	font-weight: 800;
+	font-weight: 700;
 	color: var(--sl-color-text-accent);
 }
 .stat-d {
@@ -1532,7 +1541,7 @@ site-search button {
 	padding: 0.5rem 0.75rem;
 	background: var(--sl-color-gray-6);
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .rows[data-tone='back'] .rows-title {
@@ -1568,7 +1577,7 @@ site-search button {
 	min-width: 0;
 }
 .row-t {
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .row-d {
@@ -1582,17 +1591,17 @@ site-search button {
 .row-v {
 	flex-shrink: 0;
 	white-space: nowrap; /* 전화번호·금액이 하이픈·물결에서 쪼개지지 않게 */
-	font-weight: 800;
+	font-weight: 700;
 	color: var(--sl-color-text-accent);
 	text-align: end;
 }
 .row-tag {
 	flex-shrink: 0;
 	padding: 0 0.5rem;
-	border-radius: 999px;
+	border-radius: var(--radius-sm);
 	background: var(--sl-color-gray-6);
 	font-size: var(--sl-text-xs);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-gray-2);
 }
 
@@ -1619,7 +1628,7 @@ site-search button {
 }
 /* 느슨한 목록(단계 사이 빈 줄)의 첫 문단 = 단계 제목 */
 .sl-steps > li > p:first-child {
-	font-weight: 700;
+	font-weight: 600;
 }
 
 /* 주제 페이지의 읽기 전용 할 일 줄: 완료한 일에만 '완료' 표시 */
@@ -1627,10 +1636,10 @@ site-search button {
 	display: none;
 	flex-shrink: 0;
 	padding: 0 0.5rem;
-	border-radius: 999px;
+	border-radius: var(--radius-sm);
 	background: var(--c-ok-bg);
 	font-size: var(--sl-text-xs);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--c-ok-fg);
 }
 .task-row.is-done .task-row-done {
@@ -1696,3 +1705,4 @@ body {
 		padding-bottom: 0;
 	}
 }
+

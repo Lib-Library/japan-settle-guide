@@ -47,7 +47,7 @@ const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map
 			{
 				tasks.map((t) => (
 					<li class="home-week-item" data-home-task={t.id} hidden>
-						<TopicIcon topic={t.data.topic} />
+						<TopicIcon topic={t.data.topic} size="sm" />
 						<div class="home-week-body">
 							<a class="home-week-title" href={`/tasks/${t.id}/`}>
 								{t.data.title}
@@ -65,7 +65,7 @@ const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map
 	<!-- 홈은 splash라 데스크톱에도 사이드바가 없다: 두 목록 페이지로 가는 길을 여기 둔다 -->
 	<div class="home-tools">
 		<a class="home-card home-tool" href="/timeline/">
-			<span class="topic-icon topic-icon-md" aria-hidden="true">✅</span>
+			<span class="topic-icon topic-icon-md" aria-hidden="true">📝</span>
 			시기별 체크리스트
 		</a>
 		<a class="home-card home-tool" href="/topics/">
