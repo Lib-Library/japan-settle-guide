@@ -17,6 +17,12 @@ const tasks = (await getCollection('tasks')).map((t) => ({
 }));
 const json = JSON.stringify(tasks).replace(/</g, '\\u003c');
 
+interface Props {
+	/** 같은 페이지의 Home이 입국일 입력칸을 이미 가지고 있을 때 */
+	hideArrival?: boolean;
+}
+const { hideArrival = false } = Astro.props;
+
 const GROUPS = [
 	['overdue', '지난 기한'],
 	['upcoming', '다가오는 일'],
@@ -27,7 +33,7 @@ const GROUPS = [
 ---
 
 <div class="schedule not-content">
-	<ArrivalInput id="arrival-my" showCta={false} />
+	{!hideArrival && <ArrivalInput id="arrival-my" showCta={false} />}
 
 	<div class="schedule-body" data-schedule hidden>
 		<section class="home-card" aria-labelledby="strip-title">
@@ -44,6 +50,11 @@ const GROUPS = [
 			<h2 id="day-title" class="day-title" data-day-title tabindex="-1"></h2>
 			<p class="day-note" data-day-note></p>
 			<ul class="schedule-list" data-day-list></ul>
+			<!-- 같은 날 권장 시기 항목은 접어 둔다: 기한 있는 일이 먼저 눈에 들어오게 -->
+			<details class="day-rec" data-day-rec hidden>
+				<summary>권장 시기 항목 <span class="schedule-count" data-day-rec-count>0</span></summary>
+				<ul class="schedule-list" data-day-rec-list></ul>
+			</details>
 		</section>
 
 		{
@@ -110,6 +121,8 @@ const GROUPS = [
 <script>
 	import { initChecklist } from '../scripts/checklist';
 	import { initSchedule } from '../scripts/schedule';
+	import { initDrawer } from '../scripts/drawer';
 	initChecklist();
 	initSchedule();
+	initDrawer();
 </script>

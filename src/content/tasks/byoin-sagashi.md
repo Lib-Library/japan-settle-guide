@@ -1,5 +1,6 @@
 ---
-title: 집 근처 병원(클리닉) 찾아 두기
+title: 집 근처 병원(클리닉) 찾아 두기
+summary: "가벼운 병은 동네 클리닉으로 갑니다. 소개장 없이 큰 병원에 가면 별도 요금이 붙으니, 아프기 전에 클리닉을 찾아 두세요."
 term: { ja: クリニック・診療所, reading: 구리닛쿠·신료조 }
 phase: first-3m
 topic: health-safety

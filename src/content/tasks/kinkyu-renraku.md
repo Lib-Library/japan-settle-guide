@@ -1,5 +1,6 @@
 ---
 title: 긴급 연락처를 휴대폰에 저장하기
+summary: "119, 110, 171, 영사콜센터 +82-2-3210-0404를 휴대폰에 저장하고, 집 주소를 일본어로 메모해 두세요."
 term: { ja: 緊急連絡先, reading: 긴큐 렌라쿠사키 }
 phase: arrival-2w
 topic: health-safety

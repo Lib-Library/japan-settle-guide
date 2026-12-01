@@ -1,5 +1,6 @@
 ---
-title: 자전거를 탄다면 일본 교통 규칙 익히기
+title: 자전거를 탄다면 일본 교통 규칙 익히기
+summary: "자전거는 차량이라 차도 왼쪽 통행이 원칙입니다. 2026년 4월부터 16세 이상은 교통 위반에 청색 딱지가 적용됩니다."
 term: { ja: 自転車, reading: 지텐샤 }
 phase: first-3m
 topic: transport

@@ -60,7 +60,8 @@ function render() {
 
 	const week = $('[data-home-week]');
 	const urgent = $('[data-home-urgent]');
-	week.hidden = urgent.hidden = !arrival;
+	const stats = $('[data-home-stats]');
+	week.hidden = urgent.hidden = stats.hidden = !arrival;
 	if (!arrival) return;
 
 	const items = tasks.map((t) => planItem(t, arrival));
@@ -76,6 +77,7 @@ function render() {
 		$('[data-urgent-d]').textContent = dLabel(left);
 		urgent.classList.toggle('is-overdue', left < 0);
 		Object.assign($<HTMLAnchorElement>('[data-urgent-link]'), { href: `/tasks/${t.id}/`, textContent: t.title });
+		$<HTMLAnchorElement>('[data-urgent-cta]').href = `/tasks/${t.id}/`;
 		$('[data-urgent-date]').textContent = `${formatKo(top.date!, today)}까지`;
 		const badge = $('[data-urgent-badge]');
 		badge.hidden = !BADGE[top.kind];
@@ -85,6 +87,10 @@ function render() {
 
 	// 이번 주(지난 기한 포함)가 비면 다음 할 일을 보여 준다
 	const soon = [...g.overdue, ...g.thisWeek];
+	const doneCount = tasks.filter((t) => done.has(t.id)).length;
+	$('[data-stat="week"]', stats).textContent = String(soon.length);
+	$('[data-stat="done"]', stats).textContent = String(doneCount);
+	$('[data-stat="left"]', stats).textContent = String(tasks.length - doneCount);
 	$('[data-week-title]').textContent = soon.length ? '이번 주 할 일' : '다음 할 일';
 	const shown = (soon.length ? soon : g.upcoming).slice(0, WEEK_LIMIT);
 	const list = $('.home-week-list', week);

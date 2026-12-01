@@ -62,12 +62,13 @@ export default defineConfig({
 				PageTitle: './src/components/overrides/PageTitle.astro',
 				MarkdownContent: './src/components/overrides/MarkdownContent.astro',
 				SkipLink: './src/components/overrides/SkipLink.astro',
+				SocialIcons: './src/components/overrides/SocialIcons.astro',
 			},
 			sidebar: [
-				{ label: '홈', link: '/' },
+				{ label: '소개', link: '/?intro' },
 				{ label: '내 일정', link: '/my/' },
 				{
-					label: '시간순 체크리스트',
+					label: '시기별 체크리스트',
 					items: [
 						{ label: '입국 전', slug: 'timeline/pre-arrival' },
 						{ label: '입국 후 2주 이내', slug: 'timeline/arrival-2w' },

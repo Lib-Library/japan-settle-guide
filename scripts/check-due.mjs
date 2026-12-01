@@ -17,6 +17,7 @@ import {
 } from '../src/lib/due.ts';
 import { buildIcs, foldLine, taskEvent } from '../src/lib/ics.ts';
 import { parseProgress } from '../src/scripts/checklist.ts';
+import { nextTask } from '../src/lib/taxonomy.ts';
 
 // 실제로 있는 날짜만 받는다 (깨진 저장값 방어)
 assert.equal(parseYmd('2026-12-01'), '2026-12-01');
@@ -101,6 +102,31 @@ assert.deepEqual(
 	groupSchedule([planItem({ id: 'mil', phase: 'pre-arrival' }, '2026-11-10')], '2026-11-10', new Set()).thisWeek.length,
 	1,
 );
+// 같은 날이면 기한 있는 일이 권장 시기보다 먼저
+assert.deepEqual(
+	groupSchedule(
+		[
+			planItem({ id: 'photo', phase: 'arrival-2w' }, '2026-11-24'),
+			planItem({ id: 'tennyu', phase: 'arrival-2w', due: { kind: 'estimate', days: 14 } }, '2026-11-24'),
+		],
+		'2026-11-29',
+		new Set(),
+	).upcoming.map((i) => i.id),
+	['tennyu', 'photo'],
+);
+
+// 할 일 페이지의 다음 할 일: 같은 시기 남은 일 → 다음 시기 → 앞 시기에 남긴 일, 선택 항목 제외
+const flow = [
+	{ id: 'a1', phase: 'pre-arrival' },
+	{ id: 'b1', phase: 'arrival-2w' },
+	{ id: 'b2', phase: 'arrival-2w' },
+	{ id: 'c0', phase: 'first-3m', optional: true },
+	{ id: 'c1', phase: 'first-3m' },
+];
+assert.equal(nextTask(flow, 'b2', new Set()).id, 'b1');
+assert.equal(nextTask(flow, 'b2', new Set(['b1'])).id, 'c1');
+assert.equal(nextTask(flow, 'c1', new Set(['b1', 'b2'])).id, 'a1');
+assert.equal(nextTask(flow, 'a1', new Set(['b1', 'b2', 'c1'])), undefined);
 
 // 표시 문구
 assert.equal(relLabel(6), '6일 남음');

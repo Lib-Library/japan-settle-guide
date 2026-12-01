@@ -1,5 +1,5 @@
 ---
-// 홈: 오늘 카드(가장 급한 마감) · 이번 주 할 일. 시기 흐름은 /timeline/(PhaseFlow), 주제·도구는 /topics/(TopicGuide).
+// 대시보드(/my/ 맨 위): 오늘 카드(가장 급한 마감) · 진행 요약 · 이번 주 할 일. 넓은 화면에서는 벤토 그리드(custom.css `.home`). 시기 흐름은 /timeline/(PhaseFlow), 주제·도구는 /topics/(TopicGuide).
 // 입국일·체크에 따라 달라지는 부분은 브라우저에서 채운다 (src/scripts/home.ts).
 import { getCollection, getEntry } from 'astro:content';
 import ArrivalInput from './ArrivalInput.astro';
@@ -15,12 +15,16 @@ const tasks = (await getCollection('tasks')).sort((a, b) => a.data.order - b.dat
 const json = JSON.stringify(
 	tasks.map((t) => ({ id: t.id, title: t.data.title, phase: t.data.phase, deadline: t.data.deadline, due: t.data.due })),
 ).replace(/</g, '\\u003c');
+const topicCount = new Set(tasks.map((t) => t.data.topic)).size;
 const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map((t) => t.id);
 ---
 
 <div class="home not-content">
 	<section class="home-card home-today" data-home-today aria-label="오늘">
+		<!-- 첫 방문 안내: 입국일을 넣으면(.is-set) 숨긴다 -->
+		<p class="home-intro">입국일을 넣으면 기한이 있는 할 일을 날짜순으로 알려 드려요.</p>
 		<ArrivalInput id="arrival-home" showCta={false} />
+		<a class="home-intro-skip" href="/timeline/pre-arrival/">입국일을 모르면 입국 전 할 일 보기 →</a>
 		<div class="home-urgent" data-home-urgent hidden>
 			<p class="home-urgent-label">가장 급한 마감</p>
 			<p class="home-urgent-main">
@@ -32,6 +36,7 @@ const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map
 				<span class="due-badge" data-urgent-badge hidden></span>
 				<span data-urgent-basis></span>
 			</p>
+			<a class="home-urgent-cta" data-urgent-cta href="/my/">하는 방법 보기</a>
 		</div>
 		{
 			PHASES.map(
@@ -45,7 +50,15 @@ const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map
 		}
 	</section>
 
-	<section class="home-card" data-home-week data-pagefind-ignore aria-labelledby="home-week-title" hidden>
+	<!-- 진행 요약: 숫자만. 입국일을 넣으면(home.ts) 채워진다 -->
+	<section class="home-card home-stats" data-home-stats data-pagefind-ignore aria-label="진행 요약" hidden>
+		<h2 class="home-stats-title">내 진행 상황</h2>
+		<div class="home-stat"><b data-stat="week">0</b><span>이번 주</span></div>
+		<div class="home-stat"><b data-stat="done">0</b><span>완료</span></div>
+		<div class="home-stat"><b data-stat="left">0</b><span>남음</span></div>
+	</section>
+
+	<section class="home-card home-week" data-home-week data-pagefind-ignore aria-labelledby="home-week-title" hidden>
 		<h2 id="home-week-title" class="home-card-title" data-week-title>이번 주 할 일</h2>
 		<ul class="home-week-list">
 			{
@@ -63,18 +76,17 @@ const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map
 				))
 			}
 		</ul>
-		<a class="home-more" href="/my/">내 일정 전체 보기 →</a>
 	</section>
 
 	<!-- 홈은 splash라 데스크톱에도 사이드바가 없다: 두 목록 페이지로 가는 길을 여기 둔다 -->
 	<div class="home-tools">
 		<a class="home-card home-tool" href="/timeline/">
 			<span class="topic-icon topic-icon-md" aria-hidden="true">📝</span>
-			시기별 체크리스트
+			<span class="home-tool-text">시기별 체크리스트<span class="home-tool-sub">{PHASES.length}개 시기 · 할 일 {tasks.length}개</span></span>
 		</a>
 		<a class="home-card home-tool" href="/topics/">
 			<span class="topic-icon topic-icon-md" aria-hidden="true">📚</span>
-			주제별 가이드
+			<span class="home-tool-text">주제별 가이드<span class="home-tool-sub">주제 {topicCount}개</span></span>
 		</a>
 		<a class="home-card home-tool home-glossary" href="/glossary/">
 			<span class="home-glossary-ja" lang="ja">{sampleTerm.id}</span>
@@ -89,6 +101,8 @@ const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map
 <script>
 	import { initChecklist } from '../scripts/checklist';
 	import { initHome } from '../scripts/home';
+	import { initDrawer } from '../scripts/drawer';
 	initChecklist();
 	initHome();
+	initDrawer();
 </script>

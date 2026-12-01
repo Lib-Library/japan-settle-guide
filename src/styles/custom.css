@@ -38,6 +38,8 @@
 	--c-danger-bg: var(--krds-color-light-danger-80);
 	--c-danger-fg: var(--krds-color-light-danger-10);
 	--c-overdue: var(--krds-color-light-danger-30); /* 기한 지남 글자: 배경 위에서 빨강으로 읽히는 단계 */
+	--c-page-bg: var(--krds-color-light-gray-95); /* 홈·할 일·내 일정 페이지 바탕 */
+	--c-card-bg: var(--krds-color-light-gray-90); /* 그 위의 카드 */
 	--c-ja: var(--sl-color-white);
 	--radius: 6px;
 	/* KRDS 모서리 단계. krds_tokens.css의 rem은 루트 10px 기준이라 Starlight(16px)에서는 px로 옮겨 쓴다 */
@@ -76,6 +78,8 @@
 	--c-danger-bg: var(--krds-color-light-danger-5);
 	--c-danger-fg: var(--krds-color-light-danger-70);
 	--c-overdue: var(--krds-color-light-danger-60);
+	--c-page-bg: var(--krds-color-light-gray-5);
+	--c-card-bg: var(--krds-color-light-gray-0);
 }
 
 body {
@@ -461,8 +465,8 @@ site-search button {
 /* 할 일 개별 페이지 */
 .my-due {
 	margin-block: 1rem 1.5rem;
-	padding: 1rem;
-	border: 2px solid var(--sl-color-accent);
+	padding: 1.25rem;
+	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
 }
 /* 큰 D-day + 날짜 */
@@ -473,7 +477,7 @@ site-search button {
 }
 .my-due-d {
 	flex-shrink: 0;
-	font-size: 2.5rem;
+	font-size: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);
 	font-weight: 700;
 	line-height: 1;
 	color: var(--sl-color-text-accent);
@@ -537,6 +541,23 @@ site-search button {
 .schedule-body[hidden],
 .schedule-group[hidden] {
 	display: none;
+}
+/* 데스크톱 벤토: 2주 날짜 띠와 고른 날의 할 일을 나란히, 나머지는 한 줄씩 */
+@media (min-width: 50rem) {
+	.schedule-body:not([hidden]) {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		align-items: start;
+	}
+	.schedule-body > * {
+		grid-column: 1 / -1;
+	}
+	.schedule-body > section.home-card {
+		grid-column: auto;
+	}
+	.schedule-body > .schedule-status {
+		order: -1;
+	}
 }
 .schedule-body > p {
 	margin: 0;
@@ -644,6 +665,22 @@ site-search button {
 }
 .day-title:focus {
 	outline: none;
+}
+.day-rec[hidden] {
+	display: none;
+}
+.day-rec {
+	margin-top: 0.5rem;
+	border-top: 1px solid var(--sl-color-hairline);
+}
+.day-rec > summary {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-height: 48px;
+	color: var(--sl-color-gray-2);
+	font-weight: 600;
+	cursor: pointer;
 }
 .schedule-group > summary {
 	min-height: 44px;
@@ -924,17 +961,73 @@ site-search button {
 	line-height: 1;
 }
 
+/* 제목 위 현재 메뉴 표시: 화면이 비슷해 보여도 어느 메뉴 안인지 알 수 있게 (BottomNav와 같은 아이콘) */
+.page-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+	margin: 0 0 0.5rem;
+	color: var(--sl-color-text-accent);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+}
+.page-eyebrow svg {
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+}
+.page-eyebrow a {
+	color: inherit;
+	text-decoration: none;
+}
+.page-eyebrow a:hover {
+	text-decoration: underline;
+}
+
 /* 홈 */
 .home {
-	display: flex;
-	flex-direction: column;
-	gap: 1.25rem;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75rem;
+}
+/* 모바일: 목록 둘은 2열(용어집은 한 줄). 데스크톱: 상자를 풀어 .home 그리드의 칸이 된다 */
+.home-tools {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.75rem;
+}
+/* 데스크톱 벤토: 입국일을 넣은 뒤 — 오늘(2칸)+요약 / 이번 주(2칸×2줄)+목록 둘 / 용어집(한 줄). 넣기 전 — 오늘 한 줄 아래 카드 셋 */
+@media (min-width: 50rem) {
+	.home-tools {
+		display: contents;
+	}
+	.home {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-auto-flow: dense;
+		gap: 1rem;
+	}
+	.home-today {
+		grid-column: 1 / -1;
+	}
+	.home:has(.home-today.is-set) .home-today {
+		grid-column: span 2;
+	}
+	.home-week {
+		grid-column: span 2;
+		grid-row: span 2;
+	}
+	.home .home-glossary {
+		grid-column: auto;
+	}
+	.home:has(.home-today.is-set) .home-glossary {
+		grid-column: 1 / -1;
+	}
 }
 .home-card {
-	padding: 1.25rem 1rem;
+	padding: 1.25rem;
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
-	background: var(--sl-color-bg);
+	background: var(--c-card-bg);
 }
 .home .home-card-title {
 	margin: 0 0 0.75rem;
@@ -961,6 +1054,22 @@ site-search button {
 	justify-content: space-between;
 	gap: 0 1rem;
 }
+.home-intro {
+	margin: 0 0 1rem;
+	color: var(--sl-color-gray-2);
+}
+.home-intro-skip {
+	display: inline-flex;
+	min-height: 44px;
+	align-items: center;
+	margin-top: 0.5rem;
+	font-weight: 600;
+	text-decoration: none;
+}
+.home-today.is-set .home-intro,
+.home-today.is-set .home-intro-skip {
+	display: none;
+}
 .home-today.is-set .arrival-summary {
 	margin: 0;
 	color: var(--sl-color-gray-2);
@@ -985,9 +1094,9 @@ site-search button {
 }
 .home-urgent-d {
 	display: block;
-	color: var(--sl-color-white);
-	font-size: var(--sl-text-3xl);
-	font-weight: 600;
+	color: var(--sl-color-text-accent);
+	font-size: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);
+	font-weight: 700;
 	line-height: 1.2;
 	font-variant-numeric: tabular-nums;
 }
@@ -1005,6 +1114,80 @@ site-search button {
 }
 .home-urgent .due-badge {
 	margin: 0 0.25rem;
+}
+.home-urgent-cta {
+	display: flex;
+	min-height: 48px;
+	align-items: center;
+	justify-content: center;
+	margin-top: 0.75rem;
+	border-radius: var(--radius-lg);
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+	font-weight: 700;
+	text-decoration: none;
+}
+.home-urgent-cta:hover {
+	background: var(--sl-color-accent-high);
+}
+@media (min-width: 50rem) {
+	.home-urgent-cta {
+		display: inline-flex;
+		justify-self: start;
+		padding-inline: 1.5rem;
+	}
+}
+
+/* 진행 요약: 숫자 셋, 장식 없음 */
+.home-stats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	align-content: center;
+	padding-inline: 0.5rem;
+}
+.home-stats[hidden] {
+	display: none;
+}
+.home-stat {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.25rem;
+	border-inline-end: 1px solid var(--sl-color-hairline);
+}
+.home-stat:last-child {
+	border-inline-end: 0;
+}
+.home-stat b {
+	color: var(--sl-color-white);
+	font-size: var(--sl-text-3xl);
+	font-weight: 700;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+.home-stat span {
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-sm);
+}
+@media (min-width: 50rem) {
+	/* 오른쪽 좁은 칸: 숫자를 세로로 쌓아 한눈에 */
+	.home-stats {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.75rem;
+		padding-inline: 1.25rem;
+	}
+	.home-stat {
+		flex-direction: row;
+		align-items: baseline;
+		justify-content: space-between;
+		padding-bottom: 0.75rem;
+		border-inline-end: 0;
+		border-bottom: 1px solid var(--sl-color-hairline);
+	}
+	.home-stat:last-child {
+		padding-bottom: 0;
+		border-bottom: 0;
+	}
 }
 .home-today .progress {
 	margin: 0;
@@ -1188,18 +1371,13 @@ site-search button {
 	margin: 0;
 }
 
-.home-tools {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.75rem;
-}
 .home-tool {
 	display: flex;
 	flex-direction: column;
 	gap: 0.625rem;
 	min-height: 7rem;
 	box-sizing: border-box;
-	padding: 1rem;
+	padding: 1.25rem;
 	font-weight: 600;
 	color: var(--sl-color-white);
 	text-decoration: none;
@@ -1209,7 +1387,7 @@ site-search button {
 }
 
 .home-howto {
-	margin-top: 1.25rem;
+	margin-bottom: 1.25rem;
 	padding: 0 1rem;
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
@@ -1410,7 +1588,7 @@ site-search button {
 }
 .task-page-fact,
 .task-page-card {
-	padding: 1rem;
+	padding: 1.25rem;
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
 }
@@ -1476,12 +1654,89 @@ site-search button {
 	color: var(--sl-color-gray-3);
 	text-decoration: line-through;
 }
+/* 정보 계층: 1 제목·한 줄 요약(가장 크게, 왼쪽 막대) → 2 내 마감일(주색 테두리 카드) → 3 어디서·언제까지·준비물(기본 카드) → 4 자세히 보기(테두리 없이 구분선만) → 5 출처·다음 할 일 */
+.task-page-summary {
+	padding-left: 0.875rem;
+	border-left: 4px solid var(--sl-color-accent);
+	font-size: var(--sl-text-xl);
+	font-weight: 700;
+	line-height: 1.5;
+	color: var(--sl-color-white);
+}
+.task-page .my-due {
+	border-color: var(--sl-color-accent);
+}
+.task-page-card.task-more {
+	padding: 0 0.25rem;
+	border-width: 1px 0;
+	border-radius: 0;
+}
+.task-more > summary {
+	min-height: 52px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-weight: 700;
+	cursor: pointer;
+	list-style: none;
+}
+.task-more > summary::-webkit-details-marker {
+	display: none;
+}
+.task-more > summary::after {
+	content: '';
+	width: 0.5rem;
+	height: 0.5rem;
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	transition: transform 0.15s;
+}
+.task-more[open] > summary::after {
+	transform: rotate(-135deg);
+}
+.task-more[open] > summary {
+	margin-bottom: 0.5rem;
+}
+.task-more > .task-body > :first-child {
+	margin-top: 0;
+}
 .task-page-card.task-body > :first-child {
 	margin-top: 0;
 }
 .task-page .sources {
 	margin: 0;
 	padding: 0 0.25rem;
+}
+/* 할 일 페이지: 완료 뒤 다음 할 일 */
+.task-next-done {
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border-radius: var(--radius-lg);
+	background: var(--sl-color-accent-low);
+	font-weight: 600;
+}
+.task-next h2 {
+	margin: 0 0 0.5rem;
+	font-size: var(--sl-text-lg);
+	font-weight: 700;
+}
+.task-next-link {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	min-height: 44px;
+	text-decoration: none;
+}
+.task-next-phase {
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.task-next-title {
+	font-weight: 600;
+}
+.task-next-title::after {
+	content: ' →';
 }
 .task-page-links {
 	display: flex;
@@ -1854,4 +2109,463 @@ body {
 	margin: 0.5rem 0 0;
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-gray-2);
+}
+
+/* ===== 웹(데스크톱) 화면 ===== */
+/* 홈·할 일·내 일정은 회색 바탕 위에 흰 카드로: 카드 경계와 정보 묶음이 한눈에 보인다 */
+body:has(:is(.home, .task-page, .schedule)) {
+	background: var(--c-page-bg);
+}
+.task-page-fact,
+.task-page-card,
+.task-page .my-due,
+.home-howto {
+	background: var(--c-card-bg);
+}
+
+/* 헤더 메뉴 (overrides/SocialIcons.astro). 모바일은 하단 탭이 대신한다 */
+.site-nav {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+.site-nav a {
+	display: flex;
+	align-items: center;
+	height: 2.5rem;
+	padding-inline: 0.75rem;
+	border-radius: var(--radius-lg);
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.site-nav a:hover {
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+}
+.site-nav a[aria-current='page'] {
+	color: var(--sl-color-text-accent);
+	box-shadow: inset 0 -2px 0 var(--sl-color-accent);
+	border-radius: 0;
+}
+
+@media (min-width: 50rem) {
+	/* 홈 첫 화면: 큰 여백을 줄여 카드가 첫 화면에 보이게 */
+	.hero {
+		padding-block: 2rem 0.5rem;
+	}
+	.hero h1 {
+		font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
+	}
+	.hero .tagline {
+		max-width: 44rem;
+		font-size: var(--sl-text-base);
+	}
+
+	/* 홈: 요약 카드에 제목, 목록 카드는 가로 배치 */
+	.home-stats {
+		align-content: start;
+	}
+	.home .home-stats-title {
+		display: block;
+		margin: 0 0 0.25rem;
+		font-size: var(--sl-text-lg);
+		font-weight: 700;
+		color: var(--sl-color-white);
+	}
+	.home-tool {
+		flex-direction: row;
+		align-items: center;
+		gap: 1rem;
+		min-height: 0;
+	}
+	.home-glossary {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+.home .home-stats-title {
+	display: none; /* 모바일은 숫자 셋을 가로로만. 넓은 화면은 위 미디어 쿼리에서 다시 보인다 */
+}
+@media (min-width: 50rem) {
+	.home .home-stats-title {
+		display: block;
+	}
+}
+.home-tool-text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.125rem;
+}
+.home-tool-sub {
+	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-sm);
+	font-weight: 400;
+}
+
+/* 넓은 화면의 할 일 페이지: 본문 왼쪽, 마감일·완료는 스크롤해도 따라오는 오른쪽 칸 */
+.task-layout {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+.task-main {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	min-width: 0;
+}
+.task-side {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+@media (min-width: 72rem) {
+	:root:has(:is(.task-page, .schedule)) {
+		--sl-content-width: 64rem;
+	}
+	.task-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 20rem;
+		align-items: start;
+		gap: 1.5rem;
+	}
+	.task-main {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	.task-side {
+		grid-column: 2;
+		grid-row: 1;
+		position: sticky;
+		top: calc(var(--sl-nav-height) + 1rem);
+	}
+}
+
+/* ===== 할 일 상세의 정보 UI (페이지와 사이드 패널 공통) ===== */
+/* 어디서/언제까지: 라벨(아이콘)과 값을 한 줄씩 나열한 속성 목록 한 장 */
+.task-page-facts {
+	display: block;
+	overflow: hidden;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: var(--c-card-bg);
+}
+.task-page-facts .task-page-fact {
+	padding: 0.875rem 1.25rem;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+.task-page-facts .task-page-fact + .task-page-fact {
+	border-top: 1px solid var(--sl-color-hairline);
+}
+.task-page-facts .task-page-fact-text {
+	font-weight: 600;
+}
+@media (min-width: 36rem) {
+	.task-page-facts .task-page-fact {
+		display: grid;
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		gap: 1rem;
+		align-items: start;
+	}
+	.task-page-facts .task-page-fact .task-page-fact-text {
+		margin-top: 0;
+	}
+}
+
+/* 본문: 번호 목록은 단계 표시(연결선), "놓치기 쉬운 점"은 경고 카드, 인용은 안내 상자 */
+.task-body ol {
+	counter-reset: step;
+	margin: 0.75rem 0;
+	padding: 0;
+	list-style: none;
+}
+.task-body ol > li {
+	position: relative;
+	margin: 0;
+	padding: 0 0 1rem 2.5rem;
+	counter-increment: step;
+}
+.task-body ol > li::before {
+	content: counter(step);
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: grid;
+	place-items: center;
+	width: 1.625rem;
+	height: 1.625rem;
+	border-radius: 999px;
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+	font-size: var(--sl-text-xs);
+	font-weight: 700;
+}
+.task-body ol > li:not(:last-child)::after {
+	content: '';
+	position: absolute;
+	left: 0.78rem;
+	top: 1.875rem;
+	bottom: 0.25rem;
+	width: 2px;
+	background: var(--sl-color-hairline);
+}
+.task-body [id='놓치기-쉬운-점'] {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin-top: 1.5rem;
+}
+.task-body [id='놓치기-쉬운-점']::before {
+	content: '!';
+	display: grid;
+	place-items: center;
+	width: 1.375rem;
+	height: 1.375rem;
+	border-radius: 999px;
+	background: var(--c-mark-bg);
+	color: var(--c-mark-fg);
+	font-size: var(--sl-text-xs);
+	font-weight: 800;
+}
+.task-body [id='놓치기-쉬운-점'] + ul {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.task-body [id='놓치기-쉬운-점'] + ul > li {
+	margin: 0;
+	padding: 0.75rem 1rem;
+	border-radius: var(--radius-lg);
+	background: var(--c-mark-bg);
+	color: var(--c-mark-fg);
+}
+.task-body blockquote {
+	margin-inline: 0;
+	padding: 0.75rem 1rem;
+	border: 0;
+	border-left: 4px solid var(--sl-color-accent);
+	border-radius: var(--radius-lg);
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+}
+
+/* 공식 출처: 링크 한 줄씩 카드 */
+.task-page .sources ul {
+	display: grid;
+	gap: 0.5rem;
+	margin: 0.5rem 0 0;
+	padding: 0;
+	list-style: none;
+}
+.task-page .sources li {
+	margin: 0;
+}
+.task-page .sources a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.75rem 1rem;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-lg);
+	background: var(--c-card-bg);
+	text-decoration: none;
+}
+.task-page .sources a::after {
+	content: '↗';
+	flex-shrink: 0;
+	color: var(--sl-color-gray-3);
+}
+.task-page .sources a:hover {
+	border-color: var(--sl-color-accent);
+}
+.task-next-link {
+	position: relative;
+	padding-right: 2rem;
+}
+.task-next-link::after {
+	content: '→';
+	position: absolute;
+	right: 0;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--sl-color-text-accent);
+	font-weight: 700;
+}
+
+/* ===== 사이드 패널 (scripts/drawer.ts) — 데스크톱 전용 ===== */
+.task-drawer {
+	display: none;
+}
+@media (min-width: 50rem) {
+	.task-drawer {
+		position: fixed;
+		inset: 0 0 0 auto;
+		margin: 0;
+		width: min(36rem, 100vw);
+		max-width: none;
+		height: 100dvh;
+		max-height: none;
+		padding: 0;
+		border: 0;
+		border-left: 1px solid var(--sl-color-hairline);
+		background: var(--c-page-bg);
+		color: var(--sl-color-white);
+	}
+	.task-drawer[open] {
+		display: flex;
+		flex-direction: column;
+		animation: drawer-in 0.2s ease-out;
+	}
+	.task-drawer::backdrop {
+		background: rgb(0 0 0 / 0.35);
+	}
+	.drawer-bar {
+		display: flex;
+		flex: none;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.5rem 1rem;
+		border-bottom: 1px solid var(--sl-color-hairline);
+		background: var(--c-card-bg);
+	}
+	.drawer-close {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-lg);
+		background: none;
+		color: var(--sl-color-white);
+		cursor: pointer;
+	}
+	.drawer-close:hover {
+		background: var(--sl-color-gray-6);
+	}
+	.drawer-close svg {
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+	.drawer-where {
+		flex: 1;
+		min-width: 0;
+		overflow: hidden;
+		color: var(--sl-color-gray-3);
+		font-size: var(--sl-text-sm);
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+	.drawer-page {
+		flex: none;
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+	}
+	.drawer-body {
+		flex: 1;
+		overflow-y: auto;
+		padding: 1.25rem;
+	}
+	.drawer-body[aria-busy='true'] {
+		opacity: 0.5;
+	}
+	.drawer-title {
+		margin: 0 0 1rem;
+		font-size: var(--sl-text-2xl);
+		font-weight: 700;
+		line-height: 1.35;
+	}
+	/* 한 칸으로: 마감일·완료가 맨 위, 그 아래 속성·준비물·자세히 */
+	.task-drawer .task-layout {
+		display: flex;
+		flex-direction: column;
+	}
+	.task-drawer .task-side {
+		position: static;
+	}
+	html:has(.task-drawer[open]) {
+		overflow: hidden;
+	}
+}
+@keyframes drawer-in {
+	from {
+		transform: translateX(2rem);
+		opacity: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.task-drawer[open] {
+		animation: none;
+	}
+}
+
+/* 내 마감일: 설명이 길면 D-day 아래로 내려 글자가 좁은 칸에 쪼개지지 않게 */
+.my-due-main {
+	flex-wrap: wrap;
+	row-gap: 0.5rem;
+}
+.my-due-main > div {
+	flex: 1 1 12rem;
+	min-width: 12rem;
+}
+
+/* 소개 랜딩(/) */
+.landing-trust {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin: 0 0 1.25rem;
+	padding: 0;
+	list-style: none;
+}
+.landing-trust li {
+	padding: 0.375rem 0.75rem;
+	border-radius: 999px;
+	background: var(--c-card-bg);
+	border: 1px solid var(--sl-color-hairline);
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-2);
+}
+.landing-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.75rem;
+}
+@media (min-width: 40rem) {
+	.landing-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1rem;
+	}
+}
+.landing-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+	color: inherit;
+	text-decoration: none;
+}
+.landing-card:hover {
+	border-color: var(--sl-color-accent);
+}
+.landing-card-title {
+	font-size: var(--sl-text-lg);
+	font-weight: 700;
+	color: var(--sl-color-white);
+}
+.landing-card-text {
+	color: var(--sl-color-gray-2);
+	line-height: 1.55;
+}
+
+/* 히어로 버튼: 위의 :where(a)(레이어 밖)가 Starlight 레이어 규칙을 이겨 글자색이 배경색과 같아졌다 */
+.sl-link-button.primary {
+	color: var(--sl-color-text-invert);
 }

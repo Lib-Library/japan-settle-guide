@@ -1,15 +1,35 @@
 ---
-// 모든 페이지 제목 아래에 "마지막 확인일"을 표시하고,
+// 제목 위에 "지금 어느 메뉴 안인지"(아이콘+메뉴 이름), 아래에 "마지막 확인일"을 표시하고,
 // 오래된 페이지에는 경고를, needsExpert 페이지에는 전문가 확인 안내를 붙인다.
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import ExpertNote from '../ExpertNote.astro';
 import { formatDate, isStale } from '../../lib/taxonomy';
+
+// 아이콘은 BottomNav.astro와 같은 것. 할 일 페이지(/tasks/)는 시기별 체크리스트 소속
+const SECTIONS = [
+	{ prefix: '/my/', label: '내 일정', href: '/my/', icon: 'M4 6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14H4zM4 10h16M8 3v4M16 3v4' },
+	{ prefix: '/timeline/', also: '/tasks/', label: '시기별 체크리스트', href: '/timeline/', icon: 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2' },
+	{ prefix: '/topics/', label: '주제별 가이드', href: '/topics/', icon: 'M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M8 7h7' },
+	{ prefix: '/glossary/', label: '일본어 용어집', href: '/glossary/', icon: 'M5 5h14v10H9l-4 4z' },
+];
+const path = Astro.url.pathname;
+const section = SECTIONS.find((x) => path.startsWith(x.prefix) || (x.also && path.startsWith(x.also)));
 
 const { lastVerified, needsExpert } = Astro.locals.starlightRoute.entry.data;
 // 404 등 Starlight 자체 페이지에는 lastVerified가 없다.
 const stale = lastVerified ? isStale(lastVerified) : false;
 ---
 
+{
+	section && (
+		<p class="page-eyebrow">
+			<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d={section.icon} />
+			</svg>
+			{path === section.href ? section.label : <a href={section.href}>{section.label}</a>}
+		</p>
+	)
+}
 <Default />
 {
 	lastVerified && (

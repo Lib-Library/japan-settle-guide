@@ -1,5 +1,6 @@
 ---
 title: (병역 의무자) 병무청 국외여행허가 확인하기
+summary: "병역을 마치지 않은 남성만 해당합니다. 출국 전에 병무청 국외여행허가를 받아야 하며, 허가 없이 출국하면 병역법 위반입니다."
 phase: pre-arrival
 topic: pre-arrival
 order: 5

@@ -1,5 +1,6 @@
 ---
 title: 급여 받을 은행 계좌 만들기
+summary: "필요 서류는 은행마다 다르니 가기 전에 확인하세요. 전입신고를 마쳐 재류카드에 주소가 있어야 대부분 개설할 수 있습니다."
 term: { ja: 銀行口座, reading: 긴코코자 }
 phase: arrival-2w
 topic: finance

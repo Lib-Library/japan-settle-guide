@@ -117,7 +117,11 @@ function basePlanItem(task: PlanTask, arrival: string): PlanItem {
 /** 이번 주 = 오늘 포함 7일 (오늘 ~ 6일 뒤). 각 묶음은 날짜순. */
 export function groupSchedule(items: PlanItem[], today: string, done: ReadonlySet<string>): Schedule {
 	const s: Schedule = { overdue: [], preArrival: [], thisWeek: [], upcoming: [], undated: [], done: [] };
-	const sorted = [...items].sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'));
+	// 같은 날이면 기한 있는 일(법정·예상)을 권장 시기보다 먼저
+	const sorted = [...items].sort(
+		(a, b) =>
+			(a.date ?? '9999').localeCompare(b.date ?? '9999') || Number(a.kind === 'window') - Number(b.kind === 'window'),
+	);
 	for (const it of sorted) {
 		if (done.has(it.id)) s.done.push(it);
 		else if (!it.date) s.undated.push(it);

@@ -61,6 +61,9 @@ function render() {
 	document.dispatchEvent(new CustomEvent(PROGRESS_EVENT));
 }
 
+/** 새로 그린 체크칸(사이드 패널 등)을 저장된 진행 상황에 맞춘다. initChecklist 뒤에 부른다. */
+export const syncChecklist = render;
+
 /** 체크 표시·준비물 체크를 모두 지운다 (진행 상황 초기화, 입국일과 함께 지우기) */
 export function resetProgress() {
 	progress = {};

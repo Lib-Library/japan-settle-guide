@@ -1,5 +1,6 @@
 ---
 title: 집 구하고 임대 계약하기
+summary: "방 보기, 입주 신청과 심사, 중요사항 설명, 계약과 초기 비용, 입주 순서입니다. 보증인이 없으면 보증회사를 씁니다."
 term: { ja: 賃貸契約, reading: 진타이 게이야쿠 }
 phase: pre-arrival
 topic: housing

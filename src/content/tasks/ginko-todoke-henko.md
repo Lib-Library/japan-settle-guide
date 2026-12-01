@@ -1,5 +1,6 @@
 ---
 title: 주소·재류기간이 바뀌면 은행에 알리기
+summary: "주소, 재류자격, 재류기간이 바뀌면 거래하는 은행마다 직접 알리세요. 은행은 자동으로 알지 못합니다."
 phase: first-1y
 topic: finance
 order: 40

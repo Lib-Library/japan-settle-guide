@@ -1,5 +1,6 @@
 ---
 title: 한국으로 송금할 방법 정하기 (등록 업체만 이용)
+summary: "은행이나 금융청에 등록된 송금 업체만 이용하세요. 마이넘버가 필요하니 첫 송금은 통지서를 받은 뒤로 잡으세요."
 term: { ja: 海外送金, reading: 가이가이 소킨 }
 phase: first-3m
 topic: finance

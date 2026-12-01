@@ -1,0 +1,15 @@
+---
+// 데스크톱 헤더의 메뉴. 홈(splash)에는 사이드바가 없어 내 일정으로 가는 길이 없었다.
+// 모바일에서는 헤더 오른쪽 묶음이 숨겨지고 하단 탭(BottomNav)이 같은 역할을 한다.
+const path = Astro.url.pathname;
+const NAV = [
+	{ href: '/my/', label: '내 일정', match: (p: string) => p.startsWith('/my/') },
+	{ href: '/timeline/', label: '시기별 체크리스트', match: (p: string) => p.startsWith('/timeline/') || p.startsWith('/tasks/') },
+	{ href: '/topics/', label: '주제별 가이드', match: (p: string) => p.startsWith('/topics/') },
+	{ href: '/glossary/', label: '일본어 용어집', match: (p: string) => p.startsWith('/glossary/') },
+];
+---
+
+<nav class="site-nav" aria-label="주요 메뉴" data-pagefind-ignore>
+	{NAV.map((n) => <a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a>)}
+</nav>

@@ -1,5 +1,6 @@
 ---
 title: 입국할 때 공항에서 재류카드 받기
+summary: "지정 공항에서는 입국 심사 때 재류카드를 바로 줍니다. 그 자리에서 이름, 생년월일, 재류기간을 확인하세요."
 term: { ja: 在留カード, reading: 자이류 카도 }
 phase: pre-arrival
 topic: pre-arrival

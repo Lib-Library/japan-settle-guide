@@ -1,5 +1,6 @@
 ---
 title: 회사에 「부양공제 등 신고서」 내기
+summary: "부양가족이 없어도 첫 급여 전날까지 반드시 냅니다. 내지 않으면 매달 세금이 더 많이 계산됩니다."
 term: { ja: 扶養控除等申告書, reading: 후요코조토 신코쿠쇼 }
 phase: arrival-2w
 topic: insurance-tax

@@ -76,3 +76,22 @@ export const formatDate = (d: Date) =>
 
 export const isStale = (d: Date, now = new Date()) =>
 	now.getTime() - d.getTime() > STALE_AFTER_DAYS * 24 * 60 * 60 * 1000;
+
+/**
+ * 할 일 페이지의 "다음 할 일": 같은 시기의 남은 일(권장 순서) → 다음 시기 → 앞 시기에 남긴 일.
+ * tasks는 시기·순서대로 정렬되어 있어야 한다. 선택 항목은 권하지 않는다.
+ */
+export function nextTask<T extends { id: string; phase: string; optional?: boolean }>(
+	tasks: T[],
+	currentId: string,
+	done: ReadonlySet<string>,
+): T | undefined {
+	const rank = (phase: string) => PHASES.findIndex((p) => p.id === phase);
+	const here = rank(tasks.find((t) => t.id === currentId)?.phase ?? '');
+	const left = tasks.filter((t) => t.id !== currentId && !t.optional && !done.has(t.id));
+	return (
+		left.find((t) => rank(t.phase) === here) ??
+		left.find((t) => rank(t.phase) > here) ??
+		left[0]
+	);
+}

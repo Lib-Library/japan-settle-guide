@@ -130,7 +130,15 @@ function render() {
 		: inStrip.length
 			? '이날은 마감이 없어요. 점이 있는 날을 눌러 보세요.'
 			: '앞으로 2주 안에 마감이 없어요. 아래 「다가오는 일」을 확인하세요.';
-	document.querySelector('[data-day-list]')!.replaceChildren(...dayItems.map((it) => row(it, false, today, false)));
+	// 기한 있는 일(법정·예상)은 바로, 권장 시기 항목은 접어서 (기한 있는 일이 없으면 펼친다)
+	const must = dayItems.filter((it) => it.kind !== 'window');
+	const rec = dayItems.filter((it) => it.kind === 'window');
+	document.querySelector('[data-day-list]')!.replaceChildren(...must.map((it) => row(it, false, today, false)));
+	const recBox = document.querySelector<HTMLDetailsElement>('[data-day-rec]')!;
+	recBox.hidden = rec.length === 0;
+	if (!must.length) recBox.open = true;
+	recBox.querySelector('[data-day-rec-count]')!.textContent = String(rec.length);
+	recBox.querySelector('[data-day-rec-list]')!.replaceChildren(...rec.map((it) => row(it, false, today, false)));
 
 	const groups: Record<string, PlanItem[]> = { overdue: g.overdue, preArrival: g.preArrival, upcoming: later, undated: g.undated, done: g.done };
 	document.querySelectorAll<HTMLDetailsElement>('[data-group]').forEach((el) => {
