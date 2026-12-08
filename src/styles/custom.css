@@ -3163,6 +3163,7 @@ body:has(:is(.home, .task-page, .schedule)) {
 
 .stamp-dialog {
 	width: min(24rem, calc(100vw - 2rem));
+	margin: auto;
 	padding: 2rem 1.25rem 1.25rem;
 	border: 0;
 	border-radius: 1.25rem;

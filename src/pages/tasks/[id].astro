@@ -184,12 +184,12 @@ const rallyJson = toJson(rallyTasks);
 						</a>
 					</section>
 					<p class="task-page-links">
-						<a href={phase.href}>지도에서 보기</a>
+						<a href={phase.href}>{phase.label} 지도에서 보기</a>
 						<a href="/my/">마감 일정 보기</a>
 					</p>
 				</section>
 
-				<div class="stage-bottom">
+				<div class="stage-bottom" data-stage-bottom hidden>
 					<a class="rally-btn" href="#stage-learn" data-stage-next>다음</a>
 					<button type="button" class="rally-btn" data-stamp-btn data-stage-final hidden>완료하고 도장 받기</button>
 				</div>

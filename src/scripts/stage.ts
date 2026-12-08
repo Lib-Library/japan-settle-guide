@@ -22,6 +22,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 	const sections = links.map((a) => document.getElementById(a.hash.slice(1))!);
 	const nextLink = document.querySelector<HTMLAnchorElement>('[data-stage-next]')!;
 	const finalBtn = document.querySelector<HTMLElement>('[data-stage-final]')!;
+	const bottom = document.querySelector<HTMLElement>('[data-stage-bottom]')!;
 	let step = 0;
 
 	function paint() {
@@ -39,6 +40,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		}
 		// 아래 고정 도장 버튼은 마지막 구역에서만, 이미 도장이면 숨김
 		finalBtn.hidden = Boolean(after) || done;
+		bottom.hidden = nextLink.hidden && finalBtn.hidden;
 		document.querySelectorAll<HTMLElement>('[data-stamp-btn]:not([data-stage-final])').forEach((b) => (b.hidden = done));
 		document.querySelectorAll<HTMLElement>('[data-stamp-done]').forEach((b) => (b.hidden = !done));
 		const item = dueItem();
@@ -58,6 +60,17 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		{ rootMargin: '-40% 0px -55% 0px' },
 	);
 	sections.forEach((s) => io.observe(s));
+	// 짧은 페이지는 맨 아래까지 내려도 마지막 구역이 가운데에 못 들어온다: 끝까지 내리면 마지막 칸으로
+	window.addEventListener(
+		'scroll',
+		() => {
+			if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && step !== sections.length - 1) {
+				step = sections.length - 1;
+				paint();
+			}
+		},
+		{ passive: true },
+	);
 
 	const dialog = document.querySelector<HTMLDialogElement>('[data-stamp-dialog]')!;
 	const $ = <T extends HTMLElement = HTMLElement>(s: string) => dialog.querySelector<T>(s)!;
@@ -99,6 +112,10 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		}
 	});
 	$('[data-sd-close]').addEventListener('click', () => dialog.close());
+	// 바깥(배경)을 누르면 닫는다
+	dialog.addEventListener('click', (e) => {
+		if (e.target === dialog) dialog.close();
+	});
 	// 닫히면 도장 받기 버튼이 숨겨졌으므로 "도장 취소"로 초점을 돌린다
 	dialog.addEventListener('close', () => document.querySelector<HTMLElement>('[data-stamp-done] [data-stamp-undo]')?.focus());
 
