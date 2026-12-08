@@ -3239,3 +3239,21 @@ body {
 .home-tool {
 	font-weight: 500;
 }
+
+/* 본문·상세 페이지: 굵기는 600까지만 (도장 글자는 그대로) */
+.stat-v,
+.row-v,
+.task-step-title,
+.task-page-card-head h2,
+.task-page-summary,
+.task-more > summary,
+.task-next h2,
+.home-chip,
+.schedule .schedule-h,
+.schedule .day-head,
+.rally-list > summary,
+.rally-guide > summary,
+.book-phase-head,
+.stage-d {
+	font-weight: 600;
+}
