@@ -112,9 +112,11 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		}
 	});
 	$('[data-sd-close]').addEventListener('click', () => dialog.close());
-	// 바깥(배경)을 누르면 닫는다
+	// 바깥(배경)을 누르면 닫는다. dialog 자신의 여백 클릭도 target이 dialog라 좌표로 구분
 	dialog.addEventListener('click', (e) => {
-		if (e.target === dialog) dialog.close();
+		if (e.target !== dialog) return;
+		const r = dialog.getBoundingClientRect();
+		if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
 	});
 	// 닫히면 도장 받기 버튼이 숨겨졌으므로 "도장 취소"로 초점을 돌린다
 	dialog.addEventListener('close', () => document.querySelector<HTMLElement>('[data-stamp-done] [data-stamp-undo]')?.focus());
