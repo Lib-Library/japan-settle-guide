@@ -3283,6 +3283,9 @@ body:has(:is(.home, .task-page, .schedule)) {
 	font-weight: 700;
 }
 .book-phase-head a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
 	color: inherit;
 }
 .book-phase-head span {
@@ -3320,8 +3323,8 @@ body:has(:is(.home, .task-page, .schedule)) {
 .book-goal-empty {
 	display: grid;
 	place-items: center;
-	width: 3.25rem;
-	height: 3.25rem;
+	width: 3rem;
+	height: 3rem;
 	border: 2px dashed var(--jsg-line);
 	border-radius: 50%;
 	box-sizing: border-box;

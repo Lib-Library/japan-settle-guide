@@ -9,8 +9,7 @@ const FILE_NAME = 'japan-settle-stamps.png';
 
 function storageOk() {
 	try {
-		localStorage.setItem('jsg:probe', '1');
-		localStorage.removeItem('jsg:probe');
+		localStorage.setItem('jsg:progress:v1', localStorage.getItem('jsg:progress:v1') ?? '{}');
 		return true;
 	} catch {
 		return false;
@@ -49,23 +48,31 @@ export function initStampBook() {
 
 	let file: File | null = null;
 	$('[data-book-make]').addEventListener('click', async () => {
+		const btn = $<HTMLButtonElement>('[data-book-make]');
 		status.textContent = '';
-		const { counts, sub } = summary();
-		const png = await drawStampCard({
-			headline: '일본 정착 스탬프 랠리',
-			sub,
-			phases: phases.map((p) => ({ label: `${p.no}구간 · ${p.label}`, ...counts.byPhase[p.id] })),
-			footer: ['일본 정착 기초 가이드', location.host],
-		});
-		file = new File([png], FILE_NAME, { type: 'image/png' });
-		const img = $<HTMLImageElement>('[data-book-img]');
-		URL.revokeObjectURL(img.src);
-		img.src = URL.createObjectURL(png);
-		img.alt = `도장 ${counts.done}개 스탬프북 요약 이미지`;
-		$<HTMLAnchorElement>('[data-book-save]').href = img.src;
-		// 공유 시트는 사용자가 누른 순간에 열어야 해서 버튼을 따로 둔다 (만들기를 기다리는 사이 Safari가 막는다)
-		$('[data-book-share]').hidden = !navigator.canShare?.({ files: [file] });
-		$('[data-book-made]').hidden = false;
+		btn.disabled = true;
+		try {
+			const { counts, sub } = summary();
+			const png = await drawStampCard({
+				headline: '일본 정착 스탬프 랠리',
+				sub,
+				phases: phases.map((p) => ({ label: `${p.no}구간 · ${p.label}`, ...counts.byPhase[p.id] })),
+				footer: ['일본 정착 기초 가이드', location.host],
+			});
+			file = new File([png], FILE_NAME, { type: 'image/png' });
+			const img = $<HTMLImageElement>('[data-book-img]');
+			URL.revokeObjectURL(img.src);
+			img.src = URL.createObjectURL(png);
+			img.alt = `도장 ${counts.done}개 스탬프북 요약 이미지`;
+			$<HTMLAnchorElement>('[data-book-save]').href = img.src;
+			// 공유 시트는 사용자가 누른 순간에 열어야 해서 버튼을 따로 둔다 (만들기를 기다리는 사이 Safari가 막는다)
+			$('[data-book-share]').hidden = !navigator.canShare?.({ files: [file] });
+			$('[data-book-made]').hidden = false;
+		} catch {
+			status.textContent = '이미지를 만들지 못했습니다.';
+		} finally {
+			btn.disabled = false;
+		}
 	});
 	$('[data-book-share]').addEventListener('click', () => {
 		if (!file) return;
@@ -79,7 +86,11 @@ export function initStampBook() {
 			navigator.share({ url }).catch(() => {});
 			return;
 		}
-		navigator.clipboard?.writeText(url).then(
+		if (!navigator.clipboard) {
+			status.textContent = `주소: ${url}`;
+			return;
+		}
+		navigator.clipboard.writeText(url).then(
 			() => (status.textContent = '사이트 주소를 복사했어요.'),
 			() => (status.textContent = `주소를 복사하지 못했습니다: ${url}`),
 		);

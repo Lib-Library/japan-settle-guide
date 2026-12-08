@@ -24,7 +24,7 @@ export async function drawStampCard(card: StampCard): Promise<Blob> {
 	// 글꼴은 글자 범위별로 내려받으므로 그릴 글자를 알려 준다. CDN이 느리면 2초 뒤 시스템 글꼴로 그린다.
 	const text = [card.headline, card.sub, ...card.footer, ...card.phases.map((p) => p.label), '0123456789 /'].join('');
 	await Promise.race([
-		Promise.all([document.fonts.load(`400 16px ${FONT}`, text), document.fonts.load(`700 16px ${FONT}`, text)]).catch(() => {}),
+		Promise.all([document.fonts.load(`400 16px ${FONT}`, text), document.fonts.load(`700 16px ${FONT}`, text), document.fonts.load(`700 30px ${FONT_JA}`, '済')]).catch(() => {}),
 		new Promise((r) => setTimeout(r, 2000)),
 	]);
 
