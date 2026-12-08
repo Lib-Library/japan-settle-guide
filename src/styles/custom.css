@@ -3020,6 +3020,11 @@ body {
 	color: var(--jsg-muted);
 	font-weight: 500;
 }
+.rally-dot .stamp {
+	--s: 2.75rem;
+	justify-self: center;
+	align-self: center;
+}
 .rally-bubble {
 	display: none;
 }
