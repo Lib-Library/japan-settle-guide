@@ -55,17 +55,12 @@ const phases = buildRally(tasks).filter((p) => p.tasks.length > 0);
 
 	<section class="book-share" aria-labelledby="book-share-title">
 		<h2 id="book-share-title">일본 정착 스탬프 랠리</h2>
-		<p data-book-sub>도장 0개</p>
+		<!-- 진행 상황 이미지는 도장·입국일이 바뀔 때마다 다시 그린다. 그리기 전에는 자리만 잡아 둔다 -->
+		<img class="book-preview" data-book-img alt="" width="400" height="458" />
 		<div class="book-actions">
-			<button type="button" class="rally-btn-ghost" data-book-make>이미지 만들기</button>
+			<button type="button" class="rally-btn-ghost" data-book-share hidden>공유하기</button>
+			<a class="rally-btn-ghost" data-book-save href="#" download="japan-settle-stamps.png" aria-disabled="true">이미지 저장</a>
 			<button type="button" class="rally-btn-ghost" data-book-link>사이트 주소 보내기</button>
-		</div>
-		<div class="book-made" data-book-made hidden>
-			<img class="book-preview" data-book-img alt="" />
-			<div class="book-actions">
-				<button type="button" class="rally-btn-ghost" data-book-share hidden>공유하기</button>
-				<a class="rally-btn-ghost" data-book-save href="#" download="japan-settle-stamps.png">이미지 저장</a>
-			</div>
 		</div>
 		<p class="book-status" data-book-status role="status"></p>
 	</section>

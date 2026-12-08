@@ -2882,7 +2882,10 @@ body:has(:is(.home, .task-page, .schedule)) {
 	padding: 0;
 	list-style: none;
 }
+/* 칸과 도장을 한 줄 가운데에 맞춘다. 칸 안 도장은 기울이지 않는다 (작은 칸에서는 줄이 틀어져 보인다) */
 .book-cell {
+	display: grid;
+	place-items: center;
 	width: 1.25rem;
 	height: 1.25rem;
 	border: 2px dashed var(--jsg-line);
@@ -2940,6 +2943,9 @@ body:has(:is(.home, .task-page, .schedule)) {
 .book-legend .book-cell {
 	display: inline-block;
 }
+.book-cell .stamp {
+	transform: none;
+}
 .book-cell[data-done='true'] .stamp,
 .book-phase[data-complete='true'] .book-goal .stamp {
 	display: inline-flex;
@@ -2978,13 +2984,17 @@ body:has(:is(.home, .task-page, .schedule)) {
 	grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
 	gap: 0.625rem;
 }
-.book-made {
-	display: grid;
-	gap: 0.625rem;
-}
 .book-preview {
-	max-width: 100%;
+	justify-self: center;
+	width: 100%;
+	max-width: 25rem;
+	height: auto;
 	border-radius: 0.75rem;
+	background: #fff;
+}
+[data-book-save][aria-disabled='true'] {
+	pointer-events: none;
+	opacity: 0.5;
 }
 .book-foot {
 	display: grid;

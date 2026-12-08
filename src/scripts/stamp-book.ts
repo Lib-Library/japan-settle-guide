@@ -35,7 +35,7 @@ export function initStampBook() {
 	}
 
 	function render() {
-		const { done, counts, sub } = summary();
+		const { done, counts } = summary();
 		const arrival = getArrival();
 		const g = arrival ? groupSchedule(tasks.map((t) => planItem(t, arrival)), todayYmd(), done) : null;
 		const overdue = new Set(g?.overdue.map((it) => it.id));
@@ -51,37 +51,37 @@ export function initStampBook() {
 			el.querySelector('[data-book-count]')!.textContent = `${counts.byPhase[p.id].done} / ${counts.byPhase[p.id].total}`;
 			el.dataset.complete = String(phaseComplete(p, done));
 		});
-		$('[data-book-sub]').textContent = sub;
+		void drawPreview();
 	}
 
+	// 진행 상황 이미지: 렌더할 때마다 다시 그린다. 늦게 끝난 이전 그리기는 버린다
 	let file: File | null = null;
-	$('[data-book-make]').addEventListener('click', async () => {
-		const btn = $<HTMLButtonElement>('[data-book-make]');
-		status.textContent = '';
-		btn.disabled = true;
+	let drawing = 0;
+	async function drawPreview() {
+		const mine = ++drawing;
+		const { counts, sub } = summary();
 		try {
-			const { counts, sub } = summary();
 			const png = await drawStampCard({
 				headline: '일본 정착 스탬프 랠리',
 				sub,
 				phases: phases.map((p) => ({ label: `${p.no}구간 · ${p.label}`, ...counts.byPhase[p.id] })),
 				footer: ['일본 정착 기초 가이드', location.host],
 			});
+			if (mine !== drawing) return;
 			file = new File([png], FILE_NAME, { type: 'image/png' });
 			const img = $<HTMLImageElement>('[data-book-img]');
 			URL.revokeObjectURL(img.src);
 			img.src = URL.createObjectURL(png);
-			img.alt = `도장 ${counts.done}개 스탬프북 요약 이미지`;
-			$<HTMLAnchorElement>('[data-book-save]').href = img.src;
-			// 공유 시트는 사용자가 누른 순간에 열어야 해서 버튼을 따로 둔다 (만들기를 기다리는 사이 Safari가 막는다)
+			img.alt = `스탬프북 진행 상황: 도장 ${counts.done}개, ${phases.map((p) => `${p.no}구간 ${counts.byPhase[p.id].done}/${counts.byPhase[p.id].total}`).join(', ')}`;
+			const save = $<HTMLAnchorElement>('[data-book-save]');
+			save.href = img.src;
+			save.removeAttribute('aria-disabled');
+			// 공유 시트는 사용자가 누른 순간에 열어야 해서 버튼을 따로 둔다 (그리기를 기다리는 사이 Safari가 막는다)
 			$('[data-book-share]').hidden = !navigator.canShare?.({ files: [file] });
-			$('[data-book-made]').hidden = false;
 		} catch {
-			status.textContent = '이미지를 만들지 못했습니다.';
-		} finally {
-			btn.disabled = false;
+			if (mine === drawing) status.textContent = '진행 상황 이미지를 만들지 못했습니다.';
 		}
-	});
+	}
 	$('[data-book-share]').addEventListener('click', () => {
 		if (!file) return;
 		navigator.share({ files: [file], text: `${location.origin}/` }).catch((e) => {
