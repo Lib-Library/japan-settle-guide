@@ -1,5 +1,6 @@
 ---
 title: 전입신고 하기 (주소 등록)
+short: 전입신고
 summary: 창구에서 재류카드와 여권으로 신고하면 주거지 신고까지 한 번에 끝납니다. 입국 후 가장 먼저 하세요.
 term: { ja: 転入届, reading: 덴뉴토도케 }
 phase: arrival-2w

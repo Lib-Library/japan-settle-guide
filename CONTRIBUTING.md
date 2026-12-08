@@ -19,6 +19,7 @@
 ```markdown
 ---
 title: 할 일 이름 (무엇을)
+short: 짧은 이름              # 랠리 지도 노드 아래 표시 (10자 이하, 예: 전입신고)
 term: { ja: 転入届, reading: 덴뉴토도케 }   # 일본어 원어가 없으면 이 줄 삭제
 phase: arrival-2w            # pre-arrival | arrival-2w | first-3m | first-1y | leaving
 topic: registration          # src/lib/taxonomy.ts의 TOPICS 중 하나

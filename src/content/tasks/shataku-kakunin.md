@@ -1,5 +1,6 @@
 ---
 title: 회사 사택·주거 지원이 있는지 확인하기
+short: 사택 확인
 summary: "사택, 차상 사택, 주택 수당 중 무엇이 있는지에 따라 집 구하는 방법이 달라집니다. 입국 전에 회사에 물어보세요."
 term: { ja: 社宅, reading: 샤타쿠 }
 phase: pre-arrival

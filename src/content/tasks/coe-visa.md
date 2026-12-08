@@ -1,5 +1,6 @@
 ---
 title: 재류자격인정증명서(COE) 받고 취업 비자 신청하기
+short: COE·비자
 summary: "회사가 COE를 신청하고, 받으면 본인이 한국의 일본 공관에서 취업 비자를 받습니다. COE를 받은 날부터 3개월 안에 입국해야 합니다."
 term: { ja: 在留資格認定証明書, reading: 자이류시카쿠 닌테이 쇼메이쇼 }
 phase: pre-arrival

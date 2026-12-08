@@ -54,6 +54,8 @@ export const collections = {
 		loader: glob({ pattern: '**/*.md', base: './src/content/tasks' }),
 		schema: z.object({
 			title: z.string(),
+			// 랠리 지도 노드 아래 짧은 이름 (10자 이하). 없으면 제목에서 괄호를 빼고 줄인다 (src/lib/rally.ts shortOf)
+			short: z.string().max(10).optional(),
 			// 한 줄 요약(50자 안팎). 있으면 할 일 페이지 위에 보이고 본문은 "자세히 보기"로 접힌다. 없으면 본문이 그대로 펼쳐진다.
 			summary: z.string().optional(),
 			term: z.object({ ja: z.string(), reading: z.string() }).optional(),
