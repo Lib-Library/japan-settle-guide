@@ -3257,3 +3257,30 @@ body {
 .stage-d {
 	font-weight: 600;
 }
+
+/* 용어집 필터 */
+.glossary-q {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	margin-bottom: 1rem;
+	padding: 0 0.75rem;
+	border: 1px solid var(--sl-color-gray-4);
+	border-radius: var(--radius-lg);
+	background: var(--c-card-bg);
+	color: var(--sl-color-white);
+	font: inherit;
+}
+.glossary-q:focus-visible {
+	outline: 2px solid var(--sl-color-text-accent);
+	outline-offset: 2px;
+}
+.glossary-hint {
+	margin: 0 0 0.75rem;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.glossary-hint[hidden],
+.glossary-grid[hidden] {
+	display: none;
+}
