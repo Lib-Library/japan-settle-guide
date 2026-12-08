@@ -64,6 +64,14 @@ function render() {
 /** 새로 그린 체크칸(사이드 패널 등)을 저장된 진행 상황에 맞춘다. initChecklist 뒤에 부른다. */
 export const syncChecklist = render;
 
+/** 체크박스가 아닌 곳(도장 받기 버튼 등)에서 완료를 표시하거나 취소한다. 저장·다시 그리기는 체크박스와 같다. */
+export function markDone(id: string, on: boolean) {
+	if (on) progress[id] = true;
+	else delete progress[id];
+	save(progress);
+	render();
+}
+
 /** 체크 표시·준비물 체크를 모두 지운다 (진행 상황 초기화, 입국일과 함께 지우기) */
 export function resetProgress() {
 	progress = {};
@@ -83,10 +91,7 @@ export function initChecklist() {
 		const input = e.target as HTMLInputElement;
 		if (!input.matches?.('input[data-task-id]')) return;
 		const id = input.dataset.taskId!;
-		if (input.checked) progress[id] = true;
-		else delete progress[id];
-		save(progress);
-		render();
+		markDone(id, input.checked);
 	});
 
 	document.addEventListener('click', (e) => {

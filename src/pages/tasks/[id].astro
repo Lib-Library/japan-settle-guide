@@ -8,7 +8,11 @@ import TopicIcon from '../../components/TopicIcon.astro';
 import Sources from '../../components/Sources.astro';
 import VerifyText from '../../components/VerifyText.astro';
 import ProgressBar from '../../components/ProgressBar.astro';
-import { nextTask, PHASES, phaseOf, stepOf, topicOf } from '../../lib/taxonomy';
+import StampMark from '../../components/StampMark.astro';
+import StampDialog from '../../components/StampDialog.astro';
+import { buildRally, positionOf } from '../../lib/rally';
+import { getRallyTasks, toJson } from '../../lib/rally-tasks';
+import { nextTask, PHASES, phaseOf, topicOf } from '../../lib/taxonomy';
 
 type Task = CollectionEntry<'tasks'>;
 
@@ -26,7 +30,6 @@ const { task } = Astro.props;
 const { data } = task;
 const { Content } = await render(task);
 const phase = phaseOf(data.phase)!;
-const step = stepOf(data.phase, data.order);
 const term = data.term ? ` ${data.term.ja}(${data.term.reading})` : '';
 // 준비물 체크는 진행 상황 저장소(jsg:progress:v1)를 같이 쓴다. 파일명에는 ':'가 없어 할 일 키와 겹치지 않는다.
 // ponytail: 키가 목록 순서라 bring 순서를 바꾸면 체크가 다른 항목으로 옮겨 간다. 문제가 되면 항목 문장으로 키를 만든다.
@@ -39,6 +42,10 @@ const flow = (await getCollection('tasks'))
 	.map((t) => ({ id: t.id, title: t.data.title, phase: t.data.phase, phaseLabel: phaseOf(t.data.phase)!.label, optional: t.data.optional }));
 const upNext = nextTask(flow, task.id, new Set());
 const flowJson = JSON.stringify(flow).replace(/</g, '\\u003c');
+// 스테이지 위치(몇 구간 몇 번째)와 도장 대화상자용 데이터
+const rallyTasks = await getRallyTasks();
+const pos = positionOf(buildRally(rallyTasks), task.id)!;
+const rallyJson = toJson(rallyTasks);
 ---
 
 <StarlightPage
@@ -55,7 +62,22 @@ const flowJson = JSON.stringify(flow).replace(/</g, '\\u003c');
 	}}
 >
 	<div class="task-page not-content">
-		<p class="task-page-crumb"><a href={phase.href}>{phase.label}</a> · {step.label}</p>
+		<nav class="stage-nav" aria-label="스테이지 진행">
+			<a class="stage-close" href={phase.href} aria-label="지도로 돌아가기">
+				<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+					<path d="M18 6 6 18M6 6l12 12"></path>
+				</svg>
+			</a>
+			<ol class="stage-steps">
+				<li><a href="#stage-learn" data-stage-link>이해</a></li>
+				{data.bring.length > 0 && <li><a href="#stage-bring" data-stage-link>준비물</a></li>}
+				<li><a href="#stage-where" data-stage-link>하는 곳</a></li>
+				<li><a href="#stage-stamp" data-stage-link>도장</a></li>
+			</ol>
+			<span class="stage-d" data-stage-d></span>
+		</nav>
+
+		<p class="task-page-crumb">{pos.phase.no}구간 · {pos.index}번째 스테이지 · <a href={phase.href}>지도에서 보기</a></p>
 		<div class="task-page-head">
 			<TopicIcon topic={data.topic} />
 			<div>
@@ -70,39 +92,37 @@ const flowJson = JSON.stringify(flow).replace(/</g, '\\u003c');
 			</div>
 		</div>
 
-		{data.summary && <p class="task-page-summary">{data.summary}</p>}
-
 		<div class="task-layout">
 			<aside class="task-side" aria-label="마감일과 완료">
 				<MyDue task={task} />
 				<p class="task-next-done" data-next-done role="status" hidden>
-					<span data-next-done-text>완료했어요.</span> 다음 할 일: <a data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/my/'}>{upNext?.title ?? '내 일정 보기'}</a>
+					<span data-next-done-text>완료했어요.</span> 다음 할 일: <a data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/my/'}>{upNext?.title ?? '마감 일정 보기'}</a>
 				</p>
 			</aside>
 
 			<div class="task-main">
-				<div class="task-page-facts">
-					<div class="task-page-fact">
-						<p class="task-page-fact-label">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-								<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle>
-							</svg>어디서
-						</p>
-						<p class="task-page-fact-text"><VerifyText text={data.where} /></p>
-					</div>
-					<div class="task-page-fact">
-						<p class="task-page-fact-label">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-								<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>
-							</svg>언제까지
-						</p>
-						<p class="task-page-fact-text"><VerifyText text={data.deadline} /></p>
-					</div>
-				</div>
+				<section class="stage-section" id="stage-learn" aria-labelledby="stage-learn-title">
+					<h2 id="stage-learn-title" class="sr-only">이해</h2>
+					{data.summary && <p class="task-page-summary">{data.summary}</p>}
+					{
+						data.summary ? (
+							<details class="task-page-card task-more">
+								<summary>자세히 보기</summary>
+								<div class="task-body sl-markdown-content">
+									<Content />
+								</div>
+							</details>
+						) : (
+							<div class="task-page-card task-body sl-markdown-content">
+								<Content />
+							</div>
+						)
+					}
+				</section>
 
 				{
 					data.bring.length > 0 && (
-						<section class="task-page-card" aria-labelledby="bring-title">
+						<section class="stage-section task-page-card" id="stage-bring" aria-labelledby="bring-title">
 							<div class="task-page-card-head">
 								<h2 id="bring-title">준비물</h2>
 								<ProgressBar ids={bringIds} label="챙김" />
@@ -123,51 +143,77 @@ const flowJson = JSON.stringify(flow).replace(/</g, '\\u003c');
 					)
 				}
 
-				{
-					data.summary ? (
-						<details class="task-page-card task-more">
-							<summary>자세히 보기</summary>
-							<div class="task-body sl-markdown-content">
-								<Content />
-							</div>
-						</details>
-					) : (
-						<section class="task-page-card task-body sl-markdown-content">
-							<Content />
-						</section>
-					)
-				}
-
-				<Sources sources={data.sources} heading={`공식 출처 ${data.sources.length}개`} />
-
-				<section class="task-page-card task-next" aria-labelledby="next-title">
-					<h2 id="next-title">다음 할 일</h2>
-					<a class="task-next-link" data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/my/'}>
-						<span class="task-next-phase" data-next-phase>{upNext?.phaseLabel ?? '모든 할 일을 마쳤어요'}</span>
-						<span class="task-next-title" data-next-title>{upNext?.title ?? '내 일정 보기'}</span>
-					</a>
+				<section class="stage-section" id="stage-where" aria-labelledby="stage-where-title">
+					<h2 id="stage-where-title" class="sr-only">하는 곳</h2>
+					<div class="task-page-facts">
+						<div class="task-page-fact">
+							<p class="task-page-fact-label">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+									<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="9" r="2.5"></circle>
+								</svg>어디서
+							</p>
+							<p class="task-page-fact-text"><VerifyText text={data.where} /></p>
+						</div>
+						<div class="task-page-fact">
+							<p class="task-page-fact-label">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+									<circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path>
+								</svg>언제까지
+							</p>
+							<p class="task-page-fact-text"><VerifyText text={data.deadline} /></p>
+						</div>
+					</div>
 				</section>
 
-				<p class="task-page-links">
-					<a href={phase.href}>{phase.label} 할 일 전체 보기</a>
-					<a href="/my/">내 일정 보기</a>
-				</p>
+				<section class="stage-section" id="stage-stamp" aria-labelledby="stage-stamp-title">
+					<h2 id="stage-stamp-title" class="sr-only">도장</h2>
+					<Sources sources={data.sources} heading={`공식 출처 ${data.sources.length}개`} />
+					<div class="stage-stamp">
+						<button type="button" class="rally-btn" data-stamp-btn>완료하고 도장 받기</button>
+						<div class="stage-stamp-done" data-stamp-done hidden>
+							<StampMark size="md" label="도장 받음" />
+							<p>도장을 받았어요.</p>
+							<button type="button" class="rally-btn-ghost" data-stamp-undo>도장 취소</button>
+						</div>
+					</div>
+					<section class="task-page-card task-next" aria-labelledby="next-title">
+						<h2 id="next-title">다음 스테이지</h2>
+						<a class="task-next-link" data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/my/'}>
+							<span class="task-next-phase" data-next-phase>{upNext?.phaseLabel ?? '모든 할 일을 마쳤어요'}</span>
+							<span class="task-next-title" data-next-title>{upNext?.title ?? '마감 일정 보기'}</span>
+						</a>
+					</section>
+					<p class="task-page-links">
+						<a href={phase.href}>지도에서 보기</a>
+						<a href="/my/">마감 일정 보기</a>
+					</p>
+				</section>
+
+				<div class="stage-bottom">
+					<a class="rally-btn" href="#stage-learn" data-stage-next>다음</a>
+					<button type="button" class="rally-btn" data-stamp-btn data-stage-final hidden>완료하고 도장 받기</button>
+				</div>
 			</div>
 		</div>
+		<StampDialog />
 	</div>
 </StarlightPage>
 
 <script type="application/json" id="jsg-flow-data" data-id={task.id} data-phase-href={phase.href} set:html={flowJson} />
+<script type="application/json" id="jsg-rally-data" data-id={task.id} set:html={rallyJson} />
 
 <script>
 	import { initChecklist } from '../../scripts/checklist';
+	import { initStage } from '../../scripts/stage';
 	import { initTaskNext, type Flow } from '../../scripts/task-next';
+	import type { RallyTask } from '../../lib/rally';
 
+	initChecklist();
 	const data = document.getElementById('jsg-flow-data')!;
 	initTaskNext(document, JSON.parse(data.textContent ?? '[]') as Flow[], data.dataset.id!);
+	const rally = document.getElementById('jsg-rally-data')!;
+	initStage(rally.dataset.id!, JSON.parse(rally.textContent ?? '[]') as RallyTask[]);
 
 	// 사이드바에 없는 페이지라 현재 위치가 비어 보인다: 소속 시기를 현재 위치로 표시
 	document.querySelectorAll(`.sidebar-content a[href="${data.dataset.phaseHref}"]`).forEach((a) => a.setAttribute('aria-current', 'page'));
-
-	initChecklist();
 </script>
