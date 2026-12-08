@@ -1,4 +1,4 @@
-// 할 일의 "내 마감일" 상자([data-my-due])를 채운다. 안건 페이지와 사이드 패널(drawer.ts)이 함께 쓴다.
+// 할 일의 "내 마감일" 상자([data-my-due])를 채운다. 할 일 페이지와 사이드 패널(drawer.ts)이 함께 쓴다.
 import { daysBetween, dLabel, formatKo, planItem, todayYmd, type Due, type PlanItem } from '../lib/due';
 import { taskEvent } from '../lib/ics';
 import { editArrival, getArrival, onArrivalChange } from './arrival';
@@ -23,7 +23,10 @@ export function initMyDue(box: HTMLElement) {
 		const { id, phase, due, deadline } = box.dataset;
 		current = planItem({ id: id!, phase: phase!, due: due ? (JSON.parse(due) as Due) : undefined }, arrival);
 		const today = todayYmd();
-		box.querySelector('[data-my-due-d]')!.textContent = dLabel(daysBetween(today, current.date!));
+		const left = daysBetween(today, current.date!);
+		const d = box.querySelector<HTMLElement>('[data-my-due-d]')!;
+		d.textContent = dLabel(left);
+		d.classList.toggle('is-late', left < 0);
 		box.querySelector('[data-my-due-text]')!.textContent = `${formatKo(current.date!, today)}까지`;
 		const badge = box.querySelector<HTMLElement>('[data-my-due-badge]')!;
 		badge.hidden = !BADGE[current.kind];

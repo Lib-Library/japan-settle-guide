@@ -1,6 +1,6 @@
-// 결재 현황(결재함 맨 위): 구간별 결재 칸 칠하기(입국일이 있으면 기한 지남·7일 안 칸 표시)와 요약 한 줄.
+// 진행 현황(마감 일정 맨 위): 구간별 결재 칸 칠하기(입국일이 있으면 기한 지남·7일 안 칸 표시)와 요약 한 줄.
 import { groupSchedule, planItem, todayYmd } from '../lib/due';
-import { buildRally, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
+import { activePhase, buildRally, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
 import { getProgress, PROGRESS_EVENT } from './checklist';
 
@@ -21,6 +21,7 @@ export function initStampBook() {
 	const phases = buildRally(tasks).filter((p) => p.tasks.length > 0);
 	$('[data-book-storage]').hidden = storageOk();
 
+	let opened = false;
 	function render() {
 		const p = getProgress();
 		const done = new Set(Object.keys(p).filter((k) => p[k]));
@@ -40,8 +41,24 @@ export function initStampBook() {
 			el.querySelector('[data-book-count]')!.textContent = `${counts.byPhase[ph.id].done} / ${counts.byPhase[ph.id].total}`;
 			el.dataset.complete = String(phaseComplete(ph, done));
 		});
-		const parts = [`결재 완료 ${counts.done}건`, `남은 안건 ${counts.total - counts.done}건`];
-		if (g) parts.push(`기한 초과 ${g.overdue.length}건`, `7일 안 ${g.thisWeek.length}건`);
+		root.querySelectorAll<HTMLElement>('[data-book-phase]').forEach((el) => {
+			const mine = new Set(phases.find((x) => x.id === el.dataset.bookPhase)!.tasks.map((t) => t.id));
+			const late = [...overdue].filter((id) => mine.has(id)).length;
+			const near = [...soon].filter((id) => mine.has(id)).length;
+			const chip = el.querySelector<HTMLElement>('[data-book-late]')!;
+			chip.hidden = late + near === 0;
+			chip.dataset.kind = late ? 'late' : 'soon';
+			chip.textContent = late ? `기한 지남 ${late}` : `7일 안 ${near}`;
+		});
+		// 처음 한 번만 지금 구간을 펼친다 (이후 접고 펴는 것은 사용자가 정한다)
+		if (!opened) {
+			opened = true;
+			const now = activePhase(phases, done, arrival, todayYmd());
+			const details = root.querySelector<HTMLDetailsElement>(`[data-book-phase="${now}"] details`);
+			if (details) details.open = true;
+		}
+		const parts = [`도장 ${counts.done}개`, `남은 할 일 ${counts.total - counts.done}개`];
+		if (g) parts.push(`기한 지남 ${g.overdue.length}개`, `7일 안 ${g.thisWeek.length}개`);
 		$('[data-book-summary]').textContent = parts.join(' · ');
 	}
 

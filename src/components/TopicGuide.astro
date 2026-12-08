@@ -21,7 +21,7 @@ const topics = (await getCollection('docs', ({ id }) => id.startsWith('topics/')
 					<a class="home-card home-tool home-topic" href={`/topics/${t.id}/`}>
 						<TopicIcon topic={t.id} />
 						<span>{t.label}</span>
-						{t.count > 0 && <span class="home-topic-count">안건 {t.count}건</span>}
+						{t.count > 0 && <span class="home-topic-count">할 일 {t.count}개</span>}
 					</a>
 				))
 			}

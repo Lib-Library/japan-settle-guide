@@ -1,8 +1,8 @@
-// 결재함 페이지: 입국일로 할 일을 묶어 그린다. Todoist '다가오는 일'처럼 날짜 머리글 아래에 줄을 둔다.
-// 지난 기한 / 다가오는 기한(날짜별) / 입국 전 할 일(입국 뒤 확인용) / 날짜 없는 일 / 완료. 진행 상황은 위의 결재 현황이 보여 준다.
+// 마감 일정 페이지: 입국일로 할 일을 묶어 그린다. Todoist '다가오는 일'처럼 날짜 머리글 아래에 줄을 둔다.
+// 지난 기한 / 다가오는 기한(날짜별) / 입국 전 할 일(입국 뒤 확인용) / 날짜 없는 일 / 완료. 진행 상황은 위의 진행 현황이 보여 준다.
 // 줄: 제목 + 작은 정보 줄(날짜·종류·주제) + 오른쪽 결재란(테 색 = 기한 종류, 체크하면 済 도장).
 // 체크칸은 기존 체크리스트와 같은 data-task-id를 써서 진행 상황이 공유된다.
-import { daysBetween, formatKo, groupSchedule, isPastPreArrival, planItem, relLabel, todayYmd, type Due, type PlanItem } from '../lib/due.ts';
+import { daysBetween, formatKo, isPastPreArrival, planItem, relLabel, todayYmd, type Due, type PlanItem } from '../lib/due.ts';
 import { taskEvent } from '../lib/ics.ts';
 import { getArrival, onArrivalChange } from './arrival.ts';
 import { BADGE, downloadIcs } from './calendar.ts';
@@ -24,18 +24,9 @@ let items: PlanItem[] = [];
 /** 방금 체크한 줄이 사라지는 효과가 끝날 때까지 다시 그리기를 미룬다 */
 let holdUntil = 0;
 const LEAVE_MS = 300;
-const WEEK = ['일', '월', '화', '수', '목', '금', '토'];
 
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}) =>
 	Object.assign(document.createElement(tag), props);
-
-/** 날짜 머리글: '오늘 · 12월 8일 · 화요일', '12월 16일 · 수요일 · 8일 남음' */
-function dayLabel(ymd: string, today: string) {
-	const left = daysBetween(today, ymd);
-	const rel = left === 0 ? '오늘 · ' : left === 1 ? '내일 · ' : '';
-	const wd = WEEK[new Date(`${ymd}T00:00:00Z`).getUTCDay()];
-	return { main: `${rel}${formatKo(ymd, today)}`, sub: ` · ${wd}요일${left > 1 ? ` · ${relLabel(left)}` : ''}` };
-}
 
 /** showDate: 날짜 머리글 밑이 아닌 묶음(지난 기한·입국 전·날짜 없음·완료)은 정보 줄에 날짜를 쓴다 */
 function row(item: PlanItem, done: boolean, today: string, showDate: boolean): HTMLLIElement {
@@ -73,56 +64,45 @@ function row(item: PlanItem, done: boolean, today: string, showDate: boolean): H
 
 function render() {
 	const arrival = getArrival();
-	document.querySelector<HTMLElement>('[data-schedule]')!.hidden = !arrival;
-	document.querySelector<HTMLElement>('[data-schedule-empty]')!.hidden = Boolean(arrival);
-	if (!arrival) return;
+	document.querySelector<HTMLElement>('[data-ics-wrap]')!.hidden = !arrival;
 
 	// 체크칸을 다시 만들면 포커스가 사라지므로, 새로 만든 같은 체크칸으로 옮긴다
 	const active = document.activeElement as HTMLElement | null;
-	const focusedId = active?.closest?.('[data-schedule]') ? active.dataset.taskId : undefined;
+	const focusedId = active?.closest?.('[data-phase-tasks]') ? active.dataset.taskId : undefined;
 
 	const today = todayYmd();
 	const progress = getProgress();
 	const done = new Set(Object.keys(progress).filter((id) => progress[id]));
-	items = tasks.map((t) => planItem(t, arrival));
-	const g = groupSchedule(items, today, done);
+	items = tasks.map((t) => (arrival ? planItem(t, arrival) : { id: t.id, date: null, kind: 'none' as const }));
 
-	const status = document.querySelector<HTMLElement>('[data-status]')!;
-	status.className = g.overdue.length ? 'schedule-status is-overdue' : 'schedule-status is-ok';
-	status.textContent = g.overdue.length
-		? `기한 초과 ${g.overdue.length}건 — 아래 「기한 초과」부터 결재하세요`
-		: '기한 초과 없음';
+	// 구간마다 안 끝낸 일(권장 순서) → 끝낸 일(접어 둠). 순서는 도장 칸(stamp-book)의 순서를 따른다
+	document.querySelectorAll<HTMLElement>('[data-book-phase]').forEach((phaseEl) => {
+		const order = [...phaseEl.querySelectorAll<HTMLElement>('[data-book-cell]')].map((c) => c.dataset.bookCell!);
+		const mine = order.map((id) => items.find((it) => it.id === id)!).filter(Boolean);
+		const open = mine.filter((it) => !done.has(it.id));
+		const closed = mine.filter((it) => done.has(it.id));
 
-	const groups: Record<string, PlanItem[]> = { overdue: g.overdue, preArrival: g.preArrival, undated: g.undated, done: g.done };
-	document.querySelectorAll<HTMLDetailsElement>('[data-group]').forEach((el) => {
-		const key = el.dataset.group!;
-		const list = groups[key];
-		el.hidden = list.length === 0;
-		el.querySelector('[data-group-count]')!.textContent = String(list.length);
-		el.querySelector('[data-group-list]')!.replaceChildren(...list.map((it) => row(it, done.has(it.id), today, true)));
+		const nodes: Node[] = [];
+		if (open.length) {
+			const ul = el('ul', { className: 'schedule-list' });
+			ul.append(...open.map((it) => row(it, false, today, true)));
+			nodes.push(ul);
+		} else {
+			nodes.push(el('p', { className: 'schedule-empty', textContent: '이 구간의 할 일을 모두 마쳤어요.' }));
+		}
+		if (closed.length) {
+			const d = el('details', { className: 'phase-done' });
+			d.append(el('summary', { textContent: `끝낸 일 ${closed.length}개` }));
+			const ul = el('ul', { className: 'schedule-list' });
+			ul.append(...closed.map((it) => row(it, true, today, true)));
+			d.append(ul);
+			nodes.push(d);
+		}
+		phaseEl.querySelector('[data-phase-tasks]')!.replaceChildren(...nodes);
 	});
 
-	// 다가오는 기한: 날짜별 머리글 + 그날의 줄 (같은 날은 기한 있는 일이 권장보다 먼저, groupSchedule 정렬)
-	const upcoming = [...g.thisWeek, ...g.upcoming];
-	const byDate = new Map<string, PlanItem[]>();
-	for (const it of upcoming) byDate.set(it.date!, [...(byDate.get(it.date!) ?? []), it]);
-	document.querySelector('[data-upcoming-count]')!.textContent = String(upcoming.length);
-	document.querySelector<HTMLElement>('[data-upcoming-empty]')!.hidden = upcoming.length > 0;
-	document.querySelector('[data-upcoming-days]')!.replaceChildren(
-		...[...byDate].map(([ymd, list]) => {
-			const day = el('section', { className: 'schedule-day' });
-			const { main, sub } = dayLabel(ymd, today);
-			const head = el('h3', { className: daysBetween(today, ymd) === 0 ? 'day-head is-today' : 'day-head', textContent: main });
-			head.append(el('span', { textContent: sub }));
-			const ul = el('ul', { className: 'schedule-list' });
-			ul.append(...list.map((it) => row(it, false, today, false)));
-			day.append(head, ul);
-			return day;
-		}),
-	);
-
 	if (focusedId) {
-		const input = document.querySelector<HTMLInputElement>(`[data-schedule] input[data-task-id="${focusedId}"]`);
+		const input = document.querySelector<HTMLInputElement>(`[data-phase-tasks] input[data-task-id="${focusedId}"]`);
 		const group = input?.closest<HTMLDetailsElement>('details');
 		if (group) group.open = true;
 		input?.focus();
@@ -141,7 +121,7 @@ export function initSchedule() {
 		'change',
 		(e) => {
 			const input = e.target as HTMLInputElement;
-			if (!input.matches?.('[data-schedule] .task-check') || !input.checked) return;
+			if (!input.matches?.('[data-phase-tasks] .task-check') || !input.checked) return;
 			input.closest('.schedule-item')?.classList.add('is-leaving');
 			holdUntil = performance.now() + LEAVE_MS;
 		},

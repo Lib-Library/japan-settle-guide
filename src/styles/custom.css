@@ -436,44 +436,43 @@ site-search button {
 	font-weight: 600;
 }
 
-/* 할 일 개별 페이지 */
+/* 내 마감일: 할 일 페이지 위쪽의 가는 띠 (D-day + 날짜 한 줄). 완료는 아래 도장 버튼이 맡는다 */
 .my-due {
-	margin-block: 1rem 1.5rem;
-	padding: 1.25rem;
-	border: 1px solid var(--sl-color-hairline);
-	border-radius: var(--radius-xl);
+	margin-block: 0.5rem 1rem;
+	padding: 0.75rem 1rem;
+	border-left: 4px solid var(--sl-color-accent);
+	border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+	background: var(--c-card-bg);
 }
-/* 큰 D-day + 날짜 */
-.my-due-main {
+.my-due-line {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.875rem;
+	gap: 0.5rem;
+	margin: 0;
+	font-size: var(--sl-text-base);
 }
 .my-due-d {
-	flex-shrink: 0;
-	font-size: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);
+	padding: 0 0.5rem;
+	border-radius: 999px;
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+	font-size: var(--sl-text-sm);
 	font-weight: 700;
-	line-height: 1;
-	color: var(--sl-color-text-accent);
 }
-.my-due-buttons {
-	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.5rem;
-	margin-block: 0.75rem 0.25rem;
+.my-due-d.is-late {
+	background: var(--c-overdue);
 }
-.my-due-buttons .arrival-submit {
-	justify-content: center;
-	min-height: 48px;
-	border-radius: var(--radius-lg);
+.my-due-basis {
+	margin: 0.25rem 0 0;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
 }
-.my-due-buttons .my-due-done {
-	justify-content: center;
-	min-height: 48px;
-	margin: 0;
-	border: 1px solid var(--sl-color-gray-4);
-	border-radius: var(--radius-lg);
-	cursor: pointer;
+.my-due-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin-top: 0.25rem;
 }
 .my-due .arrival {
 	margin: 0;
@@ -483,16 +482,7 @@ site-search button {
 }
 .my-due .my-due-title {
 	margin: 0 0 0.5rem;
-	font-size: var(--sl-text-lg);
-}
-.my-due-date {
-	margin: 0;
-	font-size: var(--sl-text-lg);
-}
-.my-due-basis {
-	margin: 0.25rem 0 0.75rem;
-	font-size: var(--sl-text-sm);
-	color: var(--sl-color-gray-3);
+	font-size: var(--sl-text-base);
 }
 .due-badge {
 	display: inline-block;
@@ -506,78 +496,7 @@ site-search button {
 	color: var(--c-mark-fg);
 }
 
-/* 마감 일정 */
-.schedule-body {
-	display: flex;
-	flex-direction: column;
-	gap: 1rem;
-}
-.schedule-body[hidden],
-.schedule-group[hidden] {
-	display: none;
-}
-/* 데스크톱 벤토: 2주 날짜 띠와 고른 날의 할 일을 나란히, 나머지는 한 줄씩 */
-@media (min-width: 50rem) {
-	.schedule-body:not([hidden]) {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		align-items: start;
-	}
-	.schedule-body > * {
-		grid-column: 1 / -1;
-	}
-	.schedule-body > .schedule-status {
-		order: -1;
-	}
-}
-.schedule-body > p {
-	margin: 0;
-}
-.schedule-status {
-	display: flex;
-	align-items: center;
-	min-height: 44px;
-	padding: 0.5rem 0.875rem;
-	border-radius: var(--radius-lg);
-	font-size: var(--sl-text-sm);
-	font-weight: 600;
-}
-.schedule-status.is-ok {
-	background: var(--c-ok-bg);
-	color: var(--c-ok-fg);
-}
-.schedule-status.is-overdue {
-	background: var(--c-danger-bg);
-	color: var(--c-danger-fg);
-}
-.schedule-group > summary {
-	min-height: 44px;
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	font-size: var(--sl-text-lg);
-	font-weight: 700;
-	color: var(--sl-color-white);
-	cursor: pointer;
-}
-.schedule-group > summary::before {
-	content: '▸';
-	font-size: var(--sl-text-sm);
-}
-.schedule-group[open] > summary::before {
-	content: '▾';
-}
-/* 개수는 상자 없이 흐린 숫자 */
-.schedule-count {
-	margin-left: 0.25rem;
-	font-size: var(--sl-text-sm);
-	font-weight: 400;
-	font-variant-numeric: tabular-nums;
-	color: var(--sl-color-gray-3);
-}
-.schedule-group[data-group='overdue'] .schedule-count {
-	color: var(--c-overdue);
-}
+/* 마감 일정: 구간별 할 일 목록 */
 .schedule-list {
 	list-style: none;
 	margin: 0;
@@ -652,7 +571,7 @@ site-search button {
 	font-weight: 600;
 }
 
-/* 마감 일정 목록 (Todoist '다가오는 일' 방식). 주제 페이지 등 같은 줄 마크업을 쓰는 곳에는 걸리지 않게 .schedule-body 안으로 한정 */
+/* 마감 일정 목록 (Todoist '다가오는 일' 방식). 주제 페이지 등 같은 줄 마크업을 쓰는 곳에는 걸리지 않게 .phase-tasks 안으로 한정 */
 .schedule .schedule-h {
 	display: flex;
 	align-items: center;
@@ -687,34 +606,34 @@ site-search button {
 .day-head.is-today {
 	color: var(--sl-color-text-accent);
 }
-.schedule-body .schedule-item {
+.phase-tasks .schedule-item {
 	align-items: flex-start;
 	gap: 0.25rem;
 	padding-block: 0.375rem;
 }
 /* 결재란: 줄 오른쪽 네모 칸 하나. 테 색이 기한 종류(기한 빨강 · [예상] 주황 · [권장]·날짜 없음 회색), 체크하면 朱肉색 済 도장 */
-.schedule-body .schedule-item-body {
+.phase-tasks .schedule-item-body {
 	order: -1;
 	padding-top: 0.5rem;
 }
-.schedule-body .task-check {
+.phase-tasks .task-check {
 	width: 2rem;
 	height: 2rem;
 	border: 1.5px dashed var(--sl-color-gray-4);
 	border-radius: var(--radius-sm);
 	background: var(--c-card-bg);
 }
-.schedule-body [data-kind='exact'] .task-check {
+.phase-tasks [data-kind='exact'] .task-check {
 	border: 1.5px solid var(--c-overdue);
 }
-.schedule-body [data-kind='estimate'] .task-check {
+.phase-tasks [data-kind='estimate'] .task-check {
 	border: 1.5px solid var(--c-soon);
 }
-.schedule-body .task-check:checked {
+.phase-tasks .task-check:checked {
 	border: 1.5px solid var(--sl-color-gray-4);
 	background: var(--c-card-bg);
 }
-.schedule-body .task-check:checked::after {
+.phase-tasks .task-check:checked::after {
 	content: '済';
 	display: grid;
 	place-items: center;
@@ -730,7 +649,7 @@ site-search button {
 	line-height: 1;
 	transform: rotate(-12deg);
 }
-.schedule-body .schedule-title {
+.phase-tasks .schedule-title {
 	font-weight: 500;
 }
 .schedule-meta {
@@ -761,9 +680,6 @@ site-search button {
 	.schedule-item.is-leaving {
 		transition: none;
 	}
-}
-.schedule-body.is-sample {
-	display: block;
 }
 
 /* 날짜 선택기 (KRDS calendar 모양) */
@@ -906,15 +822,6 @@ site-search button {
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
-.my-due-done {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	min-height: 44px;
-	margin-bottom: 0.5rem;
-	font-weight: 600;
-}
-
 /* 주제 아이콘 (TopicIcon.astro): 토스페이스 이모지를 상자 없이 글자처럼 둔다.
  * Tossface — Copyright (c) 2022, 2023 Viva Republica, with Reserved Font Name Tossface.
  * https://github.com/toss/tossface (토스페이스 라이선스: https://toss.im/tossface/copyright)
@@ -2075,123 +1982,6 @@ body {
 	font-weight: 700;
 }
 
-/* ===== 사이드 패널 (scripts/drawer.ts) — 데스크톱 전용 ===== */
-.task-drawer {
-	display: none;
-}
-@media (min-width: 50rem) {
-	.task-drawer {
-		position: fixed;
-		inset: 0 0 0 auto;
-		margin: 0;
-		width: min(36rem, 100vw);
-		max-width: none;
-		height: 100dvh;
-		max-height: none;
-		padding: 0;
-		border: 0;
-		border-left: 1px solid var(--sl-color-hairline);
-		background: var(--c-page-bg);
-		color: var(--sl-color-white);
-	}
-	.task-drawer[open] {
-		display: flex;
-		flex-direction: column;
-		animation: drawer-in 0.2s ease-out;
-	}
-	.task-drawer::backdrop {
-		background: rgb(0 0 0 / 0.35);
-	}
-	.drawer-bar {
-		display: flex;
-		flex: none;
-		align-items: center;
-		gap: 0.75rem;
-		padding: 0.5rem 1rem;
-		border-bottom: 1px solid var(--sl-color-hairline);
-		background: var(--c-card-bg);
-	}
-	.drawer-close {
-		display: grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		padding: 0;
-		border: 0;
-		border-radius: var(--radius-lg);
-		background: none;
-		color: var(--sl-color-white);
-		cursor: pointer;
-	}
-	.drawer-close:hover {
-		background: var(--sl-color-gray-6);
-	}
-	.drawer-close svg {
-		width: 1.25rem;
-		height: 1.25rem;
-	}
-	.drawer-where {
-		flex: 1;
-		min-width: 0;
-		overflow: hidden;
-		color: var(--sl-color-gray-3);
-		font-size: var(--sl-text-sm);
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-	.drawer-page {
-		flex: none;
-		font-size: var(--sl-text-sm);
-		font-weight: 600;
-	}
-	.drawer-body {
-		flex: 1;
-		overflow-y: auto;
-		padding: 1.25rem;
-	}
-	.drawer-body[aria-busy='true'] {
-		opacity: 0.5;
-	}
-	.drawer-title {
-		margin: 0 0 1rem;
-		font-size: var(--sl-text-2xl);
-		font-weight: 700;
-		line-height: 1.35;
-	}
-	/* 한 칸으로: 마감일·완료가 맨 위, 그 아래 속성·준비물·자세히 */
-	.task-drawer .task-layout {
-		display: flex;
-		flex-direction: column;
-	}
-	.task-drawer .task-side {
-		position: static;
-	}
-	html:has(.task-drawer[open]) {
-		overflow: hidden;
-	}
-}
-@keyframes drawer-in {
-	from {
-		transform: translateX(2rem);
-		opacity: 0;
-	}
-}
-@media (prefers-reduced-motion: reduce) {
-	.task-drawer[open] {
-		animation: none;
-	}
-}
-
-/* 내 마감일: 설명이 길면 D-day 아래로 내려 글자가 좁은 칸에 쪼개지지 않게 */
-.my-due-main {
-	flex-wrap: wrap;
-	row-gap: 0.5rem;
-}
-.my-due-main > div {
-	flex: 1 1 12rem;
-	min-width: 12rem;
-}
-
 /* 히어로 버튼: 위의 :where(a)(레이어 밖)가 Starlight 레이어 규칙을 이겨 글자색이 배경색과 같아졌다 */
 .sl-link-button.primary {
 	color: var(--sl-color-text-invert);
@@ -2451,6 +2241,10 @@ body {
 	border-radius: 1rem;
 	background: var(--jsg-indigo);
 	color: var(--jsg-on-indigo);
+}
+.rally-banner-no,
+.rally-banner-title {
+	grid-column: 1;
 }
 .rally-banner-no {
 	margin: 0;
@@ -2957,12 +2751,68 @@ body {
 	list-style: none;
 }
 .book-phase {
+	border: 2px solid var(--jsg-line);
+	border-radius: 0.875rem;
+	background: var(--c-card-bg);
+}
+.book-row {
 	display: flex;
 	align-items: center;
 	gap: 0.75rem;
 	padding: 0.75rem 0.875rem;
-	border: 2px solid var(--jsg-line);
-	border-radius: 0.875rem;
+	list-style: none;
+	cursor: pointer;
+}
+.book-row::-webkit-details-marker {
+	display: none;
+}
+.book-chevron {
+	flex: none;
+	width: 0.5rem;
+	height: 0.5rem;
+	border: solid var(--jsg-muted);
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	transition: transform 0.15s;
+}
+.book-details[open] .book-chevron {
+	transform: rotate(-135deg);
+}
+.book-details[open] > .book-row {
+	border-bottom: 1px solid var(--jsg-line);
+}
+.book-phase-head .book-chip {
+	padding: 0 0.5rem;
+	border-radius: 999px;
+	font-size: var(--sl-text-xs);
+	font-weight: 700;
+	color: var(--c-overdue);
+	background: color-mix(in srgb, var(--c-overdue) 12%, transparent);
+}
+.book-phase-head .book-chip[data-kind='soon'] {
+	color: var(--c-soon);
+	background: color-mix(in srgb, var(--c-soon) 12%, transparent);
+}
+.phase-tasks {
+	padding: 0.25rem 0.875rem 0.75rem;
+}
+.phase-done > summary {
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+	cursor: pointer;
+}
+.phase-link {
+	display: inline-block;
+	margin: 0 0.875rem 0.75rem;
+	font-size: var(--sl-text-sm);
+}
+.schedule-ics-wrap {
+	display: grid;
+	gap: 0.5rem;
+	margin-top: 1.25rem;
 }
 .book-phase-main {
 	flex: 1;
@@ -2977,12 +2827,6 @@ body {
 	gap: 0.5rem;
 	margin: 0;
 	font-weight: 700;
-}
-.book-phase-head a {
-	display: inline-flex;
-	align-items: center;
-	min-height: 2.75rem;
-	color: inherit;
 }
 .book-phase-head span {
 	font-size: var(--sl-text-sm);

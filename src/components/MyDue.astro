@@ -1,6 +1,6 @@
 ---
-// 할 일 개별 페이지의 "내 마감일" 상자. 입국일이 없으면 입력칸을 보여 준다.
-// 귀국 시기 항목처럼 날짜를 만들 수 없으면 상자를 그리지 않는다.
+// 할 일 개별 페이지 위쪽의 "내 마감일" 띠. 입국일이 없으면 입력칸을 보여 준다.
+// 날짜를 만들 수 없는 항목(귀국 시기 등)은 그리지 않는다. 완료는 아래 도장 버튼이 맡는다.
 import type { CollectionEntry } from 'astro:content';
 import ArrivalInput from './ArrivalInput.astro';
 import { PHASE_WINDOW_DAYS } from '../lib/due';
@@ -23,50 +23,34 @@ const datable = due ? due.kind !== 'none' : PHASE_WINDOW_DAYS[phase] != null;
 			data-phase={phase}
 			data-due={due ? JSON.stringify(due) : ''}
 			data-deadline={deadline}
-			aria-labelledby="my-due-title"
+			aria-label="내 마감일"
 		>
-			<h2 id="my-due-title" class="my-due-title">
-				내 마감일
-			</h2>
 			<div data-my-due-result hidden>
-				<div class="my-due-main">
+				<p class="my-due-line">
 					<span class="my-due-d" data-my-due-d />
-					<div>
-						<p class="my-due-date">
-							<strong data-my-due-text tabindex="-1" />
-							<span class="due-badge" data-my-due-badge hidden />
-						</p>
-						<p class="my-due-basis" data-my-due-basis />
-					</div>
-				</div>
-				<div class="my-due-buttons">
-					<button type="button" class="arrival-submit" data-ics-one>
+					<strong data-my-due-text tabindex="-1" />
+					<span class="due-badge" data-my-due-badge hidden />
+				</p>
+				<p class="my-due-basis" data-my-due-basis />
+				<div class="my-due-links">
+					<button type="button" class="arrival-link" data-ics-one>
 						캘린더에 넣기
 					</button>
-					<label class="my-due-done">
-						<input class="task-check" type="checkbox" data-task-id={task.id} />
-						완료로 표시
-					</label>
-				</div>
-				<div class="arrival-actions">
 					<button type="button" class="arrival-link" data-my-due-edit>
 						입국일 바꾸기
 					</button>
 					<a class="arrival-link" href="/my/">
-						결재함 전체 보기
+						마감 일정 보기
 					</a>
 				</div>
 			</div>
 			<div data-my-due-empty>
+				<h2 id="my-due-title" class="my-due-title">
+					내 마감일
+				</h2>
 				<ArrivalInput id="arrival-task" />
-				<div class="my-due-buttons"><label class="my-due-done"><input class="task-check" type="checkbox" data-task-id={task.id} />완료로 표시</label></div>
 			</div>
 		</section>
-	)
-}
-{
-	!datable && (
-		<div class="my-due-buttons not-content"><label class="my-due-done"><input class="task-check" type="checkbox" data-task-id={task.id} />완료로 표시</label></div>
 	)
 }
 

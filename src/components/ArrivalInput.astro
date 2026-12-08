@@ -1,9 +1,9 @@
 ---
-// 입국일 입력칸. 랠리 지도·안건 페이지·결재함에서 함께 쓴다. 한 곳에서 넣으면 모든 페이지에 반영된다.
+// 입국일 입력칸. 랠리 지도·할 일 페이지·마감 일정에서 함께 쓴다. 한 곳에서 넣으면 모든 페이지에 반영된다.
 interface Props {
 	/** 한 페이지에 여러 개 둘 때 서로 달라야 한다 */
 	id: string;
-	/** 결재함 페이지 안에서는 자기 자신으로 가는 링크를 숨긴다 */
+	/** 마감 일정 페이지 안에서는 자기 자신으로 가는 링크를 숨긴다 */
 	showCta?: boolean;
 }
 const { id, showCta = true } = Astro.props;
@@ -58,7 +58,7 @@ const { id, showCta = true } = Astro.props;
 	<div class="arrival-set" data-arrival-set hidden>
 		<p class="arrival-summary" data-arrival-summary tabindex="-1"></p>
 		<div class="arrival-actions">
-			{showCta && <a class="arrival-cta" href="/my/">결재함 보기 →</a>}
+			{showCta && <a class="arrival-cta" href="/my/">마감 일정 보기 →</a>}
 			<button type="button" class="arrival-link" data-arrival-edit>바꾸기</button>
 		</div>
 	</div>
