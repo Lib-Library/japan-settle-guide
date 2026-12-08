@@ -15,7 +15,7 @@
 
 화면 문구는 일본 행정 절차에 맞는 쉬운 말을 쓴다(할 일·도장·마감 일정). 도장(済)은 브랜드 표현으로만 쓰고, 메뉴·제목에 결재 같은 업무 은유를 넣지 않는다.
 
-- `src/content/tasks/*.md` — 체크리스트 항목(37개). 스키마는 `src/content.config.ts`
+- `src/content/tasks/*.md` — 체크리스트 항목(37개). 스키마는 `src/content.config.ts`. 선택(`optional`) 항목은 진행 수·기한 지남·지금 할 일에서 빠진다 (CONTRIBUTING.md "선택 항목 정책")
 - `src/content/docs/` — 홈, `topics/`(주제 9개), `glossary.mdx`, `about.md`. 모든 페이지에 `lastVerified` 필수
 - `src/content/phase-intro/시기id.mdx` — 홈 시기 탭 안의 '이 시기 안내' 글(시기 5개, `lastVerified` 필수). 예전 `/timeline/*` 주소는 홈 탭(`/#시기id`)으로 redirect (`astro.config.mjs`)
 - `src/content/glossary.yaml` — 용어집 카드 데이터(키 = 원어). 목록은 `glossary.mdx`(`GlossaryIndex`), 카테고리 페이지는 `src/pages/glossary/[topic].astro`(`GlossaryCards`, 정렬은 `src/lib/glossary.ts`), 중복 키·없는 할 일 id는 `scripts/check-glossary.mjs`가 잡는다 (로더는 경고만 하고 이전 데이터가 남을 수 있어서)

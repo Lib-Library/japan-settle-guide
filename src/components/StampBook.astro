@@ -11,7 +11,7 @@ const phases = buildRally(tasks).filter((p) => p.tasks.length > 0);
 
 <div class="book not-content" data-book>
 	<div class="book-head">
-		<h2 id="book-title">진행 현황 <span data-book-total>0 / {tasks.length}</span></h2>
+		<h2 id="book-title">진행 현황 <span data-book-total>0 / {tasks.filter((t) => !t.optional).length}</span></h2>
 		<ul class="book-legend">
 			<li><span class="book-cell" data-done="true"><StampMark size="xs" label="" /></span>도장</li>
 			<li><span class="book-cell" data-due="overdue" />기한 지남</li>
@@ -29,7 +29,7 @@ const phases = buildRally(tasks).filter((p) => p.tasks.length > 0);
 							<div class="book-phase-main">
 								<p class="book-phase-head">
 									{p.label}
-									<span data-book-count>0 / {p.tasks.length}</span>
+									<span data-book-count>0 / {p.tasks.filter((t) => !t.optional).length}</span>
 									<span class="book-chip" data-book-late hidden />
 								</p>
 								<ul class="book-cells" aria-hidden="true">

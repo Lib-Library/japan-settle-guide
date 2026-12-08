@@ -71,11 +71,14 @@ assert.equal(currentTask(phases, ALL, null, '2026-11-29'), undefined);
 // 저장소에 남은 없는 할 일 id는 영향이 없다
 assert.equal(currentTask(phases, done('deleted-task'), null, '2026-11-29')?.id, 'coe');
 
-// 도장 수: 선택 항목도 세고, 없는 할 일 id는 세지 않는다
+// 도장 수: 선택 항목은 따로 세고, 없는 할 일 id는 세지 않는다
 const c = stampCounts(phases, done('army', 'gas', 'deleted-task'));
-assert.equal(c.done, 2);
-assert.equal(c.total, 8);
+assert.equal(c.done, 1);
+assert.equal(c.total, 7);
+assert.equal(c.optionalDone, 1);
+assert.equal(c.optionalTotal, 1);
 assert.deepEqual(c.byPhase['arrival-2w'], { done: 1, total: 4 });
+assert.deepEqual(c.byPhase['pre-arrival'], { done: 0, total: 1 });
 assert.deepEqual(c.byPhase['first-1y'], { done: 0, total: 0 });
 
 // 위치: 전입신고는 2구간 3번째
@@ -83,6 +86,8 @@ const pos = positionOf(phases, 'tennyu');
 assert.equal(pos?.phase.no, 2);
 assert.equal(pos?.index, 3);
 assert.equal(positionOf(phases, 'nope'), undefined);
+assert.equal(positionOf(phases, 'army')?.index, 0); // 선택 항목은 번호가 없다
+assert.equal(positionOf(phases, 'coe')?.index, 1); // 번호는 필수끼리만
 
 // 지남 표시: 날짜가 지난 기한만. 입국 전 항목은 '확인', 권장 시기(날짜 근거 없음)는 표시하지 않는다
 assert.equal(lateLabel(byId('tennyu'), done(), '2026-11-01', '2026-11-29'), '지남');

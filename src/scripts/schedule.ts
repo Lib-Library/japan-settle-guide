@@ -50,7 +50,7 @@ function row(item: PlanItem, done: boolean, today: string, showDate: boolean): H
 	const meta = el('p', { className: 'schedule-meta' });
 	if (showDate && item.date && !past) {
 		const left = daysBetween(today, item.date);
-		meta.append(el('span', { className: left < 0 && !done ? 'schedule-date is-overdue' : 'schedule-date', textContent: `${formatKo(item.date, today)} · ${relLabel(left)}` }));
+		meta.append(el('span', { className: left < 0 && !done && !t.optional ? 'schedule-date is-overdue' : 'schedule-date', textContent: `${formatKo(item.date, today)} · ${relLabel(left)}` }));
 	}
 	if (BADGE[item.kind] && !past) meta.append(el('span', { className: 'schedule-kind', textContent: BADGE[item.kind] }));
 	if (topics[t.topic]) meta.append(el('span', { textContent: topics[t.topic] }));

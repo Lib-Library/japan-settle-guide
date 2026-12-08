@@ -36,7 +36,7 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 		<span class="rally-count">
 			<StampMark size="xs" label="" />
 			도장 <b data-rally-done>0</b>
-			<span class="rally-count-total">/ {tasks.length}</span>
+			<span class="rally-count-total">/ {tasks.filter((t) => !t.optional).length}</span>
 		</span>
 		<a class="rally-arrival" href="/my/" data-rally-arrival>
 			입국일 넣기
@@ -62,7 +62,7 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 								<span class="rally-tab-fill" data-rally-tab-fill />
 							</span>
 							<span class="rally-tab-count" data-rally-tab-count>
-								0 / {p.tasks.length}
+								0 / {p.tasks.filter((t) => !t.optional).length}
 							</span>
 						</button>
 					))
@@ -100,7 +100,8 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 										<p class="rally-step">{s.label}</p>
 										<ol class="rally-nodes">
 											{s.tasks.map((t) => {
-												const n = p.tasks.indexOf(t) + 1;
+												// 번호는 필수 항목끼리만 센다 (선택 항목은 번호 없이 '선택')
+												const n = t.optional ? 0 : p.tasks.filter((x) => !x.optional).indexOf(t) + 1;
 												return (
 													<li id={`t-${t.id}`} class="rally-node" data-rally-node={t.id} data-state="todo" data-optional={t.optional ? '' : undefined}>
 														<a class="rally-node-link" href={`/tasks/${t.id}/`}>
@@ -113,9 +114,9 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 															</span>
 															<span class="rally-node-text">
 																<span class="rally-node-title">
-																	<span class="sr-only">{n}번째 할 일, </span>
+																	<span class="sr-only">{t.optional ? '선택 항목' : `${n}번째 할 일`}, </span>
 																	{t.title}
-																	<span class="sr-only">, {t.optional ? '선택, ' : ''}<span data-rally-state>남음</span></span>
+																	<span class="sr-only">, <span data-rally-state>남음</span></span>
 																</span>
 																<span class="rally-node-deadline">
 																	<VerifyText text={t.deadline ?? ''} />
@@ -177,6 +178,7 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 	<section class="rally-card" data-rally-finish hidden>
 		<h2>모든 할 일에 도장을 받았어요!</h2>
 		<p>선택 항목을 빼고 모든 할 일에 도장을 받았어요.</p>
+		<p data-rally-finish-opt hidden></p>
 		<a class="rally-btn" href="/my/">
 			진행 현황 보기
 		</a>

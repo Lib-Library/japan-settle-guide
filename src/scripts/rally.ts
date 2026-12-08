@@ -134,7 +134,13 @@ export function initRally() {
 		});
 		root.querySelectorAll('[data-rally-done]').forEach((el) => (el.textContent = String(counts.done)));
 		const finish = root.querySelector<HTMLElement>('[data-rally-finish]');
-		if (finish) finish.hidden = Boolean(now);
+		if (finish) {
+			finish.hidden = Boolean(now);
+			const left = counts.optionalTotal - counts.optionalDone;
+			const opt = finish.querySelector<HTMLElement>('[data-rally-finish-opt]')!;
+			opt.hidden = left === 0;
+			opt.textContent = `선택 항목 ${left}개가 남아 있어요. 해당될 때만 하면 돼요.`;
+		}
 		const chip = root.querySelector<HTMLElement>('[data-rally-arrival]');
 		if (chip) chip.textContent = arrival ? arrivalSummary(arrival, today) : '입국일 넣기';
 
@@ -149,7 +155,7 @@ export function initRally() {
 		if (urgent) {
 			const here = phases.find((p) => p.id === activePhase(phases, done, arrival, today))!;
 			const rows = here.tasks
-				.filter((t) => !done.has(t.id) && t.due && t.due.kind !== 'none')
+				.filter((t) => !t.optional && !done.has(t.id) && t.due && t.due.kind !== 'none')
 				.map((t) => ({ t, date: arrival ? planItem({ id: t.id, phase: t.phase, due: t.due }, arrival).date : null }))
 				.sort((x, y) => (x.date ?? '9999').localeCompare(y.date ?? '9999'));
 			const top = rows[0];

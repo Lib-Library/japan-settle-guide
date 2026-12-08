@@ -27,7 +27,8 @@ export function initStampBook() {
 		const done = new Set(Object.keys(p).filter((k) => p[k]));
 		const counts = stampCounts(phases, done);
 		const arrival = getArrival();
-		const g = arrival ? groupSchedule(tasks.map((t) => planItem(t, arrival)), todayYmd(), done) : null;
+		// 선택 항목은 기한 지남·7일 안으로 세지 않는다
+		const g = arrival ? groupSchedule(tasks.filter((t) => !t.optional).map((t) => planItem(t, arrival)), todayYmd(), done) : null;
 		const overdue = new Set(g?.overdue.map((it) => it.id));
 		const soon = new Set(g?.thisWeek.map((it) => it.id));
 		root.querySelectorAll<HTMLElement>('[data-book-cell]').forEach((c) => {
@@ -58,6 +59,7 @@ export function initStampBook() {
 			if (details) details.open = true;
 		}
 		const parts = [`도장 ${counts.done}개`, `남은 할 일 ${counts.total - counts.done}개`];
+		if (counts.optionalDone) parts.push(`선택 ${counts.optionalDone}개 완료`);
 		if (g) parts.push(`기한 지남 ${g.overdue.length}개`, `7일 안 ${g.thisWeek.length}개`);
 		$('[data-book-summary]').textContent = parts.join(' · ');
 	}

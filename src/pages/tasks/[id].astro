@@ -77,7 +77,7 @@ const rallyJson = toJson(rallyTasks);
 			<span class="stage-d" data-stage-d></span>
 		</nav>
 
-		<p class="task-page-crumb">{pos.phase.label} · {pos.index}번째 할 일 · <a href={`/#t-${task.id}`}>시기별 할 일에서 보기</a></p>
+		<p class="task-page-crumb">{pos.phase.label} · {pos.index ? `${pos.index}번째 할 일` : '선택 항목'} · <a href={`/#t-${task.id}`}>시기별 할 일에서 보기</a></p>
 		<div class="task-page-head">
 			<TopicIcon topic={data.topic} />
 			<div>

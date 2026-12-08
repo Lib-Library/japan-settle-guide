@@ -78,32 +78,39 @@ export function currentTask(phases: RallyPhase[], done: Done, arrival: string | 
 	return undefined;
 }
 
-/** 도장 수 (선택 항목 포함). 지도에 없는 id는 세지 않는다 */
+/**
+ * 도장 수. 선택 항목은 분모·분자에 넣지 않고 optionalDone/optionalTotal로 따로 센다
+ * (선택을 몰라도 100%가 되게). 지도에 없는 id는 세지 않는다
+ */
 export function stampCounts(phases: RallyPhase[], done: Done) {
 	const count = (tasks: RallyTask[]) => tasks.filter((t) => done.has(t.id)).length;
 	const all = phases.flatMap((p) => p.tasks);
+	const req = all.filter((t) => !t.optional);
+	const opt = all.filter((t) => t.optional);
 	return {
-		done: count(all),
-		total: all.length,
-		byPhase: Object.fromEntries(phases.map((p) => [p.id, { done: count(p.tasks), total: p.tasks.length }])) as Record<
+		done: count(req),
+		total: req.length,
+		optionalDone: count(opt),
+		optionalTotal: opt.length,
+		byPhase: Object.fromEntries(phases.map((p) => [p.id, { done: count(required(p)), total: required(p).length }])) as Record<
 			PhaseId,
 			{ done: number; total: number }
 		>,
 	};
 }
 
-/** 할 일의 구간과 구간 안 순번(1부터) */
+/** 할 일의 구간과 구간 안 순번(1부터, 필수 항목끼리만). 선택 항목은 0 */
 export function positionOf(phases: RallyPhase[], id: string): { phase: RallyPhase; index: number } | undefined {
 	for (const phase of phases) {
-		const i = phase.tasks.findIndex((t) => t.id === id);
-		if (i >= 0) return { phase, index: i + 1 };
+		const t = phase.tasks.find((x) => x.id === id);
+		if (t) return { phase, index: t.optional ? 0 : required(phase).indexOf(t) + 1 };
 	}
 	return undefined;
 }
 
-/** 날짜가 지난 기한 표시. 입국 전 항목은 연체가 아니라 '확인', 이 사이트의 권장 시기는 표시하지 않는다 */
+/** 날짜가 지난 기한 표시. 선택 항목은 표시하지 않는다. 입국 전 항목은 연체가 아니라 '확인', 이 사이트의 권장 시기는 표시하지 않는다 */
 export function lateLabel(t: RallyTask, done: Done, arrival: string | null, today: string): '지남' | '확인' | null {
-	if (!arrival || done.has(t.id)) return null;
+	if (!arrival || done.has(t.id) || t.optional) return null;
 	const item = planItem({ id: t.id, phase: t.phase, due: t.due }, arrival);
 	if (!item.date || item.kind === 'window' || item.date >= today) return null;
 	return item.preArrival ? '확인' : '지남';
