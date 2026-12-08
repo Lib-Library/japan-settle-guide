@@ -1,6 +1,6 @@
 // 마감 일정 페이지: 입국일로 할 일을 묶어 그린다. Todoist '다가오는 일'처럼 날짜 머리글 아래에 줄을 둔다.
 // 지난 기한 / 다가오는 기한(날짜별) / 입국 전 할 일(입국 뒤 확인용) / 날짜 없는 일 / 완료. 진행 상황은 위의 스탬프북이 보여 준다.
-// 줄: 둥근 체크칸(테 색 = 기한 종류: 기한 빨강·예상 주황·권장 회색) + 제목 + 작은 정보 줄(날짜·종류·주제).
+// 줄: 제목 + 작은 정보 줄(날짜·종류·주제) + 오른쪽 결재란(테 색 = 기한 종류, 체크하면 済 도장).
 // 체크칸은 기존 체크리스트와 같은 data-task-id를 써서 진행 상황이 공유된다.
 import { daysBetween, formatKo, groupSchedule, isPastPreArrival, planItem, relLabel, todayYmd, type Due, type PlanItem } from '../lib/due.ts';
 import { taskEvent } from '../lib/ics.ts';
@@ -64,10 +64,8 @@ function row(item: PlanItem, done: boolean, today: string, showDate: boolean): H
 	if (BADGE[item.kind] && !past) meta.append(el('span', { className: 'schedule-kind', textContent: BADGE[item.kind] }));
 	if (topics[t.topic]) meta.append(el('span', { textContent: topics[t.topic] }));
 	body.append(meta);
-	// 예상·권장 날짜, 날짜 없는 일은 원래 기준 문장을 함께 보여 준다
-	if (past || !item.date || item.kind === 'estimate' || item.kind === 'window') {
-		body.append(el('p', { className: 'schedule-basis', textContent: past || !item.date ? t.deadline : `기준: ${t.deadline}` }));
-	}
+	// 날짜를 못 보여 주는 줄만 기준 문장을 붙인다 (나머지는 제목 + 정보 줄 한 줄로 줄인다)
+	if (past || !item.date) body.append(el('p', { className: 'schedule-basis', textContent: t.deadline }));
 
 	li.append(label, body);
 	return li;
@@ -92,8 +90,8 @@ function render() {
 	const status = document.querySelector<HTMLElement>('[data-status]')!;
 	status.className = g.overdue.length ? 'schedule-status is-overdue' : 'schedule-status is-ok';
 	status.textContent = g.overdue.length
-		? `지난 기한 ${g.overdue.length}개 — 아래 「지난 기한」에서 확인하세요`
-		: '지난 기한 없음';
+		? `기한 초과 ${g.overdue.length}건 — 아래 「기한 초과」부터 결재하세요`
+		: '기한 초과 없음';
 
 	const groups: Record<string, PlanItem[]> = { overdue: g.overdue, preArrival: g.preArrival, undated: g.undated, done: g.done };
 	document.querySelectorAll<HTMLDetailsElement>('[data-group]').forEach((el) => {

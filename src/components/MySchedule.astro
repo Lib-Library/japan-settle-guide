@@ -1,6 +1,6 @@
 ---
-// 마감 일정: 입국일 입력칸 + 스탬프북(진행 상황) + 지난 기한 / 다가오는 기한(날짜별 머리글, Todoist '다가오는 일' 방식) /
-// 입국 전 할 일 / 날짜 없는 일 / 완료 + 공유.
+// 마감 일정: 입국일 입력칸 + 스탬프북(진행 상황) + 기한 초과 / 결재 대기(날짜별 머리글, Todoist '다가오는 일' 방식) /
+// 입국 전 할 일 / 날짜 없는 일 / 결재 완료 + 공유. 줄마다 오른쪽 결재란을 누르면 済 도장.
 // 목록은 브라우저에서 그린다 (src/scripts/schedule.ts, 스탬프북은 stamp-book.ts).
 import { getCollection } from 'astro:content';
 import ArrivalInput from './ArrivalInput.astro';
@@ -19,11 +19,11 @@ const tasks = (await getCollection('tasks')).map((t) => ({
 const json = JSON.stringify(tasks).replace(/</g, '\\u003c');
 const topics = JSON.stringify(Object.fromEntries(TOPICS.map((t) => [t.id, t.label])));
 
-// 다가오는 기한은 날짜별 묶음이라 따로 그린다 (data-upcoming). 아래 묶음은 접어 둔다
+// 결재 대기(다가오는 기한)는 날짜별 묶음이라 따로 그린다 (data-upcoming). 아래 묶음은 접어 둔다
 const GROUPS = [
 	['preArrival', '입국 전 할 일 — 했는지 확인'],
 	['undated', '날짜 없는 일'],
-	['done', '완료한 일'],
+	['done', '결재 완료'],
 ] as const;
 ---
 
@@ -36,17 +36,17 @@ const GROUPS = [
 
 		<details class="home-card schedule-group" data-group="overdue" open>
 			<summary>
-				지난 기한 <span class="schedule-count" data-group-count>0</span>
+				기한 초과 <span class="schedule-count" data-group-count>0</span>
 			</summary>
 			<ul class="schedule-list" data-group-list></ul>
 		</details>
 
 		<section class="home-card schedule-upcoming" data-upcoming aria-labelledby="upcoming-title">
 			<h2 id="upcoming-title" class="schedule-h">
-				다가오는 기한 <span class="schedule-count" data-upcoming-count>0</span>
+				결재 대기 <span class="schedule-count" data-upcoming-count>0</span>
 			</h2>
 			<div data-upcoming-days></div>
-			<p class="schedule-empty" data-upcoming-empty hidden>남은 기한이 없어요.</p>
+			<p class="schedule-empty" data-upcoming-empty hidden>결재 대기 중인 일이 없어요.</p>
 		</section>
 
 		{
