@@ -28,7 +28,7 @@ const phases = buildRally(tasks).filter((p) => p.tasks.length > 0);
 						<summary class="book-row">
 							<div class="book-phase-main">
 								<p class="book-phase-head">
-									{p.no}구간 · {p.label}
+									{p.label}
 									<span data-book-count>0 / {p.tasks.length}</span>
 									<span class="book-chip" data-book-late hidden />
 								</p>
@@ -42,7 +42,7 @@ const phases = buildRally(tasks).filter((p) => p.tasks.length > 0);
 							</div>
 							<div class="book-goal">
 								<span class="book-goal-empty">
-									구간
+									시기
 									<br />
 									도장
 								</span>

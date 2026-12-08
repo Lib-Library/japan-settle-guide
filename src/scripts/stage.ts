@@ -82,14 +82,14 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const today = todayYmd();
 		// 이 도장으로 구간이 끝났으면 큰 도장을 구간 도장으로 바꿔 보여 준다
 		const complete = !wasComplete && phaseComplete(phase, done);
-		$('[data-stamp-sub]').textContent = complete ? `${phase.no}구간 완주` : (me.term?.ja ?? phase.label);
+		$('[data-stamp-sub]').textContent = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
 		$('[data-stamp-date]').textContent = toDots(today);
-		$('[data-sd-title]').textContent = complete ? `${phase.no}구간을 완주했어요` : `${me.short} 도장을 찍었어요`;
+		$('[data-sd-title]').textContent = complete ? `${phase.label}을 모두 마쳤어요` : `${me.short} 도장을 찍었어요`;
 		const item = dueItem();
 		const left = item?.date && item.kind !== 'window' ? daysBetween(today, item.date) : 0;
 		$('[data-sd-note]').hidden = left <= 0;
 		$('[data-sd-note]').textContent = left > 0 ? `기한 ${left}일을 남기고 끝냈어요.` : '';
-		$('[data-sd-phase-label]').textContent = `${phase.no}구간`;
+		$('[data-sd-phase-label]').textContent = phase.label;
 		$('[data-sd-phase]').textContent = `${counts.byPhase[phase.id].done} / ${counts.byPhase[phase.id].total}`;
 		$('[data-sd-all]').textContent = `${counts.done} / ${counts.total}`;
 		const nx = nextInMap(phases, id, done);

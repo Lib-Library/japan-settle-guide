@@ -68,6 +68,7 @@ export default defineConfig({
 					: []),
 			],
 			customCss: ['krds-uiux/resources/css/token/krds_tokens.css', './src/styles/custom.css'],
+			pagefind: false,
 			components: {
 				PageTitle: './src/components/overrides/PageTitle.astro',
 				MarkdownContent: './src/components/overrides/MarkdownContent.astro',

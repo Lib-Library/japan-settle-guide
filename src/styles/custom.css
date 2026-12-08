@@ -3090,10 +3090,6 @@ body {
 	background: color-mix(in srgb, var(--jsg-indigo) 10%, var(--c-card-bg));
 	box-shadow: 0 0 0 2px var(--jsg-indigo);
 }
-.rally-tab-no {
-	font-size: var(--sl-text-xs);
-	color: var(--jsg-muted);
-}
 .rally-tab-label {
 	min-height: 2.6em;
 	font-size: var(--sl-text-sm);

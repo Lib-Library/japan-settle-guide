@@ -58,7 +58,6 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 							tabindex={i === 0 ? 0 : -1}
 							data-rally-tab={p.id}
 						>
-							<span class="rally-tab-no">{p.no}구간</span>
 							<span class="rally-tab-label">{p.label}</span>
 							<span class="rally-tab-bar" aria-hidden="true">
 								<span class="rally-tab-fill" data-rally-tab-fill />
@@ -88,10 +87,10 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 							<section class="rally-phase" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} data-rally-phase={p.id} hidden={pi > 0}>
 								<div class="rally-banner">
 									<p class="rally-banner-no">
-										{p.no}구간 · {p.label}
+										{p.label}
 									</p>
 									<h2 class="rally-banner-title">{p.tagline}</h2>
-									<ProgressBar ids={p.tasks.map((t) => t.id)} label={`${p.no}구간 도장`} />
+									<ProgressBar ids={p.tasks.map((t) => t.id)} label={`${p.label} 도장`} />
 								</div>
 								{Intro && (
 									<details class="rally-guide">
@@ -137,7 +136,7 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 								))}
 								<div class="rally-goal" data-rally-goal={p.id}>
 									<span class="rally-goal-empty">
-										구간
+										시기
 										<br />
 										도장
 									</span>
