@@ -113,6 +113,18 @@ export function initStage(id: string, tasks: RallyTask[]) {
 			markDone(id, false);
 		}
 	});
+	// "완료로 표시" 체크박스로 끝내도 같은 도장 화면을 연다. checklist.ts가 저장하기 전에(캡처 단계) 완주 여부를 기억하고,
+	// 저장이 끝난 다음 틱에 연다
+	document.addEventListener(
+		'change',
+		(e) => {
+			const input = e.target as HTMLInputElement;
+			if (!input.matches?.('.task-check') || input.dataset.taskId !== id || !input.checked) return;
+			wasComplete = phaseComplete(phase, doneSet());
+			setTimeout(openDialog, 0);
+		},
+		true,
+	);
 	$('[data-sd-close]').addEventListener('click', () => dialog.close());
 	// 바깥(배경)을 누르면 닫는다. dialog 자신의 여백 클릭도 target이 dialog라 좌표로 구분
 	dialog.addEventListener('click', (e) => {
