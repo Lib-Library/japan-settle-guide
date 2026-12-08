@@ -1,4 +1,4 @@
-// 내 일정 페이지: 입국일로 할 일을 묶어 그린다.
+// 마감 일정 페이지: 입국일로 할 일을 묶어 그린다.
 // 2주 날짜 띠(오늘~13일 뒤)에서 고른 날의 할 일 / 지난 기한 / 다가오는 일(2주 뒤) / 입국 전 할 일(입국 뒤 확인용) / 날짜 없는 일 / 완료.
 // 체크칸은 기존 체크리스트와 같은 data-task-id를 써서 진행 상황이 공유된다.
 import { addDays, daysBetween, formatKo, groupSchedule, isPastPreArrival, planItem, todayYmd, type Due, type PlanItem } from '../lib/due.ts';

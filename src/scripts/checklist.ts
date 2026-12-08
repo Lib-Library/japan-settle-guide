@@ -2,7 +2,7 @@
 // 저장 형식: { "<task id>": true, ... }  — 키는 tasks 폴더의 파일 이름.
 
 const STORAGE_KEY = 'jsg:progress:v1';
-/** 진행 상황이 바뀌면 document에 보내는 이벤트 (내 일정 등이 다시 그린다) */
+/** 진행 상황이 바뀌면 document에 보내는 이벤트 (마감 일정 등이 다시 그린다) */
 export const PROGRESS_EVENT = 'jsg:progress';
 
 type Progress = Record<string, boolean>;

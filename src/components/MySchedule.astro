@@ -1,5 +1,5 @@
 ---
-// 내 일정: 입국일 입력칸 + 2주 날짜 띠 + 고른 날의 할 일 + 지난 기한/다가오는 일/입국 전 할 일/날짜 없는 일/완료.
+// 마감 일정: 입국일 입력칸 + 2주 날짜 띠 + 고른 날의 할 일 + 지난 기한/다가오는 일/입국 전 할 일/날짜 없는 일/완료.
 // 목록은 브라우저에서 그린다 (src/scripts/schedule.ts).
 import { getCollection } from 'astro:content';
 import ArrivalInput from './ArrivalInput.astro';
@@ -17,12 +17,6 @@ const tasks = (await getCollection('tasks')).map((t) => ({
 }));
 const json = JSON.stringify(tasks).replace(/</g, '\\u003c');
 
-interface Props {
-	/** 같은 페이지의 Home이 입국일 입력칸을 이미 가지고 있을 때 */
-	hideArrival?: boolean;
-}
-const { hideArrival = false } = Astro.props;
-
 const GROUPS = [
 	['overdue', '지난 기한'],
 	['upcoming', '다가오는 일'],
@@ -33,7 +27,7 @@ const GROUPS = [
 ---
 
 <div class="schedule not-content">
-	{!hideArrival && <ArrivalInput id="arrival-my" showCta={false} />}
+	<ArrivalInput id="arrival-my" showCta={false} />
 
 	<div class="schedule-body" data-schedule hidden>
 		<section class="home-card" aria-labelledby="strip-title">

@@ -1,4 +1,4 @@
-// 데스크톱의 홈·내 일정 목록에서 할 일을 누르면 페이지를 옮기지 않고 오른쪽 패널로 연다.
+// 데스크톱의 마감 일정 목록에서 할 일을 누르면 페이지를 옮기지 않고 오른쪽 패널로 연다.
 // 내용은 /tasks/<id>/ 페이지의 .task-page를 그대로 가져온다 (한 곳에서 고치면 두 곳이 같이 바뀐다).
 // 주소는 #task=<id>로 바뀌어 뒤로가기·새로고침·링크 공유가 되고, 좁은 화면에서는 이 패널을 쓰지 않고 원래 페이지로 간다.
 import { getArrival } from './arrival';
@@ -10,7 +10,7 @@ const WIDE = '(min-width: 50rem)';
 const LINK_RE = /^\/tasks\/([^/]+)\/?$/;
 const HASH_RE = /^#task=([a-z0-9-]+)$/;
 // 패널 안에서 눌러도 되는 목록: 이 안의 할 일 링크만 가로챈다
-const LISTS = '[data-home-week], [data-home-urgent], [data-schedule]';
+const LISTS = '[data-schedule]';
 
 const pages = new Map<string, Document>();
 let dlg: HTMLDialogElement;
@@ -106,7 +106,7 @@ function build() {
 		e.preventDefault();
 		const id = idOf(next.href);
 		if (id) open(id, 'replace');
-		else close(); // 모두 끝내서 /my/로 가는 링크: 내 일정 위에서는 패널만 닫는다
+		else close(); // 모두 끝내서 /my/로 가는 링크: 마감 일정 위에서는 패널만 닫는다
 	});
 	// Esc로 닫힌 경우도 주소를 되돌린다
 	dlg.addEventListener('close', () => {
@@ -117,7 +117,7 @@ function build() {
 }
 
 export function initDrawer() {
-	// 내 일정 페이지는 Home과 MySchedule이 각자 부른다
+	// 마감 일정 페이지의 MySchedule이 부른다
 	if (dlg || typeof HTMLDialogElement === 'undefined') return;
 	build();
 
