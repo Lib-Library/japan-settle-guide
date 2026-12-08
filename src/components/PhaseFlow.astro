@@ -14,18 +14,19 @@ const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map
 	<section class="home-card" aria-label="시기">
 		<ol class="home-flow">
 			{
-				PHASES.map((p) => {
+				PHASES.map((p, i) => {
 					const ids = idsOf(p.id);
 					return (
 						<li class="home-phase" data-home-phase={p.id}>
 							<span class="home-phase-dot" aria-hidden="true" />
 							<a class="home-phase-link" href={p.href}>
 								<span class="home-phase-head">
-									<span class="home-phase-label">{p.label}</span>
+									<span class="home-phase-label">{i + 1}구간 · {p.label}</span>
 									<span class="home-here" hidden>
 										지금 여기
 									</span>
 								</span>
+								<span class="home-phase-when">{p.tagline}</span>
 								{ids.length > 0 ? <ProgressBar ids={ids} label="완료" /> : <span class="phase-soon">준비 중</span>}
 								<span class="home-phase-when" data-phase-when />
 							</a>
@@ -34,10 +35,6 @@ const idsOf = (phase: string) => tasks.filter((t) => t.data.phase === phase).map
 				})
 			}
 		</ol>
-		<div class="home-flow-foot">
-			<button type="button" class="reset-btn" data-progress-reset>진행 상황 초기화</button>
-			<p class="task-hint">체크한 내용은 서버로 전송되지 않고 지금 쓰는 브라우저에만 저장됩니다.</p>
-		</div>
 	</section>
 </div>
 
