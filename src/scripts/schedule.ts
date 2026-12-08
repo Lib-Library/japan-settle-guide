@@ -75,30 +75,14 @@ function render() {
 	const done = new Set(Object.keys(progress).filter((id) => progress[id]));
 	items = tasks.map((t) => (arrival ? planItem(t, arrival) : { id: t.id, date: null, kind: 'none' as const }));
 
-	// 구간마다 안 끝낸 일(권장 순서) → 끝낸 일(접어 둠). 순서는 도장 칸(stamp-book)의 순서를 따른다
+	// 구간마다 모든 할 일을 권장 순서로. 순서는 도장 칸(stamp-book)의 순서를 따른다
 	document.querySelectorAll<HTMLElement>('[data-book-phase]').forEach((phaseEl) => {
 		const order = [...phaseEl.querySelectorAll<HTMLElement>('[data-book-cell]')].map((c) => c.dataset.bookCell!);
 		const mine = order.map((id) => items.find((it) => it.id === id)!).filter(Boolean);
-		const open = mine.filter((it) => !done.has(it.id));
-		const closed = mine.filter((it) => done.has(it.id));
-
-		const nodes: Node[] = [];
-		if (open.length) {
-			const ul = el('ul', { className: 'schedule-list' });
-			ul.append(...open.map((it) => row(it, false, today, true)));
-			nodes.push(ul);
-		} else {
-			nodes.push(el('p', { className: 'schedule-empty', textContent: '이 구간의 할 일을 모두 마쳤어요.' }));
-		}
-		if (closed.length) {
-			const d = el('details', { className: 'phase-done' });
-			d.append(el('summary', { textContent: `끝낸 일 ${closed.length}개` }));
-			const ul = el('ul', { className: 'schedule-list' });
-			ul.append(...closed.map((it) => row(it, true, today, true)));
-			d.append(ul);
-			nodes.push(d);
-		}
-		phaseEl.querySelector('[data-phase-tasks]')!.replaceChildren(...nodes);
+		// 끝낸 일도 자리를 지키고 줄만 그어진다 (무엇을 했고 무엇이 남았는지 한눈에)
+		const ul = el('ul', { className: 'schedule-list' });
+		ul.append(...mine.map((it) => row(it, done.has(it.id), today, true)));
+		phaseEl.querySelector('[data-phase-tasks]')!.replaceChildren(ul);
 	});
 
 	if (focusedId) {
