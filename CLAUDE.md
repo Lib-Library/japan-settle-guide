@@ -8,7 +8,7 @@
 
 - `npm run dev` — 미리보기 (AGENTS.md 지침대로 백그라운드: `astro dev --background`)
 - `npm run build` — 정적 빌드(`dist/`). tasks 프론트매터 스키마 위반(출처 0개, 잘못된 phase/topic 등)은 여기서 실패
-- `npm run check` — 용어집 데이터 검사(`check-glossary.mjs`)와 `scripts/check-content.mjs`: `[확인 필요]` 위치, 183일 넘은 `lastVerified`, 출처 없는 topics 페이지, 깨지는 굵게(`**「용어」**를`) 리포트
+- `npm run check` — 용어집 데이터 검사(`check-glossary.mjs`), 랠리 계산 검사(`check-rally.mjs`)와 `scripts/check-content.mjs`: `[확인 필요]` 위치, 183일 넘은 `lastVerified`, 출처 없는 topics 페이지, 깨지는 굵게(`**「용어」**를`) 리포트
 - 테스트 러너·린터 없음. 검증은 `build` + `check`.
 
 ## 구조
@@ -17,12 +17,12 @@
 - `src/content/docs/` — 홈, `timeline/`(시기 5개), `topics/`(주제 9개), `glossary.mdx`, `about.md`. 모든 페이지에 `lastVerified` 필수
 - `src/content/glossary.yaml` — 용어집 카드 데이터(키 = 원어). 목록은 `glossary.mdx`(`GlossaryIndex`), 카테고리 페이지는 `src/pages/glossary/[topic].astro`(`GlossaryCards`, 정렬은 `src/lib/glossary.ts`), 중복 키·없는 할 일 id는 `scripts/check-glossary.mjs`가 잡는다 (로더는 경고만 하고 이전 데이터가 남을 수 있어서)
 - `src/lib/taxonomy.ts` — PHASES/TOPICS 단일 출처. 새 시기·주제는 여기에 추가 (`work`, `family` 주제는 정의만 있고 항목 없음)
-- `src/components/` — Home(홈: 오늘·이번 주)/PhaseFlow(`/timeline/`)/TopicGuide(`/topics/`)/BottomNav(모바일 하단 탭바, `overrides/SkipLink.astro`로 body에 붙임)/TaskRow(체크리스트 한 줄, 내 일정과 같은 마크업. 주제 페이지는 `readonly` 링크 목록)/TaskList/Rows·Row·Stat·TopicTasks(주제 페이지 구성 요소, CONTRIBUTING.md 참고)/ProgressBar/Sources/Ja/ExpertNote/VerifyText, `overrides/`는 Starlight 컴포넌트 교체
+- `src/components/` — RallyMap(홈 `/`·구간 지도, 계산은 `src/lib/rally.ts`)/StampMark·StampDialog(도장)/StampBook(`/stamps/`)/PhaseFlow(`/timeline/` 구간 개요)/TopicGuide(`/topics/`)/BottomNav(모바일 하단 탭바, `overrides/SkipLink.astro`로 body에 붙임)/TaskRow(체크리스트 한 줄, 내 일정과 같은 마크업. 주제 페이지는 `readonly` 링크 목록)/TaskList/Rows·Row·Stat·TopicTasks(주제 페이지 구성 요소, CONTRIBUTING.md 참고)/ProgressBar/Sources/Ja/ExpertNote/VerifyText, `overrides/`는 Starlight 컴포넌트 교체
 - `src/plugins/remark-verify.mjs` — 본문 `[확인 필요]` → 노란 배지 (`astro.config.mjs`에서 unified 처리기로 등록)
 - `src/scripts/checklist.ts` — 진행 상황을 localStorage(`jsg:progress:v1`)에 저장. 서버·계정 없음
 - 사이드바는 `astro.config.mjs`에 수동 정의(topics만 autogenerate)
 - 디자인: KRDS(`krds-uiux`) 토큰(`krds_tokens.css`)을 `customCss`로 불러오고 `src/styles/custom.css`에서 Starlight 변수에 연결. KRDS 토큰은 라이트 전용이라 다크는 같은 팔레트의 어두운 단계로 직접 지정
-- `src/pages/tasks/[id].astro` — 할 일 개별 페이지 (URL = tasks 파일명). `src/content/docs/my.mdx` — 내 일정
+- `src/pages/tasks/[id].astro` — 할 일 개별 페이지 (URL = tasks 파일명). `src/content/docs/my.mdx` — 마감 일정. `src/scripts/stage.ts` — 할 일 페이지 스테이지(진행 칸·도장 받기)
 - `src/lib/due.ts`·`src/lib/ics.ts` — 입국일 마감일 계산·캘린더 파일 (검사: `scripts/check-due.mjs`). tasks의 `due` 필드는 `deadline` 문장의 숫자만 쓴다
 - `src/scripts/arrival.ts` — 입국일을 localStorage(`jsg:arrival:v1`)에 저장
 - 방문 통계·카드뉴스 링크 규칙: `docs/analytics.md` (토큰은 환경 변수 `PUBLIC_CF_BEACON_TOKEN`)

@@ -65,16 +65,17 @@ export default defineConfig({
 				SocialIcons: './src/components/overrides/SocialIcons.astro',
 			},
 			sidebar: [
-				{ label: '소개', link: '/?intro' },
-				{ label: '내 일정', link: '/my/' },
+				{ label: '랠리 지도', link: '/' },
+				{ label: '마감 일정', link: '/my/' },
+				{ label: '스탬프북', link: '/stamps/' },
 				{
-					label: '시기별 체크리스트',
+					label: '구간별 지도',
 					items: [
-						{ label: '입국 전', slug: 'timeline/pre-arrival' },
-						{ label: '입국 후 2주 이내', slug: 'timeline/arrival-2w' },
-						{ label: '첫 3개월', slug: 'timeline/first-3m' },
-						{ label: '첫 1년', slug: 'timeline/first-1y' },
-						{ label: '귀국할 때', slug: 'timeline/leaving' },
+						{ label: '1구간 · 입국 전', slug: 'timeline/pre-arrival' },
+						{ label: '2구간 · 입국 후 2주 이내', slug: 'timeline/arrival-2w' },
+						{ label: '3구간 · 첫 3개월', slug: 'timeline/first-3m' },
+						{ label: '4구간 · 첫 1년', slug: 'timeline/first-1y' },
+						{ label: '5구간 · 귀국할 때', slug: 'timeline/leaving' },
 					],
 				},
 				{
