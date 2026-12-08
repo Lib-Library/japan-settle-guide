@@ -1,10 +1,10 @@
 ---
-// 마감 일정: 입국일 입력칸 + 스탬프북(진행 상황) + 지난 기한/다가오는 기한/입국 전 할 일/날짜 없는 일/완료 + 공유.
+// 마감 일정: 입국일 입력칸 + 스탬프북(진행 상황) + 지난 기한 / 다가오는 기한(날짜별 머리글, Todoist '다가오는 일' 방식) /
+// 입국 전 할 일 / 날짜 없는 일 / 완료 + 공유.
 // 목록은 브라우저에서 그린다 (src/scripts/schedule.ts, 스탬프북은 stamp-book.ts).
 import { getCollection } from 'astro:content';
 import ArrivalInput from './ArrivalInput.astro';
 import StampBook from './StampBook.astro';
-import TopicIcon from './TopicIcon.astro';
 import { TOPICS } from '../lib/taxonomy';
 
 const tasks = (await getCollection('tasks')).map((t) => ({
@@ -17,10 +17,10 @@ const tasks = (await getCollection('tasks')).map((t) => ({
 	due: t.data.due,
 }));
 const json = JSON.stringify(tasks).replace(/</g, '\\u003c');
+const topics = JSON.stringify(Object.fromEntries(TOPICS.map((t) => [t.id, t.label])));
 
+// 다가오는 기한은 날짜별 묶음이라 따로 그린다 (data-upcoming). 아래 묶음은 접어 둔다
 const GROUPS = [
-	['overdue', '지난 기한'],
-	['upcoming', '다가오는 기한'],
 	['preArrival', '입국 전 할 일 — 했는지 확인'],
 	['undated', '날짜 없는 일'],
 	['done', '완료한 일'],
@@ -34,9 +34,24 @@ const GROUPS = [
 	<div class="schedule-body" data-schedule hidden>
 		<p class="schedule-status" data-status role="status"></p>
 
+		<details class="home-card schedule-group" data-group="overdue" open>
+			<summary>
+				지난 기한 <span class="schedule-count" data-group-count>0</span>
+			</summary>
+			<ul class="schedule-list" data-group-list></ul>
+		</details>
+
+		<section class="home-card schedule-upcoming" data-upcoming aria-labelledby="upcoming-title">
+			<h2 id="upcoming-title" class="schedule-h">
+				다가오는 기한 <span class="schedule-count" data-upcoming-count>0</span>
+			</h2>
+			<div data-upcoming-days></div>
+			<p class="schedule-empty" data-upcoming-empty hidden>남은 기한이 없어요.</p>
+		</section>
+
 		{
-			GROUPS.map(([key, label], i) => (
-				<details class="home-card schedule-group" data-group={key} open={i < 2}>
+			GROUPS.map(([key, label]) => (
+				<details class="home-card schedule-group" data-group={key}>
 					<summary>
 						{label} <span class="schedule-count" data-group-count>0</span>
 					</summary>
@@ -59,43 +74,31 @@ const GROUPS = [
 
 	<div class="schedule-sample" data-schedule-empty>
 		<p class="schedule-sample-title">입국일을 넣으면 이렇게 보여요</p>
-		<ul class="schedule-list" aria-hidden="true">
-			<li class="schedule-item">
-				<span class="task-check-wrap"></span>
-				<TopicIcon topic="registration" size="sm" />
-				<div class="schedule-item-body">
-					<span class="schedule-title">전입신고 하기 (주소 등록)</span>
-					<p class="schedule-when">12월 15일까지 · 6일 남음</p>
-				</div>
-				<span class="home-chip is-window">예상</span>
-			</li>
-			<li class="schedule-item">
-				<span class="task-check-wrap"></span>
-				<TopicIcon topic="living" size="sm" />
-				<div class="schedule-item-body">
-					<span class="schedule-title">우리 동네 쓰레기 배출 규칙 확인하기</span>
-					<p class="schedule-when">12월 15일까지 · 6일 남음</p>
-				</div>
-				<span class="home-chip is-window">권장</span>
-			</li>
-		</ul>
+		<div class="schedule-body is-sample" aria-hidden="true">
+			<h3 class="day-head">12월 15일 <span>· 월요일</span></h3>
+			<ul class="schedule-list">
+				<li class="schedule-item" data-kind="estimate">
+					<span class="task-check-wrap"><span class="task-check"></span></span>
+					<div class="schedule-item-body">
+						<span class="schedule-title">전입신고 하기 (주소 등록)</span>
+						<p class="schedule-meta"><span class="schedule-kind">예상</span><span>주민등록·마이넘버·재류카드</span></p>
+					</div>
+				</li>
+				<li class="schedule-item" data-kind="window">
+					<span class="task-check-wrap"><span class="task-check"></span></span>
+					<div class="schedule-item-body">
+						<span class="schedule-title">우리 동네 쓰레기 배출 규칙 확인하기</span>
+						<p class="schedule-meta"><span class="schedule-kind">권장</span><span>통신·생활 인프라</span></p>
+					</div>
+				</li>
+			</ul>
+		</div>
 	</div>
 	</StampBook>
-
-	<!-- schedule.ts가 줄마다 복사해 쓰는 주제 아이콘 -->
-	<div hidden>
-		{
-			TOPICS.map((t) => (
-				<span data-topic-icon={t.id}>
-					<TopicIcon topic={t.id} size="sm" />
-				</span>
-			))
-		}
-	</div>
 </div>
 
 <script type="application/json" id="jsg-task-data" set:html={json} />
-
+<script type="application/json" id="jsg-topic-data" set:html={topics} />
 <script>
 	import { initChecklist } from '../scripts/checklist';
 	import { initSchedule } from '../scripts/schedule';
