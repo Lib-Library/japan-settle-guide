@@ -2163,17 +2163,25 @@ body {
 	align-items: start;
 }
 .rally-side {
+	/* 좁은 화면: 지금 할 일 카드를 목록 위로 올린다 (진행 현황 링크 카드는 넓은 화면에서만) */
+	display: grid;
+	gap: 1rem;
+	order: -1;
+}
+.rally-side .rally-card-link {
 	display: none;
 }
 @media (min-width: 72rem) {
+	.rally-side .rally-card-link {
+		display: grid;
+	}
 	.rally-body:has(.rally-side) {
 		grid-template-columns: minmax(0, 1fr) 17rem;
 	}
 	.rally-side {
 		position: sticky;
 		top: calc(var(--sl-nav-height) + 1rem);
-		display: grid;
-		gap: 1rem;
+		order: 0;
 	}
 }
 /* 지금 카드 아래의 "기한이 가장 가까운 일" 한 줄 */

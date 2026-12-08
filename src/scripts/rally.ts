@@ -122,7 +122,8 @@ export function initRally() {
 		// 처음 그릴 때 한 번 화면 가운데로: 할 일 페이지에서 #t-… 로 돌아왔으면 그 줄, 아니면 지금 할 일 (안내가 보이면 안내부터 읽게 둔다)
 		if (!scrolled && (!intro || intro.hidden)) {
 			const back = location.hash.startsWith('#t-') ? document.getElementById(location.hash.slice(1)) : null;
-			const target = back ?? (full ? host : null);
+			// 좁은 화면은 맨 위의 지금 할 일 카드가 안내하므로 지금 줄로 끌고 가지 않는다
+			const target = back ?? (full && matchMedia('(min-width: 72rem)').matches ? host : null);
 			if (target) {
 				scrolled = true;
 				target.scrollIntoView({ block: 'center', inline: 'nearest' });
