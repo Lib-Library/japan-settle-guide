@@ -52,6 +52,8 @@ async function show(id: string) {
 	where.textContent = page.querySelector('.task-page-crumb')?.textContent ?? '';
 	page.querySelector('.task-page-crumb')?.remove();
 	page.querySelector('.task-page-links')?.remove();
+	// 스테이지 진행 칸·도장 버튼·대화상자는 stage.ts가 있어야 동작한다. 패널의 완료 처리는 MyDue 체크박스가 맡는다
+	page.querySelectorAll('.stage-nav, #stage-stamp, .stage-bottom, [data-stamp-dialog]').forEach((el) => el.remove());
 	// 입국일 바꾸기·전체 일정 링크는 패널에서는 쓰지 않는다 (입국일 입력칸은 이 패널에 연결돼 있지 않다)
 	page.querySelector('[data-my-due-result] .arrival-actions')?.remove();
 	const title = document.createElement('h2');

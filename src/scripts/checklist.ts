@@ -107,4 +107,15 @@ export function initChecklist() {
 		progress = loadProgress();
 		render();
 	});
+
+	// 뒤로 가기(bfcache)로 돌아온 페이지는 얼어 있던 값을 들고 있다: 저장소를 다시 읽어 다른 페이지의 도장을 덮어쓰지 않게 한다
+	window.addEventListener('pageshow', (e) => {
+		if (!e.persisted) return;
+		try {
+			progress = parseProgress(localStorage.getItem(STORAGE_KEY));
+		} catch {
+			/* 저장소를 못 읽으면 메모리 값을 유지 */
+		}
+		render();
+	});
 }

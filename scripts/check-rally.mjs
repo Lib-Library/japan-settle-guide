@@ -5,6 +5,7 @@ import {
 	buildRally,
 	currentTask,
 	lateLabel,
+	nextInMap,
 	offsetAt,
 	phaseComplete,
 	positionOf,
@@ -90,5 +91,11 @@ assert.equal(lateLabel(byId('tennyu'), done('tennyu'), '2026-11-01', '2026-11-29
 assert.equal(lateLabel(byId('tennyu'), done(), null, '2026-11-29'), null);
 assert.equal(lateLabel(byId('coe'), done(), '2026-11-24', '2026-11-29'), '확인');
 assert.equal(lateLabel(byId('gas'), done(), '2026-11-01', '2026-11-29'), null);
+
+// 다음 스테이지는 입력 순서가 아니라 지도 순서 (tasks를 파일명 순처럼 뒤섞어도 같다)
+const shuffled = buildRally([...TASKS].reverse());
+assert.equal(nextInMap(shuffled, 'photo', done()).id, 'gas');
+assert.equal(nextInMap(shuffled, 'coe', done()).id, 'photo');
+assert.equal(nextInMap(shuffled, 'tennyu', done('bank', 'photo', 'gas')).id, 'mynumber');
 
 console.log('스탬프 랠리 계산 검사 통과');

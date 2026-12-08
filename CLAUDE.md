@@ -25,6 +25,7 @@
 - `src/pages/tasks/[id].astro` — 할 일 개별 페이지 (URL = tasks 파일명). `src/content/docs/my.mdx` — 마감 일정. `src/scripts/stage.ts` — 할 일 페이지 스테이지(진행 칸·도장 받기)
 - `src/lib/due.ts`·`src/lib/ics.ts` — 입국일 마감일 계산·캘린더 파일 (검사: `scripts/check-due.mjs`). tasks의 `due` 필드는 `deadline` 문장의 숫자만 쓴다
 - `src/scripts/arrival.ts` — 입국일을 localStorage(`jsg:arrival:v1`)에 저장
+- `src/scripts/rally.ts`(지도 갱신)·`stamp-book.ts`(스탬프북)·`share-card.ts`(공유 이미지) — 스탬프 랠리 화면 스크립트. 첫 방문 안내를 닫았는지는 `jsg:intro-dismissed:v1`에 저장. 계산 검사: `scripts/check-rally.mjs`
 - 방문 통계·카드뉴스 링크 규칙: `docs/analytics.md` (토큰은 환경 변수 `PUBLIC_CF_BEACON_TOKEN`)
 
 ## 반드시 지킬 규칙

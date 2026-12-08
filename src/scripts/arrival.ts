@@ -71,6 +71,10 @@ export function initArrival() {
 	render();
 	onArrivalChange(render);
 	// 페이지를 연 채 날짜가 바뀌었을 수 있으니, 탭으로 돌아오면 남은 일수를 다시 계산한다
+	// 뒤로 가기(bfcache)로 돌아온 페이지도 저장된 입국일로 다시 그린다
+	window.addEventListener('pageshow', (e) => {
+		if (e.persisted) document.dispatchEvent(new CustomEvent(EVENT));
+	});
 	document.addEventListener('visibilitychange', () => {
 		if (document.visibilityState === 'visible') document.dispatchEvent(new CustomEvent(EVENT));
 	});

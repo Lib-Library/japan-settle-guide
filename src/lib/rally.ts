@@ -1,7 +1,7 @@
 // 스탬프 랠리 지도: 시기(구간)·단계(구분선)·할 일(스테이지)을 묶고, 지금 스테이지와 도장 수를 계산한다.
 // DOM을 쓰지 않는다. 빌드(RallyMap.astro 등)와 브라우저(src/scripts/rally.ts 등)가 같이 쓴다. 검사: scripts/check-rally.mjs
 import { currentPhase, planItem, type Due } from './due.ts';
-import { PHASES, PHASE_STEPS, stepOf, type PhaseId } from './taxonomy.ts';
+import { nextTask, PHASES, PHASE_STEPS, stepOf, type PhaseId } from './taxonomy.ts';
 
 export interface RallyTask {
 	id: string;
@@ -108,3 +108,7 @@ export function lateLabel(t: RallyTask, done: Done, arrival: string | null, toda
 	if (!item.date || item.kind === 'window' || item.date >= today) return null;
 	return item.preArrival ? '확인' : '지남';
 }
+
+/** 지도 순서(구간 → 단계 → order)로 본 다음 스테이지. tasks의 입력 순서에 기대지 않는다 */
+export const nextInMap = (phases: RallyPhase[], id: string, done: Done): RallyTask | undefined =>
+	nextTask(phases.flatMap((p) => p.tasks), id, done);
