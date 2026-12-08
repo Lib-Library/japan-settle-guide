@@ -1,11 +1,11 @@
 // 시기(phase)와 주제(topic)의 목록. 새 주제를 추가하려면 여기에 한 줄 추가한다.
 
 export const PHASES = [
-	{ id: 'pre-arrival', label: '입국 전', href: '/timeline/pre-arrival/', tagline: '한국에서 미리 끝낼 일' },
-	{ id: 'arrival-2w', label: '입국 후 2주 이내', href: '/timeline/arrival-2w/', tagline: '집 주소부터 등록하기' },
-	{ id: 'first-3m', label: '첫 3개월', href: '/timeline/first-3m/', tagline: '생활 기반 다지기' },
-	{ id: 'first-1y', label: '첫 1년', href: '/timeline/first-1y/', tagline: '세금과 바뀐 정보 챙기기' },
-	{ id: 'leaving', label: '귀국할 때', href: '/timeline/leaving/', tagline: '떠나기 전과 돌아온 뒤' },
+	{ id: 'pre-arrival', label: '입국 전', href: '/#pre-arrival', tagline: '한국에서 미리 끝낼 일' },
+	{ id: 'arrival-2w', label: '입국 후 2주 이내', href: '/#arrival-2w', tagline: '집 주소부터 등록하기' },
+	{ id: 'first-3m', label: '첫 3개월', href: '/#first-3m', tagline: '생활 기반 다지기' },
+	{ id: 'first-1y', label: '첫 1년', href: '/#first-1y', tagline: '세금과 바뀐 정보 챙기기' },
+	{ id: 'leaving', label: '귀국할 때', href: '/#leaving', tagline: '떠나기 전과 돌아온 뒤' },
 ] as const;
 
 export const TOPICS = [

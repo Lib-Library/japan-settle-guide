@@ -4,7 +4,7 @@ export const NAV = [
 	{
 		href: '/',
 		label: '시기별 할 일',
-		match: (p: string) => p === '/' || p.startsWith('/timeline/') || p.startsWith('/tasks/'),
+		match: (p: string) => p === '/' || p.startsWith('/tasks/'),
 		icon: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',
 	},
 	{

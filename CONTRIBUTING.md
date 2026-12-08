@@ -8,7 +8,7 @@
 | --- | --- |
 | 체크리스트 항목 하나 (예: 전입신고) | `src/content/tasks/항목이름.md` |
 | 주제별 설명 페이지 (예: 주거) | `src/content/docs/topics/주제이름.mdx` |
-| 시기별 페이지 상단 설명 | `src/content/docs/timeline/시기이름.mdx` |
+| 시기 탭의 '이 시기 안내' 글 | `src/content/phase-intro/시기이름.mdx` |
 | 홈 화면 문구 | `src/content/docs/index.mdx` |
 | 주요 메뉴(헤더·하단 탭) | `src/lib/nav.ts` |
 

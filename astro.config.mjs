@@ -11,8 +11,16 @@ const CF_BEACON_TOKEN = process.env.PUBLIC_CF_BEACON_TOKEN;
 // https://astro.build/config
 export default defineConfig({
 	site: SITE,
-	// 스탬프북은 마감 일정 페이지로 합쳤다 (예전 링크·공유 주소용)
-	redirects: { '/stamps/': '/my/' },
+	// 스탬프북은 마감 일정 페이지로, 시기별 페이지는 홈의 시기 탭으로 합쳤다 (예전 링크·공유 주소용)
+	redirects: {
+		'/stamps/': '/my/',
+		'/timeline/': '/',
+		'/timeline/pre-arrival/': '/#pre-arrival',
+		'/timeline/arrival-2w/': '/#arrival-2w',
+		'/timeline/first-3m/': '/#first-3m',
+		'/timeline/first-1y/': '/#first-1y',
+		'/timeline/leaving/': '/#leaving',
+	},
 	markdown: {
 		// 본문의 [확인 필요]를 배지로 바꾸는 remark 플러그인을 쓰기 위해 unified 처리기를 사용한다.
 		processor: unified({ remarkPlugins: [remarkVerify] }),

@@ -5,10 +5,10 @@ import Default from '@astrojs/starlight/components/PageTitle.astro';
 import ExpertNote from '../ExpertNote.astro';
 import { formatDate, isStale } from '../../lib/taxonomy';
 
-// 아이콘은 BottomNav.astro와 같은 것. 구간 개요(/timeline/)·할 일(/tasks/)는 지도 소속
+// 아이콘은 BottomNav.astro와 같은 것. 할 일(/tasks/)은 시기별 할 일 소속
 const SECTIONS = [
 	{ prefix: '/my/', label: '마감 일정', href: '/my/', icon: 'M4 6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v14H4zM4 10h16M8 3v4M16 3v4' },
-	{ prefix: '/timeline/', also: '/tasks/', label: '시기별 할 일', href: '/', icon: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' },
+	{ prefix: '/tasks/', label: '시기별 할 일', href: '/', icon: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' },
 	{ prefix: '/topics/', label: '주제별 가이드', href: '/topics/', icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4' },
 	{ prefix: '/about/', label: '주제별 가이드', href: '/topics/', icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4' },
 	{ prefix: '/glossary/', label: '일본어 용어집', href: '/glossary/', icon: 'M5 5h14v10H9l-4 4z' },

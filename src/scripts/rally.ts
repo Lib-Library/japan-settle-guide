@@ -1,4 +1,4 @@
-// 랠리 지도(RallyMap.astro)를 체크·입국일 상태로 칠한다: 도장, 지금 할 일 말풍선, 지남 표시, 구간 도장, 도장 수, 첫 방문 안내.
+// 시기별 할 일(RallyMap.astro)을 체크·입국일 상태로 칠한다: 시기 탭(주소 #시기id·#t-할일id 와 연동), 도장, 지금 할 일 카드, 지남 표시, 구간 도장, 도장 수, 첫 방문 안내.
 import { arrivalSummary, daysBetween, dLabel, planItem, todayYmd, toDots } from '../lib/due';
 import { activePhase, buildRally, currentTask, lateLabel, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
@@ -27,7 +27,7 @@ function dismissIntro() {
 
 const STATE_TEXT = { done: '도장 받음', now: '지금 할 일', todo: '남음' } as const;
 
-/** 말풍선·오른쪽 카드의 [data-b-*] 칸을 할 일로 채운다 */
+/** 지금 할 일 카드의 [data-b-*] 칸을 할 일로 채운다 */
 function fillTask(el: Element, t: RallyTask, arrival: string | null, today: string) {
 	const q = <T extends HTMLElement = HTMLElement>(s: string) => el.querySelector<T>(s)!;
 	const item = arrival ? planItem({ id: t.id, phase: t.phase, due: t.due }, arrival) : null;
@@ -47,10 +47,61 @@ export function initRally() {
 	const tasks = JSON.parse(root.querySelector('[data-rally-data]')?.textContent ?? '[]') as RallyTask[];
 	const phases = buildRally(tasks);
 	const byId = new Map(tasks.map((t) => [t.id, t]));
-	const bubble = root.querySelector<HTMLElement>('[data-rally-bubble]')!;
 	const intro = root.querySelector<HTMLElement>('[data-rally-intro]');
-	const full = root.dataset.full !== undefined;
 	let scrolled = false;
+
+	// 시기 탭: 고른 시기의 패널만 보인다. 주소에 #시기id 를 남겨 뒤로 가기·공유·돌아오기가 같은 탭을 연다
+	const tablist = root.querySelector<HTMLElement>('.rally-tabs')!;
+	const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-rally-tab]')];
+	const panels = [...root.querySelectorAll<HTMLElement>('[data-rally-phase]')];
+	const hasTab = (id: string | undefined): id is string => tabs.some((t) => t.dataset.rallyTab === id);
+	function select(id: string, focus = false) {
+		tabs.forEach((t) => {
+			const on = t.dataset.rallyTab === id;
+			t.setAttribute('aria-selected', String(on));
+			t.tabIndex = on ? 0 : -1;
+			if (on) {
+				tablist.scrollLeft = t.offsetLeft - (tablist.clientWidth - t.offsetWidth) / 2;
+				if (focus) t.focus();
+			}
+		});
+		panels.forEach((p) => (p.hidden = p.dataset.rallyPhase !== id));
+	}
+	/** 주소가 가리키는 시기: #시기id, 또는 #t-할일id 가 속한 시기 */
+	function phaseFromHash() {
+		const h = location.hash.slice(1);
+		const id = h.startsWith('t-') ? document.getElementById(h)?.closest<HTMLElement>('[data-rally-phase]')?.dataset.rallyPhase : h;
+		return hasTab(id) ? id : null;
+	}
+	tabs.forEach((t) =>
+		t.addEventListener('click', () => {
+			select(t.dataset.rallyTab!);
+			history.replaceState(null, '', `#${t.dataset.rallyTab}`);
+		}),
+	);
+	tablist.addEventListener('keydown', (e) => {
+		const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+		const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+		if (next === undefined) return;
+		e.preventDefault();
+		const id = tabs[(next + tabs.length) % tabs.length].dataset.rallyTab!;
+		select(id, true);
+		history.replaceState(null, '', `#${id}`);
+	});
+	// 본문 안의 /#시기id 링크나 뒤로·앞으로 가기로 주소만 바뀐 경우
+	window.addEventListener('hashchange', () => {
+		const id = phaseFromHash();
+		if (!id) return;
+		select(id);
+		const row = location.hash.startsWith('#t-') ? document.getElementById(location.hash.slice(1)) : null;
+		(row ?? tablist).scrollIntoView({ block: row ? 'center' : 'start' });
+	});
+	{
+		const p0 = getProgress();
+		const done0 = new Set(Object.keys(p0).filter((k) => p0[k]));
+		const now0 = activePhase(phases, done0, getArrival(), todayYmd());
+		select(phaseFromHash() ?? (hasTab(now0) ? now0 : tabs[0].dataset.rallyTab!));
+	}
 
 	function render() {
 		const progress = getProgress();
@@ -71,13 +122,10 @@ export function initRally() {
 			late.textContent = label ?? '';
 		});
 
-		// 말풍선은 하나뿐이라 지금 할 일 노드 안으로 옮긴다 (구간 페이지에서는 다른 구간이면 숨김)
-		const host = now ? root.querySelector<HTMLElement>(`[data-rally-node="${now.id}"]`) : null;
-		bubble.hidden = !host;
-		if (host && now) {
-			host.append(bubble);
-			fillTask(bubble, now, arrival, today);
-		}
+		root.querySelectorAll<HTMLElement>('[data-rally-tab]').forEach((tab) => {
+			const c = counts.byPhase[tab.dataset.rallyTab as keyof typeof counts.byPhase];
+			tab.querySelector('[data-rally-tab-count]')!.textContent = `${c.done} / ${c.total}`;
+		});
 
 		root.querySelectorAll<HTMLElement>('[data-rally-goal]').forEach((g) => {
 			g.dataset.complete = String(phaseComplete(phases.find((p) => p.id === g.dataset.rallyGoal)!, done));
@@ -119,15 +167,10 @@ export function initRally() {
 			intro.hidden = introDismissed() || (!forced && (Boolean(arrival) || done.size > 0));
 		}
 
-		// 처음 그릴 때 한 번 화면 가운데로: 할 일 페이지에서 #t-… 로 돌아왔으면 그 줄, 아니면 지금 할 일 (안내가 보이면 안내부터 읽게 둔다)
-		if (!scrolled && (!intro || intro.hidden)) {
-			const back = location.hash.startsWith('#t-') ? document.getElementById(location.hash.slice(1)) : null;
-			// 좁은 화면은 맨 위의 지금 할 일 카드가 안내하므로 지금 줄로 끌고 가지 않는다
-			const target = back ?? (full && matchMedia('(min-width: 72rem)').matches ? host : null);
-			if (target) {
-				scrolled = true;
-				target.scrollIntoView({ block: 'center', inline: 'nearest' });
-			}
+		// 처음 그릴 때 한 번: 할 일 페이지에서 #t-… 로 돌아왔으면 그 줄을 화면 가운데로 (안내가 보이면 안내부터 읽게 둔다)
+		if (!scrolled && (!intro || intro.hidden) && location.hash.startsWith('#t-')) {
+			scrolled = true;
+			document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center', inline: 'nearest' });
 		}
 	}
 
