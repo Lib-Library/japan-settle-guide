@@ -81,7 +81,7 @@ let k = 0; // 지그재그 위치는 지도 전체에서 이어진다
 								{p.no}구간 · {p.label}
 							</p>
 							<h2 class="rally-banner-title">{p.tagline}</h2>
-							<ProgressBar ids={p.tasks.map((t) => t.id)} label="도장" />
+							<ProgressBar ids={p.tasks.map((t) => t.id)} label={`${p.no}구간 도장`} />
 							<a class="rally-banner-list" href={p.href} aria-label={`${p.label} 할 일 목록`}>
 								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
 									<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
@@ -116,10 +116,7 @@ let k = 0; // 지그재그 위치는 지도 전체에서 이어진다
 														</span>
 														<span class="rally-node-title">
 															<span class="sr-only">{n}번째 스테이지, </span>
-															{t.title}
-															<span class="sr-only">
-																, <span data-rally-state>남음</span>
-															</span>
+															{t.title}<span class="sr-only">, {t.optional ? '선택, ' : ''}<span data-rally-state>남음</span></span>
 														</span>
 														<span class="rally-node-deadline"><VerifyText text={t.deadline ?? ''} /></span>
 <span class="rally-late" data-rally-late hidden />

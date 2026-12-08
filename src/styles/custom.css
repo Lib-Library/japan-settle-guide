@@ -146,23 +146,6 @@ site-search button {
 	border-radius: var(--radius);
 }
 
-/* 홈 첫 화면: 가운데 정렬 대신 왼쪽 정렬 */
-.hero {
-	text-align: start;
-}
-.hero :is(.copy, .stack) {
-	align-items: flex-start;
-	text-align: start;
-}
-.hero h1 {
-	font-size: clamp(2rem, 1.2rem + 3.5vw, 3.4rem);
-	line-height: 1.2;
-}
-.hero .tagline {
-	max-width: 34rem;
-	color: var(--sl-color-gray-2);
-}
-
 /* 일본어 원어 + 독음 */
 [lang='ja'],
 .ja-word {
@@ -1901,18 +1884,6 @@ body:has(:is(.home, .task-page, .schedule)) {
 }
 
 @media (min-width: 50rem) {
-	/* 홈 첫 화면: 큰 여백을 줄여 카드가 첫 화면에 보이게 */
-	.hero {
-		padding-block: 2rem 0.5rem;
-	}
-	.hero h1 {
-		font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
-	}
-	.hero .tagline {
-		max-width: 44rem;
-		font-size: var(--sl-text-base);
-	}
-
 	/* 홈: 목록 카드는 가로 배치 */
 	.home-tool {
 		flex-direction: row;

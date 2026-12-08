@@ -100,9 +100,10 @@ export function initRally() {
 			list.replaceChildren(
 				...rows.map((t) => {
 					const li = document.createElement('li');
-					const name = document.createElement('span');
+					const name = document.createElement('a');
 					const when = document.createElement('span');
-					name.textContent = t.short;
+					name.textContent = t.title;
+					name.href = `/tasks/${t.id}/`;
 					when.textContent = t.deadline ?? '';
 					li.append(name, when);
 					return li;
@@ -114,7 +115,7 @@ export function initRally() {
 		// 첫 방문(입국일·도장 없음)에만 안내. /?intro면 항상 보인다
 		if (intro) {
 			const forced = new URLSearchParams(location.search).has('intro');
-			intro.hidden = !forced && (introDismissed() || Boolean(arrival) || done.size > 0);
+			intro.hidden = introDismissed() || (!forced && (Boolean(arrival) || done.size > 0));
 		}
 
 		// 처음 그릴 때 한 번, 지금 스테이지를 화면 가운데로 (안내가 보이면 안내부터 읽게 둔다)
