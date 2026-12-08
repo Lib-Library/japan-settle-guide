@@ -1,0 +1,91 @@
+// 스탬프북(/stamps/): 구간별 도장 칠하기, 공유 이미지 만들기·공유·저장, 사이트 주소 보내기.
+import { arrivalSummary, todayYmd } from '../lib/due';
+import { buildRally, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
+import { getArrival, onArrivalChange } from './arrival';
+import { getProgress, initChecklist, PROGRESS_EVENT } from './checklist';
+import { drawStampCard } from './share-card';
+
+const FILE_NAME = 'japan-settle-stamps.png';
+
+function storageOk() {
+	try {
+		localStorage.setItem('jsg:probe', '1');
+		localStorage.removeItem('jsg:probe');
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+export function initStampBook() {
+	initChecklist();
+	const root = document.querySelector<HTMLElement>('[data-book]');
+	if (!root) return;
+	const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
+	const tasks = JSON.parse($('[data-book-data]').textContent ?? '[]') as RallyTask[];
+	const phases = buildRally(tasks).filter((p) => p.tasks.length > 0);
+	const status = $('[data-book-status]');
+	$('[data-book-storage]').hidden = storageOk();
+
+	function summary() {
+		const p = getProgress();
+		const done = new Set(Object.keys(p).filter((k) => p[k]));
+		const counts = stampCounts(phases, done);
+		const arrival = getArrival();
+		const sub = arrival ? `${arrivalSummary(arrival, todayYmd())} · 도장 ${counts.done}개` : `도장 ${counts.done}개`;
+		return { done, counts, sub };
+	}
+
+	function render() {
+		const { done, counts, sub } = summary();
+		root.querySelectorAll<HTMLElement>('[data-book-cell]').forEach((c) => (c.dataset.done = String(done.has(c.dataset.bookCell!))));
+		root.querySelectorAll<HTMLElement>('[data-book-phase]').forEach((el) => {
+			const p = phases.find((x) => x.id === el.dataset.bookPhase)!;
+			el.querySelector('[data-book-count]')!.textContent = `${counts.byPhase[p.id].done} / ${counts.byPhase[p.id].total}`;
+			el.dataset.complete = String(phaseComplete(p, done));
+		});
+		$('[data-book-sub]').textContent = sub;
+	}
+
+	let file: File | null = null;
+	$('[data-book-make]').addEventListener('click', async () => {
+		status.textContent = '';
+		const { counts, sub } = summary();
+		const png = await drawStampCard({
+			headline: '일본 정착 스탬프 랠리',
+			sub,
+			phases: phases.map((p) => ({ label: `${p.no}구간 · ${p.label}`, ...counts.byPhase[p.id] })),
+			footer: ['일본 정착 기초 가이드', location.host],
+		});
+		file = new File([png], FILE_NAME, { type: 'image/png' });
+		const img = $<HTMLImageElement>('[data-book-img]');
+		URL.revokeObjectURL(img.src);
+		img.src = URL.createObjectURL(png);
+		img.alt = `도장 ${counts.done}개 스탬프북 요약 이미지`;
+		$<HTMLAnchorElement>('[data-book-save]').href = img.src;
+		// 공유 시트는 사용자가 누른 순간에 열어야 해서 버튼을 따로 둔다 (만들기를 기다리는 사이 Safari가 막는다)
+		$('[data-book-share]').hidden = !navigator.canShare?.({ files: [file] });
+		$('[data-book-made]').hidden = false;
+	});
+	$('[data-book-share]').addEventListener('click', () => {
+		if (!file) return;
+		navigator.share({ files: [file], text: `${location.origin}/` }).catch((e) => {
+			if (e.name !== 'AbortError') status.textContent = '공유하지 못했습니다. 이미지 저장을 이용하세요.';
+		});
+	});
+	$('[data-book-link]').addEventListener('click', () => {
+		const url = `${location.origin}/`;
+		if (navigator.share) {
+			navigator.share({ url }).catch(() => {});
+			return;
+		}
+		navigator.clipboard?.writeText(url).then(
+			() => (status.textContent = '사이트 주소를 복사했어요.'),
+			() => (status.textContent = `주소를 복사하지 못했습니다: ${url}`),
+		);
+	});
+
+	render();
+	document.addEventListener(PROGRESS_EVENT, render);
+	onArrivalChange(render);
+}

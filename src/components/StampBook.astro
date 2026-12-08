@@ -1,0 +1,72 @@
+---
+// 스탬프북(/stamps/): 구간별로 받은 도장과 공유 이미지. 상태는 브라우저에서 칠한다 (src/scripts/stamp-book.ts).
+import StampMark from './StampMark.astro';
+import { buildRally } from '../lib/rally';
+import { getRallyTasks, toJson } from '../lib/rally-tasks';
+
+const tasks = await getRallyTasks();
+const phases = buildRally(tasks).filter((p) => p.tasks.length > 0);
+---
+
+<div class="book not-content" data-book>
+	<p class="task-hint" data-book-storage hidden>이 브라우저에서는 저장소를 쓸 수 없어 이번 방문 동안만 도장이 남아요.</p>
+	<ol class="book-list">
+		{
+			phases.map((p) => (
+				<li class="book-phase" data-book-phase={p.id}>
+					<div class="book-phase-main">
+						<p class="book-phase-head">
+							<a href={p.href}>
+								{p.no}구간 · {p.label}
+							</a>
+							<span data-book-count>0 / {p.tasks.length}</span>
+						</p>
+						<ul class="book-cells" aria-hidden="true">
+							{p.tasks.map((t) => (
+								<li class="book-cell" data-book-cell={t.id}>
+									<StampMark size="xs" label="" />
+								</li>
+							))}
+						</ul>
+					</div>
+					<div class="book-goal">
+						<span class="book-goal-empty">
+							구간
+							<br />
+							도장
+						</span>
+						<StampMark size="sm" label={`${p.label} 완주`} />
+					</div>
+				</li>
+			))
+		}
+	</ol>
+
+	<section class="book-share" aria-labelledby="book-share-title">
+		<h2 id="book-share-title">일본 정착 스탬프 랠리</h2>
+		<p data-book-sub>도장 0개</p>
+		<div class="book-actions">
+			<button type="button" class="rally-btn-ghost" data-book-make>이미지 만들기</button>
+			<button type="button" class="rally-btn-ghost" data-book-link>사이트 주소 보내기</button>
+		</div>
+		<div class="book-made" data-book-made hidden>
+			<img class="book-preview" data-book-img alt="" />
+			<div class="book-actions">
+				<button type="button" class="rally-btn-ghost" data-book-share hidden>공유하기</button>
+				<a class="rally-btn-ghost" data-book-save href="#" download="japan-settle-stamps.png">이미지 저장</a>
+			</div>
+		</div>
+		<p class="book-status" data-book-status role="status"></p>
+	</section>
+
+	<div class="book-foot">
+		<button type="button" class="reset-btn" data-progress-reset>진행 상황 초기화</button>
+		<p class="task-hint">도장과 체크는 서버로 전송되지 않고 지금 쓰는 브라우저에만 저장됩니다.</p>
+	</div>
+	<script type="application/json" data-book-data set:html={toJson(tasks)} />
+</div>
+
+<script>
+	import { initStampBook } from '../scripts/stamp-book';
+	initStampBook();
+</script>
