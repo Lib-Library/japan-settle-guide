@@ -58,7 +58,11 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 							tabindex={i === 0 ? 0 : -1}
 							data-rally-tab={p.id}
 						>
+							<span class="rally-tab-no">{p.no}구간</span>
 							<span class="rally-tab-label">{p.label}</span>
+							<span class="rally-tab-bar" aria-hidden="true">
+								<span class="rally-tab-fill" data-rally-tab-fill />
+							</span>
 							<span class="rally-tab-count" data-rally-tab-count>
 								0 / {p.tasks.length}
 							</span>

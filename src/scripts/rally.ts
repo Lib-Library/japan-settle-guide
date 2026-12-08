@@ -61,7 +61,8 @@ export function initRally() {
 			t.setAttribute('aria-selected', String(on));
 			t.tabIndex = on ? 0 : -1;
 			if (on) {
-				tablist.scrollLeft = t.offsetLeft - (tablist.clientWidth - t.offsetWidth) / 2;
+				// 고른 카드를 가로 스크롤 가운데로 (스타일이 늦게 붙어도 맞도록 다음 프레임에)
+				requestAnimationFrame(() => (tablist.scrollLeft = t.offsetLeft - (tablist.clientWidth - t.offsetWidth) / 2));
 				if (focus) t.focus();
 			}
 		});
@@ -125,6 +126,7 @@ export function initRally() {
 		root.querySelectorAll<HTMLElement>('[data-rally-tab]').forEach((tab) => {
 			const c = counts.byPhase[tab.dataset.rallyTab as keyof typeof counts.byPhase];
 			tab.querySelector('[data-rally-tab-count]')!.textContent = `${c.done} / ${c.total}`;
+			tab.querySelector<HTMLElement>('[data-rally-tab-fill]')!.style.width = `${c.total ? (c.done / c.total) * 100 : 0}%`;
 		});
 
 		root.querySelectorAll<HTMLElement>('[data-rally-goal]').forEach((g) => {
