@@ -2942,3 +2942,88 @@ body {
 	gap: 0.5rem;
 	justify-items: start;
 }
+
+/* ── 시기별 할 일: 지그재그 길 대신 목록 (정적 페이지에서는 한 줄씩 훑고 누르는 쪽이 빠르다) ──
+ * 위의 지도 규칙을 덮어쓴다. 말풍선은 오른쪽·위의 "지금 할 일" 카드가 같은 일을 하므로 숨긴다. */
+.rally-nodes {
+	display: grid;
+	gap: 0.5rem;
+	justify-items: stretch;
+}
+.rally-node {
+	display: block;
+	justify-items: stretch;
+	margin: 0;
+	transform: none;
+	scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+	border: 2px solid var(--jsg-line);
+	border-radius: 0.875rem;
+	background: var(--c-card-bg);
+}
+.rally-node:target {
+	border-color: var(--sl-color-accent);
+}
+.rally-node-link {
+	display: flex;
+	align-items: center;
+	gap: 0.875rem;
+	min-width: 0;
+	padding: 0.5rem 0.75rem;
+}
+.rally-node-text {
+	display: grid;
+	justify-items: start;
+	gap: 0.125rem;
+	min-width: 0;
+}
+.rally-node-short {
+	display: none;
+}
+.rally-node-title {
+	position: static;
+	width: auto;
+	height: auto;
+	overflow: visible;
+	clip-path: none;
+	white-space: normal;
+	font-weight: 600;
+}
+.rally-node-deadline {
+	display: block;
+}
+.rally-dot {
+	flex: none;
+	width: 3.25rem;
+	height: 3.25rem;
+	box-shadow: none;
+}
+.rally-node[data-state='now'] {
+	border-color: var(--jsg-indigo);
+}
+.rally-node[data-state='now'] .rally-dot {
+	width: 3.25rem;
+	height: 3.25rem;
+	box-shadow: none;
+}
+.rally-node[data-state='now'] .rally-node-title::after {
+	content: '지금';
+	margin-left: 0.5rem;
+	padding: 0 0.5rem;
+	border-radius: 999px;
+	background: var(--jsg-indigo);
+	color: var(--jsg-on-indigo);
+	font-size: var(--sl-text-xs);
+	font-weight: 700;
+}
+.rally-node[data-state='done'] .rally-node-title {
+	text-decoration: line-through;
+	color: var(--jsg-muted);
+	font-weight: 500;
+}
+.rally-bubble {
+	display: none;
+}
+/* 구간 머리띠는 따라오지 않는다 (목록에서는 화면을 너무 많이 가린다) */
+.rally-banner {
+	position: static;
+}

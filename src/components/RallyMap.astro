@@ -1,5 +1,6 @@
 ---
-// 스탬프 랠리 지도. 홈(/)은 5구간 전체, 구간 페이지는 <RallyMap phase="arrival-2w" />로 그 구간만.
+// 시기별 할 일 목록(구간마다 한 줄씩, 도장 칸). 홈(/)은 5구간 전체, 구간 페이지는 <RallyMap phase="arrival-2w" />로 그 구간만.
+// 줄마다 id="t-할일id"가 있어서 할 일 페이지에서 돌아올 때 그 줄로 온다.
 // 노드는 빌드 때 모두 그리고, 도장·지금 할 일·지남 표시는 브라우저에서 칠한다 (src/scripts/rally.ts).
 // 계산 규칙: src/lib/rally.ts (검사: scripts/check-rally.mjs)
 import ArrivalInput from './ArrivalInput.astro';
@@ -96,6 +97,7 @@ let k = 0; // 지그재그 위치는 지도 전체에서 이어진다
 										const n = p.tasks.indexOf(t) + 1;
 										return (
 											<li
+												id={`t-${t.id}`}
 												class="rally-node"
 												data-rally-node={t.id}
 												data-state="todo"

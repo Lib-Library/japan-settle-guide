@@ -119,10 +119,14 @@ export function initRally() {
 			intro.hidden = introDismissed() || (!forced && (Boolean(arrival) || done.size > 0));
 		}
 
-		// 처음 그릴 때 한 번, 지금 할 일를 화면 가운데로 (안내가 보이면 안내부터 읽게 둔다)
-		if (full && !scrolled && host && (!intro || intro.hidden)) {
-			scrolled = true;
-			host.scrollIntoView({ block: 'center', inline: 'nearest' });
+		// 처음 그릴 때 한 번 화면 가운데로: 할 일 페이지에서 #t-… 로 돌아왔으면 그 줄, 아니면 지금 할 일 (안내가 보이면 안내부터 읽게 둔다)
+		if (!scrolled && (!intro || intro.hidden)) {
+			const back = location.hash.startsWith('#t-') ? document.getElementById(location.hash.slice(1)) : null;
+			const target = back ?? (full ? host : null);
+			if (target) {
+				scrolled = true;
+				target.scrollIntoView({ block: 'center', inline: 'nearest' });
+			}
 		}
 	}
 
