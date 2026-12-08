@@ -11,6 +11,8 @@ const CF_BEACON_TOKEN = process.env.PUBLIC_CF_BEACON_TOKEN;
 // https://astro.build/config
 export default defineConfig({
 	site: SITE,
+	// 스탬프북은 마감 일정 페이지로 합쳤다 (예전 링크·공유 주소용)
+	redirects: { '/stamps/': '/my/' },
 	markdown: {
 		// 본문의 [확인 필요]를 배지로 바꾸는 remark 플러그인을 쓰기 위해 unified 처리기를 사용한다.
 		processor: unified({ remarkPlugins: [remarkVerify] }),

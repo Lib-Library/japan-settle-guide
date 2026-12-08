@@ -525,94 +525,12 @@ site-search button {
 	.schedule-body > * {
 		grid-column: 1 / -1;
 	}
-	.schedule-body > section.home-card {
-		grid-column: auto;
-	}
 	.schedule-body > .schedule-status {
 		order: -1;
 	}
 }
 .schedule-body > p {
 	margin: 0;
-}
-.strip-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.25rem 1rem;
-	margin-bottom: 0.75rem;
-}
-.schedule :is(.strip-title, .day-title) {
-	margin: 0;
-	font-size: var(--sl-text-lg);
-	font-weight: 700;
-	color: var(--sl-color-white);
-}
-.strip-legend {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-	font-size: var(--sl-text-xs);
-	color: var(--sl-color-gray-3);
-}
-/* 2주 날짜 띠: 7열 × 2줄 */
-.strip {
-	display: grid;
-	grid-template-columns: repeat(7, minmax(0, 1fr));
-	gap: 0.25rem;
-}
-.strip-day {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 0.125rem;
-	min-height: 4rem;
-	padding: 0;
-	border: 2px solid transparent;
-	border-radius: var(--radius-lg);
-	background: none;
-	color: var(--sl-color-white);
-	font: inherit;
-	cursor: pointer;
-}
-.strip-day:hover {
-	background: var(--sl-color-gray-6);
-}
-.strip-wd {
-	font-size: var(--sl-text-xs);
-	color: var(--sl-color-gray-3);
-}
-.strip-num {
-	font-size: var(--sl-text-lg);
-	font-weight: 600;
-	line-height: 1.2;
-}
-.strip-dot {
-	display: inline-block;
-	width: 6px;
-	height: 6px;
-	border-radius: 999px;
-	background: var(--sl-color-accent);
-}
-.strip-dot.is-empty {
-	visibility: hidden;
-}
-.strip-day.is-today {
-	background: var(--sl-color-white);
-	color: var(--sl-color-black);
-}
-.strip-day.is-today .strip-wd {
-	color: inherit;
-}
-.strip-day[aria-pressed='true'] {
-	border-color: var(--sl-color-accent);
-	background: var(--sl-color-accent-low);
-	color: var(--sl-color-text-accent);
-}
-.strip-day[aria-pressed='true'] .strip-num {
-	font-weight: 700;
 }
 .schedule-status {
 	display: flex;
@@ -630,30 +548,6 @@ site-search button {
 .schedule-status.is-overdue {
 	background: var(--c-danger-bg);
 	color: var(--c-danger-fg);
-}
-.day-note {
-	margin: 0.25rem 0 0.25rem;
-	font-size: var(--sl-text-sm);
-	color: var(--sl-color-gray-3);
-}
-.day-title:focus {
-	outline: none;
-}
-.day-rec[hidden] {
-	display: none;
-}
-.day-rec {
-	margin-top: 0.5rem;
-	border-top: 1px solid var(--sl-color-hairline);
-}
-.day-rec > summary {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	min-height: 48px;
-	color: var(--sl-color-gray-2);
-	font-weight: 600;
-	cursor: pointer;
 }
 .schedule-group > summary {
 	min-height: 44px;
@@ -3002,6 +2896,49 @@ body:has(:is(.home, .task-page, .schedule)) {
 }
 .book-cell[data-done='true'] {
 	border: 0;
+}
+/* 입국일이 있으면 안 끝낸 칸에 기한 상태 (마감 일정의 지난 기한·이번 주와 같은 기준) */
+.book-cell[data-due='overdue'] {
+	border: 0;
+	background: var(--c-danger-fg);
+}
+.book-cell[data-due='soon'] {
+	border-style: solid;
+	border-color: var(--c-danger-fg);
+}
+.book-head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.25rem 1rem;
+}
+.book-head h2 {
+	margin: 0;
+	font-size: var(--sl-text-lg);
+}
+.book-head h2 span {
+	font-size: var(--sl-text-sm);
+	font-weight: 500;
+	color: var(--jsg-muted);
+}
+.book-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--sl-text-xs);
+	color: var(--jsg-muted);
+}
+.book-legend li {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+}
+.book-legend .book-cell {
+	display: inline-block;
 }
 .book-cell[data-done='true'] .stamp,
 .book-phase[data-complete='true'] .book-goal .stamp {

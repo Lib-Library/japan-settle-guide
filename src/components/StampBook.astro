@@ -1,5 +1,6 @@
 ---
-// 스탬프북(/stamps/): 구간별로 받은 도장과 공유 이미지. 상태는 브라우저에서 칠한다 (src/scripts/stamp-book.ts).
+// 스탬프북: 마감 일정(/my/) 맨 위. 구간별 도장 칸(기한 지남·7일 안은 색으로) + slot(기한 목록) + 공유 이미지.
+// 상태는 브라우저에서 칠한다 (src/scripts/stamp-book.ts). /stamps/는 /my/로 넘긴다 (astro.config.mjs redirects).
 import StampMark from './StampMark.astro';
 import { buildRally } from '../lib/rally';
 import { getRallyTasks, toJson } from '../lib/rally-tasks';
@@ -9,6 +10,14 @@ const phases = buildRally(tasks).filter((p) => p.tasks.length > 0);
 ---
 
 <div class="book not-content" data-book>
+	<div class="book-head">
+		<h2 id="book-title">스탬프북 <span data-book-total>0 / {tasks.length}</span></h2>
+		<ul class="book-legend">
+			<li><span class="book-cell" data-done="true"><StampMark size="xs" label="" /></span>도장</li>
+			<li><span class="book-cell" data-due="overdue" />기한 지남</li>
+			<li><span class="book-cell" data-due="soon" />7일 안</li>
+		</ul>
+	</div>
 	<p class="task-hint" data-book-storage hidden>이 브라우저에서는 저장소를 쓸 수 없어 이번 방문 동안만 도장이 남아요.</p>
 	<ol class="book-list">
 		{
@@ -41,6 +50,8 @@ const phases = buildRally(tasks).filter((p) => p.tasks.length > 0);
 			))
 		}
 	</ol>
+
+	<slot />
 
 	<section class="book-share" aria-labelledby="book-share-title">
 		<h2 id="book-share-title">일본 정착 스탬프 랠리</h2>

@@ -1,8 +1,8 @@
-// 스탬프북(/stamps/): 구간별 도장 칠하기, 공유 이미지 만들기·공유·저장, 사이트 주소 보내기.
-import { arrivalSummary, todayYmd } from '../lib/due';
+// 스탬프북(마감 일정 맨 위): 구간별 도장 칠하기(입국일이 있으면 기한 지남·7일 안 칸 표시), 공유 이미지 만들기·공유·저장, 사이트 주소 보내기.
+import { arrivalSummary, groupSchedule, planItem, todayYmd } from '../lib/due';
 import { buildRally, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
-import { getProgress, initChecklist, PROGRESS_EVENT } from './checklist';
+import { getProgress, PROGRESS_EVENT } from './checklist';
 import { drawStampCard } from './share-card';
 
 const FILE_NAME = 'japan-settle-stamps.png';
@@ -17,7 +17,6 @@ function storageOk() {
 }
 
 export function initStampBook() {
-	initChecklist();
 	const root = document.querySelector<HTMLElement>('[data-book]');
 	if (!root) return;
 	const $ = <T extends HTMLElement = HTMLElement>(s: string) => root.querySelector<T>(s)!;
@@ -37,7 +36,16 @@ export function initStampBook() {
 
 	function render() {
 		const { done, counts, sub } = summary();
-		root.querySelectorAll<HTMLElement>('[data-book-cell]').forEach((c) => (c.dataset.done = String(done.has(c.dataset.bookCell!))));
+		const arrival = getArrival();
+		const g = arrival ? groupSchedule(tasks.map((t) => planItem(t, arrival)), todayYmd(), done) : null;
+		const overdue = new Set(g?.overdue.map((it) => it.id));
+		const soon = new Set(g?.thisWeek.map((it) => it.id));
+		root.querySelectorAll<HTMLElement>('[data-book-cell]').forEach((c) => {
+			const id = c.dataset.bookCell!;
+			c.dataset.done = String(done.has(id));
+			c.dataset.due = overdue.has(id) ? 'overdue' : soon.has(id) ? 'soon' : '';
+		});
+		$('[data-book-total]').textContent = `${counts.done} / ${counts.total}`;
 		root.querySelectorAll<HTMLElement>('[data-book-phase]').forEach((el) => {
 			const p = phases.find((x) => x.id === el.dataset.bookPhase)!;
 			el.querySelector('[data-book-count]')!.textContent = `${counts.byPhase[p.id].done} / ${counts.byPhase[p.id].total}`;

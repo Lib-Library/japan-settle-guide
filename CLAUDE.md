@@ -17,10 +17,10 @@
 - `src/content/docs/` — 홈, `timeline/`(시기 5개), `topics/`(주제 9개), `glossary.mdx`, `about.md`. 모든 페이지에 `lastVerified` 필수
 - `src/content/glossary.yaml` — 용어집 카드 데이터(키 = 원어). 목록은 `glossary.mdx`(`GlossaryIndex`), 카테고리 페이지는 `src/pages/glossary/[topic].astro`(`GlossaryCards`, 정렬은 `src/lib/glossary.ts`), 중복 키·없는 할 일 id는 `scripts/check-glossary.mjs`가 잡는다 (로더는 경고만 하고 이전 데이터가 남을 수 있어서)
 - `src/lib/taxonomy.ts` — PHASES/TOPICS 단일 출처. 새 시기·주제는 여기에 추가 (`work`, `family` 주제는 정의만 있고 항목 없음)
-- `src/components/` — RallyMap(홈 `/`·구간 지도, 계산은 `src/lib/rally.ts`)/StampMark·StampDialog(도장)/StampBook(`/stamps/`)/PhaseFlow(`/timeline/` 구간 개요)/TopicGuide(`/topics/`)/BottomNav(모바일 하단 탭바, `overrides/SkipLink.astro`로 body에 붙임)/TaskRow(체크리스트 한 줄, 내 일정과 같은 마크업. 주제 페이지는 `readonly` 링크 목록)/TaskList/Rows·Row·Stat·TopicTasks(주제 페이지 구성 요소, CONTRIBUTING.md 참고)/ProgressBar/Sources/Ja/ExpertNote/VerifyText, `overrides/`는 Starlight 컴포넌트 교체
+- `src/components/` — RallyMap(홈 `/`·구간 지도, 계산은 `src/lib/rally.ts`)/StampMark·StampDialog(도장)/StampBook(마감 일정 `/my/` 맨 위, 기한 목록을 slot으로 받음. `/stamps/`는 `/my/`로 redirect)/PhaseFlow(`/timeline/` 구간 개요)/TopicGuide(`/topics/`)/BottomNav(모바일 하단 탭바, `overrides/SkipLink.astro`로 body에 붙임)/TaskRow(체크리스트 한 줄, 내 일정과 같은 마크업. 주제 페이지는 `readonly` 링크 목록)/TaskList/Rows·Row·Stat·TopicTasks(주제 페이지 구성 요소, CONTRIBUTING.md 참고)/ProgressBar/Sources/Ja/ExpertNote/VerifyText, `overrides/`는 Starlight 컴포넌트 교체
 - `src/plugins/remark-verify.mjs` — 본문 `[확인 필요]` → 노란 배지 (`astro.config.mjs`에서 unified 처리기로 등록)
 - `src/scripts/checklist.ts` — 진행 상황을 localStorage(`jsg:progress:v1`)에 저장. 서버·계정 없음
-- 왼쪽 사이드바는 쓰지 않는다(`src/routeData.ts`가 끔). 주요 메뉴 3개(지도·마감 일정·찾아보기)는 `src/lib/nav.ts` 하나를 헤더(`overrides/SocialIcons.astro`)와 하단 탭(`BottomNav.astro`)이 같이 쓴다. 스탬프북은 지도에서, 용어집·소개는 찾아보기(`/topics/`)에서 들어간다
+- 왼쪽 사이드바는 쓰지 않는다(`src/routeData.ts`가 끔). 주요 메뉴 3개(지도·마감 일정·찾아보기)는 `src/lib/nav.ts` 하나를 헤더(`overrides/SocialIcons.astro`)와 하단 탭(`BottomNav.astro`)이 같이 쓴다. 스탬프북은 마감 일정 안, 용어집·소개는 찾아보기(`/topics/`)에서 들어간다
 - 디자인: KRDS(`krds-uiux`) 토큰(`krds_tokens.css`)을 `customCss`로 불러오고 `src/styles/custom.css`에서 Starlight 변수에 연결. KRDS 토큰은 라이트 전용이라 다크는 같은 팔레트의 어두운 단계로 직접 지정
 - `src/pages/tasks/[id].astro` — 할 일 개별 페이지 (URL = tasks 파일명). `src/content/docs/my.mdx` — 마감 일정. `src/scripts/stage.ts` — 할 일 페이지 스테이지(진행 칸·도장 받기)
 - `src/lib/due.ts`·`src/lib/ics.ts` — 입국일 마감일 계산·캘린더 파일 (검사: `scripts/check-due.mjs`). tasks의 `due` 필드는 `deadline` 문장의 숫자만 쓴다

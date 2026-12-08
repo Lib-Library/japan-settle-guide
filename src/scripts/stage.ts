@@ -98,7 +98,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 			$('[data-sd-next-title]').textContent = nx.title;
 			$<HTMLAnchorElement>('[data-sd-next]').href = `/tasks/${nx.id}/`;
 		}
-		$<HTMLAnchorElement>('[data-sd-continue]').href = nx ? `/tasks/${nx.id}/` : '/stamps/';
+		$<HTMLAnchorElement>('[data-sd-continue]').href = nx ? `/tasks/${nx.id}/` : '/my/';
 		dialog.showModal();
 		$('[data-sd-title]').focus();
 	}
