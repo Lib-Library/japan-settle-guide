@@ -32,15 +32,15 @@ const topics = (await getCollection('docs', ({ id }) => id.startsWith('topics/')
 		<h2 id="guide-tools-title" class="home-card-title">도구</h2>
 		<div class="home-tools">
 			<a class="home-card home-tool" href="/topics/initial-cost-calculator/">
-				<span class="topic-icon topic-icon-md" aria-hidden="true">💴</span>
+				<TopicIcon topic="calculator" />
 				집 초기비용 계산기
 			</a>
 			<a class="home-card home-tool" href="/glossary/">
-				<span class="topic-icon topic-icon-md" aria-hidden="true">📖</span>
+				<TopicIcon topic="glossary" />
 				일본어 용어집
 			</a>
 			<a class="home-card home-tool" href="/about/">
-				<span class="topic-icon topic-icon-md" aria-hidden="true">ℹ️</span>
+				<TopicIcon topic="about" />
 				이 사이트에 대해
 			</a>
 		</div>
