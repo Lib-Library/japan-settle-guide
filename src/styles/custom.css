@@ -2729,6 +2729,9 @@ body:has(:is(.home, .task-page, .schedule)) {
 	text-align: right;
 }
 
+.rally-map {
+	overflow-x: clip;
+}
 .rally-map,
 .rally-nodes {
 	margin: 0;
@@ -2981,7 +2984,47 @@ body:has(:is(.home, .task-page, .schedule)) {
 	cursor: pointer;
 	font-weight: 700;
 }
+.rally-node-deadline {
+	display: none;
+	font-size: var(--sl-text-xs);
+	color: var(--jsg-muted);
+}
+.rally-phases {
+	display: none;
+}
+.rally-card .due-badge {
+	justify-self: start;
+}
 @media (min-width: 50rem) {
+	.rally-node-deadline {
+		display: block;
+	}
+	.rally-phases {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+		gap: 0.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.rally-phase-card {
+		display: grid;
+		gap: 0.375rem;
+		padding: 0.625rem 0.75rem;
+		border: 2px solid var(--jsg-line);
+		border-radius: 0.75rem;
+		color: inherit;
+		text-decoration: none;
+		min-height: 2.75rem;
+	}
+	.rally-phase-card-no {
+		font-size: var(--sl-text-xs);
+		color: var(--jsg-muted);
+	}
+	.rally-phase-card-label {
+		font-size: var(--sl-text-sm);
+		font-weight: 700;
+	}
 	.rally-nodes {
 		justify-items: start;
 	}

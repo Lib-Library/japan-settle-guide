@@ -120,7 +120,7 @@ export function initRally() {
 		// 처음 그릴 때 한 번, 지금 스테이지를 화면 가운데로 (안내가 보이면 안내부터 읽게 둔다)
 		if (full && !scrolled && host && (!intro || intro.hidden)) {
 			scrolled = true;
-			host.scrollIntoView({ block: 'center' });
+			host.scrollIntoView({ block: 'center', inline: 'nearest' });
 		}
 	}
 

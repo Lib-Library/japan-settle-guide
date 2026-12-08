@@ -5,6 +5,7 @@
 import ArrivalInput from './ArrivalInput.astro';
 import ProgressBar from './ProgressBar.astro';
 import StampMark from './StampMark.astro';
+import VerifyText from './VerifyText.astro';
 import { buildRally, offsetAt } from '../lib/rally';
 import { getRallyTasks, toJson } from '../lib/rally-tasks';
 import type { PhaseId } from '../lib/taxonomy';
@@ -53,6 +54,21 @@ let k = 0; // 지그재그 위치는 지도 전체에서 이어진다
 					입국일 넣기
 				</a>
 			</div>
+		)
+	}
+	{
+		full && (
+			<ol class="rally-phases">
+				{all.filter((p) => p.tasks.length > 0).map((p) => (
+					<li>
+						<a class="rally-phase-card" href={p.href}>
+							<span class="rally-phase-card-no">{p.no}구간</span>
+							<span class="rally-phase-card-label">{p.label}</span>
+							<ProgressBar ids={p.tasks.map((t) => t.id)} label="도장" />
+						</a>
+					</li>
+				))}
+			</ol>
 		)
 	}
 	<div class="rally-body">
@@ -105,7 +121,8 @@ let k = 0; // 지그재그 위치는 지도 전체에서 이어진다
 																, <span data-rally-state>남음</span>
 															</span>
 														</span>
-														<span class="rally-late" data-rally-late hidden />
+														<span class="rally-node-deadline"><VerifyText text={t.deadline ?? ''} /></span>
+<span class="rally-late" data-rally-late hidden />
 													</span>
 												</a>
 											</li>
