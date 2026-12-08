@@ -1,0 +1,134 @@
+// 랠리 지도(RallyMap.astro)를 체크·입국일 상태로 칠한다: 도장, 지금 스테이지 말풍선, 지남 표시, 구간 도장, 도장 수, 첫 방문 안내.
+import { arrivalSummary, daysBetween, dLabel, planItem, todayYmd } from '../lib/due';
+import { activePhase, buildRally, currentTask, lateLabel, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
+import { getArrival, onArrivalChange } from './arrival';
+import { BADGE } from './calendar';
+import { getProgress, PROGRESS_EVENT } from './checklist';
+
+const INTRO_KEY = 'jsg:intro-dismissed:v1';
+let introClosed = false; // 저장소를 못 쓸 때 이번 방문 동안만
+
+function introDismissed() {
+	try {
+		return introClosed || localStorage.getItem(INTRO_KEY) === '1';
+	} catch {
+		return introClosed;
+	}
+}
+
+function dismissIntro() {
+	introClosed = true;
+	try {
+		localStorage.setItem(INTRO_KEY, '1');
+	} catch {
+		/* 이번 방문 동안만 닫힌다 */
+	}
+}
+
+const STATE_TEXT = { done: '도장 받음', now: '지금 할 일', todo: '남음' } as const;
+
+/** 말풍선·오른쪽 카드의 [data-b-*] 칸을 할 일로 채운다 */
+function fillTask(el: Element, t: RallyTask, arrival: string | null, today: string) {
+	const q = <T extends HTMLElement = HTMLElement>(s: string) => el.querySelector<T>(s)!;
+	const item = arrival ? planItem({ id: t.id, phase: t.phase, due: t.due }, arrival) : null;
+	const badge = item ? BADGE[item.kind] : undefined;
+	q('[data-b-badge]').hidden = !badge;
+	q('[data-b-badge]').textContent = badge ?? '';
+	q('[data-b-d]').textContent = item?.date ? dLabel(daysBetween(today, item.date)) : '';
+	q('[data-b-title]').textContent = t.title;
+	q('[data-b-term]').hidden = !t.term;
+	q('[data-b-term]').textContent = t.term ? `${t.term.ja}(${t.term.reading})` : '';
+	q<HTMLAnchorElement>('[data-b-link]').href = `/tasks/${t.id}/`;
+}
+
+export function initRally() {
+	const root = document.querySelector<HTMLElement>('[data-rally]');
+	if (!root) return;
+	const tasks = JSON.parse(root.querySelector('[data-rally-data]')?.textContent ?? '[]') as RallyTask[];
+	const phases = buildRally(tasks);
+	const byId = new Map(tasks.map((t) => [t.id, t]));
+	const bubble = root.querySelector<HTMLElement>('[data-rally-bubble]')!;
+	const intro = root.querySelector<HTMLElement>('[data-rally-intro]');
+	const full = root.dataset.full !== undefined;
+	let scrolled = false;
+
+	function render() {
+		const progress = getProgress();
+		const done = new Set(Object.keys(progress).filter((k) => progress[k] && byId.has(k)));
+		const arrival = getArrival();
+		const today = todayYmd();
+		const now = currentTask(phases, done, arrival, today);
+		const counts = stampCounts(phases, done);
+
+		root.querySelectorAll<HTMLElement>('[data-rally-node]').forEach((li) => {
+			const t = byId.get(li.dataset.rallyNode!)!;
+			const state = done.has(t.id) ? 'done' : now?.id === t.id ? 'now' : 'todo';
+			li.dataset.state = state;
+			li.querySelector('[data-rally-state]')!.textContent = STATE_TEXT[state];
+			const late = li.querySelector<HTMLElement>('[data-rally-late]')!;
+			const label = lateLabel(t, done, arrival, today);
+			late.hidden = !label;
+			late.textContent = label ?? '';
+		});
+
+		// 말풍선은 하나뿐이라 지금 스테이지 노드 안으로 옮긴다 (구간 페이지에서는 다른 구간이면 숨김)
+		const host = now ? root.querySelector<HTMLElement>(`[data-rally-node="${now.id}"]`) : null;
+		bubble.hidden = !host;
+		if (host && now) {
+			host.append(bubble);
+			fillTask(bubble, now, arrival, today);
+		}
+
+		root.querySelectorAll<HTMLElement>('[data-rally-goal]').forEach((g) => {
+			g.dataset.complete = String(phaseComplete(phases.find((p) => p.id === g.dataset.rallyGoal)!, done));
+		});
+		root.querySelectorAll('[data-rally-done]').forEach((el) => (el.textContent = String(counts.done)));
+		const finish = root.querySelector<HTMLElement>('[data-rally-finish]');
+		if (finish) finish.hidden = Boolean(now);
+		const chip = root.querySelector<HTMLElement>('[data-rally-arrival]');
+		if (chip) chip.textContent = arrival ? arrivalSummary(arrival, today) : '입국일 넣기';
+
+		const nowCard = root.querySelector<HTMLElement>('[data-rally-now]');
+		if (nowCard) {
+			nowCard.hidden = !now;
+			if (now) fillTask(nowCard, now, arrival, today);
+		}
+		const list = root.querySelector<HTMLElement>('[data-rally-deadlines]');
+		if (list) {
+			const here = phases.find((p) => p.id === activePhase(phases, done, arrival, today))!;
+			const rows = here.tasks.filter((t) => !done.has(t.id) && t.due && t.due.kind !== 'none');
+			list.replaceChildren(
+				...rows.map((t) => {
+					const li = document.createElement('li');
+					const name = document.createElement('span');
+					const when = document.createElement('span');
+					name.textContent = t.short;
+					when.textContent = t.deadline ?? '';
+					li.append(name, when);
+					return li;
+				}),
+			);
+			root.querySelector<HTMLElement>('[data-rally-deadlines-card]')!.hidden = rows.length === 0;
+		}
+
+		// 첫 방문(입국일·도장 없음)에만 안내. /?intro면 항상 보인다
+		if (intro) {
+			const forced = new URLSearchParams(location.search).has('intro');
+			intro.hidden = !forced && (introDismissed() || Boolean(arrival) || done.size > 0);
+		}
+
+		// 처음 그릴 때 한 번, 지금 스테이지를 화면 가운데로 (안내가 보이면 안내부터 읽게 둔다)
+		if (full && !scrolled && host && (!intro || intro.hidden)) {
+			scrolled = true;
+			host.scrollIntoView({ block: 'center' });
+		}
+	}
+
+	root.querySelector('[data-rally-intro-close]')?.addEventListener('click', () => {
+		dismissIntro();
+		render();
+	});
+	render();
+	document.addEventListener(PROGRESS_EVENT, render);
+	onArrivalChange(render);
+}
