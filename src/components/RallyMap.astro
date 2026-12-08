@@ -4,7 +4,6 @@
 // 시기 설명 글은 src/content/phase-intro/시기id.mdx 에 있다. 노드는 빌드 때 모두 그리고,
 // 탭 전환·도장·지금 할 일·지남 표시는 브라우저에서 칠한다 (src/scripts/rally.ts). 계산 규칙: src/lib/rally.ts (검사: scripts/check-rally.mjs)
 import ArrivalInput from './ArrivalInput.astro';
-import ProgressBar from './ProgressBar.astro';
 import StampMark from './StampMark.astro';
 import VerifyText from './VerifyText.astro';
 import { buildRally } from '../lib/rally';
@@ -86,11 +85,7 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 						return (
 							<section class="rally-phase" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} data-rally-phase={p.id} hidden={pi > 0}>
 								<div class="rally-banner">
-									<p class="rally-banner-no">
-										{p.label}
-									</p>
 									<h2 class="rally-banner-title">{p.tagline}</h2>
-									<ProgressBar ids={p.tasks.map((t) => t.id)} label={`${p.label} 도장`} />
 								</div>
 								{Intro && (
 									<details class="rally-guide">

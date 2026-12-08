@@ -17,6 +17,6 @@ export const NAV = [
 		href: '/topics/',
 		label: '주제별 가이드',
 		match: (p: string) => p.startsWith('/topics/') || p.startsWith('/glossary/') || p.startsWith('/about/'),
-		icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',
+		icon: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11',
 	},
 ];
