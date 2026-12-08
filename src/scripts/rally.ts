@@ -1,5 +1,5 @@
 // 랠리 지도(RallyMap.astro)를 체크·입국일 상태로 칠한다: 도장, 지금 스테이지 말풍선, 지남 표시, 구간 도장, 도장 수, 첫 방문 안내.
-import { arrivalSummary, daysBetween, dLabel, planItem, todayYmd } from '../lib/due';
+import { arrivalSummary, daysBetween, dLabel, planItem, todayYmd, toDots } from '../lib/due';
 import { activePhase, buildRally, currentTask, lateLabel, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
 import { BADGE } from './calendar';
@@ -93,23 +93,24 @@ export function initRally() {
 			nowCard.hidden = !now;
 			if (now) fillTask(nowCard, now, arrival, today);
 		}
-		const list = root.querySelector<HTMLElement>('[data-rally-deadlines]');
-		if (list) {
+		// 지금 카드 아래: 지금 구간에서 안 끝낸 기한 있는 일 중 가장 급한 하나 (지금 스테이지와 같으면 생략).
+		// 입국일이 있으면 날짜가 가까운 순, 없으면 지도 순서의 첫 번째와 기한 문장
+		const urgent = root.querySelector<HTMLElement>('[data-rally-urgent]');
+		if (urgent) {
 			const here = phases.find((p) => p.id === activePhase(phases, done, arrival, today))!;
-			const rows = here.tasks.filter((t) => !done.has(t.id) && t.due && t.due.kind !== 'none');
-			list.replaceChildren(
-				...rows.map((t) => {
-					const li = document.createElement('li');
-					const name = document.createElement('a');
-					const when = document.createElement('span');
-					name.textContent = t.title;
-					name.href = `/tasks/${t.id}/`;
-					when.textContent = t.deadline ?? '';
-					li.append(name, when);
-					return li;
-				}),
-			);
-			root.querySelector<HTMLElement>('[data-rally-deadlines-card]')!.hidden = rows.length === 0;
+			const rows = here.tasks
+				.filter((t) => !done.has(t.id) && t.due && t.due.kind !== 'none')
+				.map((t) => ({ t, date: arrival ? planItem({ id: t.id, phase: t.phase, due: t.due }, arrival).date : null }))
+				.sort((x, y) => (x.date ?? '9999').localeCompare(y.date ?? '9999'));
+			const top = rows[0];
+			urgent.hidden = !top || top.t.id === now?.id;
+			if (top) {
+				urgent.querySelector('[data-u-title]')!.textContent = top.t.title;
+				urgent.querySelector('[data-u-when]')!.textContent = top.date
+					? `${dLabel(daysBetween(today, top.date))} · ${toDots(top.date).slice(5)}까지`
+					: (top.t.deadline ?? '');
+				urgent.querySelector<HTMLAnchorElement>('[data-u-link]')!.href = `/tasks/${top.t.id}/`;
+			}
 		}
 
 		// 첫 방문(입국일·도장 없음)에만 안내. /?intro면 기록이 있어도 보이되, 닫았으면 숨긴다

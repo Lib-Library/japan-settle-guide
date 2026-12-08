@@ -154,10 +154,16 @@ let k = 0; // 지그재그 위치는 지도 전체에서 이어진다
 						<a class="rally-btn" data-b-link href="/">
 							시작하기
 						</a>
-					</section>
-					<section class="rally-card" data-rally-deadlines-card hidden>
-						<h2>이 구간에서 기한이 있는 일</h2>
-						<ul class="rally-deadlines" data-rally-deadlines />
+						<div class="rally-urgent" data-rally-urgent hidden>
+							<p class="rally-card-label">기한이 가장 가까운 일</p>
+							<a class="rally-urgent-row" data-u-link href="/">
+								<span data-u-title />
+								<span class="rally-urgent-when" data-u-when />
+							</a>
+							<a class="rally-urgent-more" href="/my/">
+								마감 일정 전체 보기 →
+							</a>
+						</div>
 					</section>
 					<a class="rally-card rally-card-link" href="/stamps/">
 						<strong>스탬프북</strong>
