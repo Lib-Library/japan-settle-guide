@@ -1,13 +1,13 @@
 ---
-// 도장 획득 화면. 할 일 페이지의 "완료하고 도장 받기"가 연다 (src/scripts/stage.ts가 글자를 채운다).
+// 도장 획득 화면. 안건 페이지의 "결재하기"가 연다 (src/scripts/stage.ts가 글자를 채운다).
 import StampMark from './StampMark.astro';
 ---
 
 <dialog class="stamp-dialog" data-stamp-dialog aria-labelledby="stamp-dialog-title">
 	<div class="stamp-dialog-mark">
-		<StampMark size="lg" sub="" date="" label="도장" tilt={-10} />
+		<StampMark size="lg" sub="" date="" label="결재" tilt={-10} />
 	</div>
-	<h2 id="stamp-dialog-title" tabindex="-1" data-sd-title>도장을 찍었어요</h2>
+	<h2 id="stamp-dialog-title" tabindex="-1" data-sd-title>결재했어요</h2>
 	<p class="stamp-dialog-note" data-sd-note hidden></p>
 	<dl class="stamp-dialog-stats">
 		<div>
@@ -15,17 +15,17 @@ import StampMark from './StampMark.astro';
 			<dd data-sd-phase></dd>
 		</div>
 		<div>
-			<dt>전체 도장</dt>
+			<dt>전체 결재</dt>
 			<dd data-sd-all></dd>
 		</div>
 	</dl>
 	<a class="stamp-dialog-next" data-sd-next href="/">
-		<span class="stamp-dialog-next-label">다음 스테이지</span>
+		<span class="stamp-dialog-next-label">다음 안건</span>
 		<span data-sd-next-title></span>
 	</a>
 	<div class="stamp-dialog-actions">
 		<a class="rally-btn" data-sd-continue href="/">계속하기</a>
-		<a class="rally-btn-ghost" href="/my/">스탬프북에서 보기</a>
+		<a class="rally-btn-ghost" href="/my/">결재 현황 보기</a>
 		<button type="button" class="rally-btn-ghost" data-sd-close>닫기</button>
 	</div>
 </dialog>

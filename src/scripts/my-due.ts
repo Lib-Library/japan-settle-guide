@@ -1,4 +1,4 @@
-// 할 일의 "내 마감일" 상자([data-my-due])를 채운다. 할 일 페이지와 사이드 패널(drawer.ts)이 함께 쓴다.
+// 할 일의 "내 마감일" 상자([data-my-due])를 채운다. 안건 페이지와 사이드 패널(drawer.ts)이 함께 쓴다.
 import { daysBetween, dLabel, formatKo, planItem, todayYmd, type Due, type PlanItem } from '../lib/due';
 import { taskEvent } from '../lib/ics';
 import { editArrival, getArrival, onArrivalChange } from './arrival';

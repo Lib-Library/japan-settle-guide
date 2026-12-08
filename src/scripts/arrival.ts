@@ -55,7 +55,7 @@ function render() {
 	});
 }
 
-/** 입력칸을 다시 입력 상태로 연다 (할 일 페이지의 "입국일 바꾸기" 등에서 쓴다) */
+/** 입력칸을 다시 입력 상태로 연다 (안건 페이지의 "입국일 바꾸기" 등에서 쓴다) */
 export function editArrival(root: HTMLElement) {
 	root.dataset.editing = 'true';
 	root.dataset.confirming = 'false';

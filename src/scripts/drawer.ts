@@ -1,4 +1,4 @@
-// 데스크톱의 마감 일정 목록에서 할 일을 누르면 페이지를 옮기지 않고 오른쪽 패널로 연다.
+// 데스크톱의 결재함 목록에서 할 일을 누르면 페이지를 옮기지 않고 오른쪽 패널로 연다.
 // 내용은 /tasks/<id>/ 페이지의 .task-page를 그대로 가져온다 (한 곳에서 고치면 두 곳이 같이 바뀐다).
 // 주소는 #task=<id>로 바뀌어 뒤로가기·새로고침·링크 공유가 되고, 좁은 화면에서는 이 패널을 쓰지 않고 원래 페이지로 간다.
 import { getArrival } from './arrival';
@@ -52,8 +52,8 @@ async function show(id: string) {
 	where.textContent = page.querySelector('.task-page-crumb')?.textContent ?? '';
 	page.querySelector('.task-page-crumb')?.remove();
 	page.querySelector('.task-page-links')?.remove();
-	// 스테이지 진행 칸·도장 버튼·대화상자는 stage.ts가 있어야 동작한다. 패널의 완료 처리는 MyDue 체크박스가 맡는다
-	// #stage-stamp 구역은 출처·다음 스테이지 카드도 담고 있어 도장 버튼 묶음(.stage-stamp)과 숨은 "도장" 제목만 지운다
+	// 안건 진행 칸·도장 버튼·대화상자는 stage.ts가 있어야 동작한다. 패널의 완료 처리는 MyDue 체크박스가 맡는다
+	// #stage-stamp 구역은 출처·다음 안건 카드도 담고 있어 도장 버튼 묶음(.stage-stamp)과 숨은 "도장" 제목만 지운다
 	page.querySelectorAll('.stage-nav, .stage-stamp, #stage-stamp-title, .stage-bottom, [data-stamp-dialog]').forEach((el) => el.remove());
 	page.querySelector('#stage-stamp')?.removeAttribute('aria-labelledby');
 	// 입국일 바꾸기·전체 일정 링크는 패널에서는 쓰지 않는다 (입국일 입력칸은 이 패널에 연결돼 있지 않다)
@@ -110,7 +110,7 @@ function build() {
 		e.preventDefault();
 		const id = idOf(next.href);
 		if (id) open(id, 'replace');
-		else close(); // 모두 끝내서 /my/로 가는 링크: 마감 일정 위에서는 패널만 닫는다
+		else close(); // 모두 끝내서 /my/로 가는 링크: 결재함 위에서는 패널만 닫는다
 	});
 	// Esc로 닫힌 경우도 주소를 되돌린다
 	dlg.addEventListener('close', () => {
@@ -121,7 +121,7 @@ function build() {
 }
 
 export function initDrawer() {
-	// 마감 일정 페이지의 MySchedule이 부른다
+	// 결재함 페이지의 MySchedule이 부른다
 	if (dlg || typeof HTMLDialogElement === 'undefined') return;
 	build();
 

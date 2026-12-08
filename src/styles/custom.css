@@ -2211,12 +2211,12 @@ body {
 	--jsg-muted: var(--sl-color-gray-3);
 }
 :root[data-theme='light'] {
-	--jsg-paper: #f6f4ee;
+	--jsg-paper: #ffffff;
 	--jsg-indigo: #213f6b;
 	--jsg-indigo-press: #142a4b;
 	--jsg-on-indigo: #ffffff;
 	--jsg-hanko: #c8372d;
-	--jsg-line: #e2ded4;
+	--jsg-line: #e1e3e6;
 	--jsg-muted: #6b6f76;
 }
 .rally [hidden],
@@ -3078,38 +3078,11 @@ body {
 	text-align: center;
 	color: var(--jsg-muted);
 }
-.book-share {
-	display: grid;
-	gap: 0.75rem;
-	padding: 1.125rem;
-	border-radius: 1rem;
-	background: var(--jsg-indigo);
-	color: var(--jsg-on-indigo);
-}
-.book-share h2 {
-	margin: 0;
-	font-size: var(--sl-text-lg);
-	color: inherit;
-}
-.book-share p {
-	margin: 0;
-}
-.book-actions {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-	gap: 0.625rem;
-}
-.book-preview {
-	justify-self: center;
-	width: 100%;
-	max-width: 25rem;
-	height: auto;
-	border-radius: 0.75rem;
-	background: #fff;
-}
-[data-book-save][aria-disabled='true'] {
-	pointer-events: none;
-	opacity: 0.5;
+.book-summary {
+	margin: 0 0 0.75rem;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--sl-color-gray-2);
 }
 .book-foot {
 	display: grid;

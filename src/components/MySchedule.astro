@@ -1,7 +1,7 @@
 ---
-// 마감 일정: 입국일 입력칸 + 스탬프북(진행 상황) + 기한 초과 / 결재 대기(날짜별 머리글, Todoist '다가오는 일' 방식) /
+// 결재함: 입국일 입력칸 + 결재 현황(진행 상황) + 기한 초과 / 결재 대기(날짜별 머리글, Todoist '다가오는 일' 방식) /
 // 입국 전 할 일 / 날짜 없는 일 / 결재 완료 + 공유. 줄마다 오른쪽 결재란을 누르면 済 도장.
-// 목록은 브라우저에서 그린다 (src/scripts/schedule.ts, 스탬프북은 stamp-book.ts).
+// 목록은 브라우저에서 그린다 (src/scripts/schedule.ts, 결재 현황은 stamp-book.ts).
 import { getCollection } from 'astro:content';
 import ArrivalInput from './ArrivalInput.astro';
 import StampBook from './StampBook.astro';
@@ -21,7 +21,7 @@ const topics = JSON.stringify(Object.fromEntries(TOPICS.map((t) => [t.id, t.labe
 
 // 결재 대기(다가오는 기한)는 날짜별 묶음이라 따로 그린다 (data-upcoming). 아래 묶음은 접어 둔다
 const GROUPS = [
-	['preArrival', '입국 전 할 일 — 했는지 확인'],
+	['preArrival', '입국 전 안건 — 했는지 확인'],
 	['undated', '날짜 없는 일'],
 	['done', '결재 완료'],
 ] as const;

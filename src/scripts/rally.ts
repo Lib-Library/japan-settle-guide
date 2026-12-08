@@ -1,4 +1,4 @@
-// 랠리 지도(RallyMap.astro)를 체크·입국일 상태로 칠한다: 도장, 지금 스테이지 말풍선, 지남 표시, 구간 도장, 도장 수, 첫 방문 안내.
+// 랠리 지도(RallyMap.astro)를 체크·입국일 상태로 칠한다: 도장, 지금 안건 말풍선, 지남 표시, 구간 도장, 도장 수, 첫 방문 안내.
 import { arrivalSummary, daysBetween, dLabel, planItem, todayYmd, toDots } from '../lib/due';
 import { activePhase, buildRally, currentTask, lateLabel, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
@@ -25,7 +25,7 @@ function dismissIntro() {
 	}
 }
 
-const STATE_TEXT = { done: '도장 받음', now: '지금 할 일', todo: '남음' } as const;
+const STATE_TEXT = { done: '결재 완료', now: '지금 결재할 안건', todo: '남음' } as const;
 
 /** 말풍선·오른쪽 카드의 [data-b-*] 칸을 할 일로 채운다 */
 function fillTask(el: Element, t: RallyTask, arrival: string | null, today: string) {
@@ -71,7 +71,7 @@ export function initRally() {
 			late.textContent = label ?? '';
 		});
 
-		// 말풍선은 하나뿐이라 지금 스테이지 노드 안으로 옮긴다 (구간 페이지에서는 다른 구간이면 숨김)
+		// 말풍선은 하나뿐이라 지금 안건 노드 안으로 옮긴다 (구간 페이지에서는 다른 구간이면 숨김)
 		const host = now ? root.querySelector<HTMLElement>(`[data-rally-node="${now.id}"]`) : null;
 		bubble.hidden = !host;
 		if (host && now) {
@@ -93,7 +93,7 @@ export function initRally() {
 			nowCard.hidden = !now;
 			if (now) fillTask(nowCard, now, arrival, today);
 		}
-		// 지금 카드 아래: 지금 구간에서 안 끝낸 기한 있는 일 중 가장 급한 하나 (지금 스테이지와 같으면 생략).
+		// 지금 카드 아래: 지금 구간에서 안 끝낸 기한 있는 일 중 가장 급한 하나 (지금 안건와 같으면 생략).
 		// 입국일이 있으면 날짜가 가까운 순, 없으면 지도 순서의 첫 번째와 기한 문장
 		const urgent = root.querySelector<HTMLElement>('[data-rally-urgent]');
 		if (urgent) {
@@ -119,7 +119,7 @@ export function initRally() {
 			intro.hidden = introDismissed() || (!forced && (Boolean(arrival) || done.size > 0));
 		}
 
-		// 처음 그릴 때 한 번, 지금 스테이지를 화면 가운데로 (안내가 보이면 안내부터 읽게 둔다)
+		// 처음 그릴 때 한 번, 지금 안건를 화면 가운데로 (안내가 보이면 안내부터 읽게 둔다)
 		if (full && !scrolled && host && (!intro || intro.hidden)) {
 			scrolled = true;
 			host.scrollIntoView({ block: 'center', inline: 'nearest' });

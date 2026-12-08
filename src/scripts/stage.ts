@@ -1,4 +1,4 @@
-// 할 일 페이지(스테이지): 진행 칸 표시, 아래 고정 버튼, 도장 받기·취소, 도장 획득 대화상자.
+// 안건 페이지(안건): 진행 칸 표시, 아래 고정 버튼, 도장 받기·취소, 도장 획득 대화상자.
 import { daysBetween, dLabel, planItem, todayYmd, toDots } from '../lib/due';
 import { buildRally, nextInMap, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
@@ -82,9 +82,9 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const today = todayYmd();
 		// 이 도장으로 구간이 끝났으면 큰 도장을 구간 도장으로 바꿔 보여 준다
 		const complete = !wasComplete && phaseComplete(phase, done);
-		$('[data-stamp-sub]').textContent = complete ? `${phase.no}구간 완주` : (me.term?.ja ?? phase.label);
+		$('[data-stamp-sub]').textContent = complete ? `${phase.no}구간 결재 완료` : (me.term?.ja ?? phase.label);
 		$('[data-stamp-date]').textContent = toDots(today);
-		$('[data-sd-title]').textContent = complete ? `${phase.no}구간을 완주했어요` : `${me.short} 도장을 찍었어요`;
+		$('[data-sd-title]').textContent = complete ? `${phase.no}구간 결재를 모두 마쳤어요` : `${me.short} 결재했어요`;
 		const item = dueItem();
 		const left = item?.date && item.kind !== 'window' ? daysBetween(today, item.date) : 0;
 		$('[data-sd-note]').hidden = left <= 0;
@@ -132,7 +132,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const r = dialog.getBoundingClientRect();
 		if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
 	});
-	// 닫히면 도장 받기 버튼이 숨겨졌으므로 "도장 취소"로 초점을 돌린다
+	// 닫히면 도장 받기 버튼이 숨겨졌으므로 "결재 취소"로 초점을 돌린다
 	dialog.addEventListener('close', () => document.querySelector<HTMLElement>('[data-stamp-done] [data-stamp-undo]')?.focus());
 
 	paint();
