@@ -10,7 +10,7 @@
 | 주제별 설명 페이지 (예: 주거) | `src/content/docs/topics/주제이름.mdx` |
 | 시기별 페이지 상단 설명 | `src/content/docs/timeline/시기이름.mdx` |
 | 홈 화면 문구 | `src/content/docs/index.mdx` |
-| 사이드바 메뉴 | `astro.config.mjs`의 `sidebar` 부분 |
+| 주요 메뉴(헤더·하단 탭) | `src/lib/nav.ts` |
 
 ## 체크리스트 항목 추가하기
 

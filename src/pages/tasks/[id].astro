@@ -199,7 +199,7 @@ const rallyJson = toJson(rallyTasks);
 	</div>
 </StarlightPage>
 
-<script type="application/json" id="jsg-flow-data" data-id={task.id} data-phase-href={phase.href} set:html={flowJson} />
+<script type="application/json" id="jsg-flow-data" data-id={task.id} set:html={flowJson} />
 <script type="application/json" id="jsg-rally-data" data-id={task.id} set:html={rallyJson} />
 
 <script>
@@ -213,7 +213,4 @@ const rallyJson = toJson(rallyTasks);
 	initTaskNext(document, JSON.parse(data.textContent ?? '[]') as Flow[], data.dataset.id!);
 	const rally = document.getElementById('jsg-rally-data')!;
 	initStage(rally.dataset.id!, JSON.parse(rally.textContent ?? '[]') as RallyTask[]);
-
-	// 사이드바에 없는 페이지라 현재 위치가 비어 보인다: 소속 시기를 현재 위치로 표시
-	document.querySelectorAll(`.sidebar-content a[href="${data.dataset.phaseHref}"]`).forEach((a) => a.setAttribute('aria-current', 'page'));
 </script>

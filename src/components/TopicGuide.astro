@@ -1,5 +1,5 @@
 ---
-// 주제별 가이드 목록(/topics/): 주제 카드(계산기 제외, 사이드바 순서) + 도구.
+// 찾아보기(/topics/): 주제 카드(계산기 제외, sidebar.order 순서) + 도구·용어집·소개.
 import { getCollection } from 'astro:content';
 import TopicIcon from './TopicIcon.astro';
 import { topicOf, type TopicId } from '../lib/taxonomy';
@@ -38,6 +38,10 @@ const topics = (await getCollection('docs', ({ id }) => id.startsWith('topics/')
 			<a class="home-card home-tool" href="/glossary/">
 				<span class="topic-icon topic-icon-md" aria-hidden="true">📖</span>
 				일본어 용어집
+			</a>
+			<a class="home-card home-tool" href="/about/">
+				<span class="topic-icon topic-icon-md" aria-hidden="true">ℹ️</span>
+				이 사이트에 대해
 			</a>
 		</div>
 	</section>

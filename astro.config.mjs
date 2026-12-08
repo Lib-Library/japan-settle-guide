@@ -64,27 +64,8 @@ export default defineConfig({
 				SkipLink: './src/components/overrides/SkipLink.astro',
 				SocialIcons: './src/components/overrides/SocialIcons.astro',
 			},
-			sidebar: [
-				{ label: '랠리 지도', link: '/' },
-				{ label: '마감 일정', link: '/my/' },
-				{ label: '스탬프북', link: '/stamps/' },
-				{
-					label: '구간별 지도',
-					items: [
-						{ label: '1구간 · 입국 전', slug: 'timeline/pre-arrival' },
-						{ label: '2구간 · 입국 후 2주 이내', slug: 'timeline/arrival-2w' },
-						{ label: '3구간 · 첫 3개월', slug: 'timeline/first-3m' },
-						{ label: '4구간 · 첫 1년', slug: 'timeline/first-1y' },
-						{ label: '5구간 · 귀국할 때', slug: 'timeline/leaving' },
-					],
-				},
-				{
-					label: '주제별 가이드',
-					items: [{ autogenerate: { directory: 'topics' } }],
-				},
-				{ label: '용어집', slug: 'glossary' },
-				{ label: '이 사이트에 대해', slug: 'about' },
-			],
+			// 사이드바는 쓰지 않는다 (src/routeData.ts). 메뉴는 src/lib/nav.ts
+			routeMiddleware: './src/routeData.ts',
 		}),
 	],
 });
