@@ -112,7 +112,7 @@ export function initRally() {
 			root.querySelector<HTMLElement>('[data-rally-deadlines-card]')!.hidden = rows.length === 0;
 		}
 
-		// 첫 방문(입국일·도장 없음)에만 안내. /?intro면 항상 보인다
+		// 첫 방문(입국일·도장 없음)에만 안내. /?intro면 기록이 있어도 보이되, 닫았으면 숨긴다
 		if (intro) {
 			const forced = new URLSearchParams(location.search).has('intro');
 			intro.hidden = introDismissed() || (!forced && (Boolean(arrival) || done.size > 0));
