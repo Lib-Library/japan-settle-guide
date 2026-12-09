@@ -1376,6 +1376,7 @@ site-search button {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
+	text-decoration: none;
 }
 
 /* 주제 페이지: 요약 숫자 · 묶음 행 · 콜아웃 · 단계 */
@@ -3388,4 +3389,9 @@ body {
 	.home-howto {
 		max-width: calc(100% - 21.5rem);
 	}
+}
+
+/* 소제목에 마우스를 올리면 나오는 링크 아이콘(앵커 링크)은 쓰지 않는다 */
+.sl-anchor-link {
+	display: none;
 }

@@ -4,7 +4,11 @@ import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import Sources from '../Sources.astro';
 
 const { sources, lastVerified } = Astro.locals.starlightRoute.entry.data;
+// 주제·용어집·소개 페이지 끝에는 목록으로 돌아가는 버튼을 둔다 (용어집 카테고리는 용어집으로, 나머지는 주제별 가이드로)
+const path = Astro.url.pathname;
+const backHref = /^\/glossary\/[^/]+\/$/.test(path) ? '/glossary/' : /^\/(topics\/[^/]+|glossary|about)\/$/.test(path) ? '/topics/' : null;
 ---
 
 <Default><slot /></Default>
 <Sources sources={sources ?? []} lastVerified={lastVerified} heading="이 페이지의 공식 출처" />
+{backHref && <p class="task-page-links not-content"><a class="reset-btn" href={backHref}>목록으로 돌아가기</a></p>}
