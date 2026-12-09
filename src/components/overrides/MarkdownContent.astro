@@ -7,7 +7,7 @@ import { topicOf } from '../../lib/taxonomy';
 const { sources, lastVerified } = Astro.locals.starlightRoute.entry.data;
 // 주제·용어집·소개 페이지 끝에는 목록으로 돌아가는 버튼을 둔다 (용어집 카테고리는 용어집으로, 나머지는 주제별 가이드로)
 const path = Astro.url.pathname;
-const backHref = /^\/glossary\/[^/]+\/$/.test(path) ? '/glossary/' : /^\/(topics\/[^/]+|glossary|about)\/$/.test(path) ? '/topics/' : null;
+const backHref = /^\/glossary\/[^/]+\/$/.test(path) ? '/glossary/' : /^\/(topics\/[^/]+|about)\/$/.test(path) ? '/topics/' : null;
 // 용어집 분류 페이지에는 같은 분야의 주제 가이드로 가는 버튼을 함께 둔다
 const guide = topicOf(path.match(/^\/glossary\/([^/]+)\/$/)?.[1] ?? '');
 ---

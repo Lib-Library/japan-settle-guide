@@ -23,8 +23,9 @@
 - `src/components/` — RallyMap(홈 `/`·시기별 할 일: 시기 탭 + 고른 시기의 할 일 목록, 탭은 주소 `#시기id`·`#t-할일id`와 연동, 계산은 `src/lib/rally.ts`)/StampMark(도장)/TopicGuide(`/topics/`)/BottomNav(모바일 하단 탭바, `overrides/SkipLink.astro`로 body에 붙임)/TaskRow(체크리스트 한 줄, 내 일정과 같은 마크업. 주제 페이지는 `readonly` 링크 목록)/TaskList/Rows·Row·Stat(주제 페이지 구성 요소, CONTRIBUTING.md 참고)/ProgressBar/Sources/Ja/ExpertNote/VerifyText, `overrides/`는 Starlight 컴포넌트 교체. 검색은 쓰지 않는다(`astro.config.mjs`의 `pagefind: false`)
 - `src/plugins/remark-verify.mjs` — 본문 `[확인 필요]` → 노란 배지 (`astro.config.mjs`에서 unified 처리기로 등록)
 - `src/scripts/checklist.ts` — 진행 상황을 localStorage(`jsg:progress:v1`)에 저장. 서버·계정 없음
-- 왼쪽 사이드바는 쓰지 않는다(`src/routeData.ts`가 끔). 주요 메뉴 2개(시기별 할 일·주제별 가이드)는 `src/lib/nav.ts` 하나를 헤더(`overrides/SocialIcons.astro`)와 하단 탭(`BottomNav.astro`)이 같이 쓴다. 용어집·소개는 주제별 가이드(`/topics/`)에서 들어간다
+- 왼쪽 사이드바는 쓰지 않는다(`src/routeData.ts`가 끔). 주요 메뉴 3개(시기별 할 일·주제별 가이드·용어집)는 `src/lib/nav.ts` 하나를 헤더(`overrides/SocialIcons.astro`)와 하단 탭(`BottomNav.astro`)이 같이 쓴다. 소개는 모든 페이지 맨 아래 푸터(`overrides/Footer.astro`)에서 들어간다
 - 디자인: KRDS(`krds-uiux`) 토큰(`krds_tokens.css`)을 `customCss`로 불러오고 `src/styles/custom.css`에서 Starlight 변수에 연결. KRDS 토큰은 라이트 전용이라 다크는 같은 팔레트의 어두운 단계로 직접 지정
+- 디자인 규칙(`custom.css` 맨 위 변수): 모서리는 `--radius-sm`~`--radius-2xl`(알약 999px·원 50%만 예외), 간격은 4px 격자 `--space-*`(gap·padding·margin; 같은 정보는 8~12로 붙이고 다른 묶음 사이는 24 이상으로 띄운다), 글씨 굵기는 400·500·600만(도장 글자 `.stamp-char`·`.stamp-date`만 700). 새 스타일은 이 값만 쓴다
 - `src/pages/tasks/[id].astro` — 할 일 개별 페이지 (URL = tasks 파일명). `src/scripts/stage.ts` — 할 일 페이지의 도장 받기
 - `src/lib/due.ts`·`src/lib/ics.ts` — 입국일 마감일 계산·캘린더 파일 (검사: `scripts/check-due.mjs`). tasks의 `due` 필드는 `deadline` 문장의 숫자만 쓴다. `due`가 없는 일의 "권장 시기" 날짜(시기 끝날, `planItem`의 kind `window`)는 계산만 하고 화면·캘린더에는 보이지 않는다 (`isShown`, 시기 판단에만 사용)
 - MVP 기간에는 입국일·D-day·캘린더 UI를 `src/lib/features.ts`의 `ARRIVAL_ENABLED = false`로 꺼 두었다 (코드는 그대로, true로 바꾸면 다시 켜진다). 아래 입국일·마감일 설명은 켰을 때의 동작이다
