@@ -45,7 +45,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const nx = nextInMap(phases, id, done);
 		const go = $<HTMLAnchorElement>('[data-sd-continue]');
 		go.href = nx ? `/tasks/${nx.id}/` : '/';
-		go.textContent = nx ? '이어서 하기' : '시기별 할 일 보기';
+		go.textContent = nx ? '다음 할 일 보기' : '시기별 할 일 보기';
 		go.title = nx ? nx.title : '';
 	}
 

@@ -158,12 +158,12 @@ site-search button {
 /* [확인 필요]: 형광펜으로 표시한 것처럼 */
 .verify-badge {
 	display: inline;
-	margin-inline: 0.2em;
-	padding: 0.05em 0.4em;
-	border-radius: var(--radius);
+	margin-inline: 0.2em 0.4em;
+	padding: 0.15em 0.7em;
+	border-radius: 999px;
 	background: var(--c-mark-bg);
 	color: var(--c-mark-fg);
-	font-size: 0.82em;
+	font-size: 1em;
 	font-weight: 600;
 	white-space: nowrap;
 }
@@ -3146,7 +3146,7 @@ body {
 	gap: var(--space-6);
 }
 
-/* 도장 칸: 위쪽(모바일은 맨 위, 데스크톱은 오른쪽 고정 칸). 도장 전엔 큰 빈 도장 자리, 받은 뒤엔 큰 도장과 이어서 하기 */
+/* 도장 칸: 위쪽(모바일은 맨 위, 데스크톱은 오른쪽 고정 칸). 도장 전엔 큰 빈 도장 자리, 받은 뒤엔 큰 도장과 다음 할 일 보기 */
 .stamp-panel {
 	padding: var(--space-4);
 	border: 1px solid var(--sl-color-hairline);
