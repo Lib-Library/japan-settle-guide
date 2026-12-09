@@ -179,17 +179,35 @@ site-search button {
 
 /* 전문가 확인 안내 */
 .expert-note {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 0.25rem 0.75rem;
+	align-items: start;
 	margin-block: 1.25rem;
-	padding: 0.2rem 0 0.2rem 1rem;
-	border-inline-start: 3px solid var(--sl-color-accent);
-	color: var(--sl-color-gray-1);
+	padding: 0.875rem 1rem;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 0.75rem;
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-gray-2);
 	font-size: var(--sl-text-sm);
 }
-.expert-note strong {
+.expert-note-icon {
+	grid-row: span 2;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-top: 0.1rem;
 	color: var(--sl-color-text-accent);
 }
+.expert-note strong {
+	color: var(--sl-color-white);
+	font-weight: 600;
+}
 .expert-note p {
-	margin: 0.3rem 0 0;
+	margin: 0;
+	line-height: 1.6;
+}
+.stage-section .expert-note {
+	margin-block: 0;
 }
 
 /* 출처 */
@@ -1798,7 +1816,7 @@ body {
 	gap: 0.75rem;
 }
 @media (min-width: 72rem) {
-	:root:has(:is(.task-page, .schedule)) {
+	:root:has(:is(.task-page, .schedule, .rally)) {
 		--sl-content-width: 64rem;
 	}
 	.task-layout {
@@ -2171,12 +2189,21 @@ body {
 .rally-side .rally-card-link {
 	display: none;
 }
+.rally-guide-side {
+	display: none;
+}
 @media (min-width: 72rem) {
 	.rally-side .rally-card-link {
 		display: grid;
 	}
+	.rally-guide-main {
+		display: none;
+	}
+	.rally-guide-side:not([hidden]) {
+		display: block;
+	}
 	.rally-body:has(.rally-side) {
-		grid-template-columns: minmax(0, 1fr) 17rem;
+		grid-template-columns: minmax(0, 1fr) 20rem;
 	}
 	.rally-side {
 		position: sticky;
@@ -3240,5 +3267,150 @@ body {
 		justify-items: center;
 		width: 100%;
 		margin-top: 0.75rem;
+	}
+}
+
+/* ── KRDS 아코디언·모달 규격에 맞춘 정리 ── */
+/* 아코디언(이 시기 안내·이 가이드를 쓰는 방법): 자세히 보기와 같은 박스 — 제목 왼쪽, 화살표 오른쪽, 안쪽 글은 제목과 같은 왼쪽 선 */
+.rally-guide,
+.home-howto {
+	padding: 0 1.25rem;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: var(--c-card-bg);
+}
+.rally-guide[open],
+.home-howto[open] {
+	padding-bottom: 1.25rem;
+}
+.rally-guide > summary,
+.home-howto > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 52px;
+	font-weight: 700;
+	list-style: none;
+	cursor: pointer;
+}
+.home-howto > summary::-webkit-details-marker,
+.home-howto > summary::before {
+	display: none;
+}
+.home-howto > summary::after {
+	content: '';
+	width: 0.5rem;
+	height: 0.5rem;
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	transition: transform 0.15s;
+}
+.home-howto[open] > summary::after {
+	transform: rotate(-135deg);
+}
+.rally-guide[open] > summary,
+.home-howto[open] > summary {
+	margin-bottom: 0.5rem;
+}
+.rally-guide .sl-markdown-content {
+	padding-bottom: 0;
+}
+.home-howto > :is(ol, p) {
+	margin: 0;
+	font-size: var(--sl-text-sm);
+	line-height: 1.7;
+}
+.home-howto > ol {
+	padding-inline-start: 1.0625rem;
+}
+.home-howto > ol > li {
+	margin-top: 0;
+	padding-inline-start: 0;
+}
+.home-howto > ol > li + li {
+	margin-top: 0.5rem;
+}
+.home-howto > p {
+	margin-top: 1rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--sl-color-hairline);
+}
+
+/* 확인 창(진행 상황 초기화): KRDS 모달 — 오른쪽 위 닫기, 제목·본문, 아래 오른쪽 버튼(취소는 테두리, 위험 동작은 채움) */
+.confirm-dialog {
+	position: relative;
+	width: min(26rem, calc(100vw - 2rem));
+	padding: 2rem 1.5rem 1.5rem;
+	border-radius: 1.25rem;
+	box-shadow: 0 0 0.125rem rgb(0 0 0 / 0.12), 0 1rem 1.5rem rgb(0 0 0 / 0.16);
+}
+.confirm-dialog::backdrop {
+	background: rgb(0 0 0 / 0.6);
+}
+.confirm-close {
+	position: absolute;
+	top: 0.75rem;
+	right: 0.75rem;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--sl-color-gray-2);
+	cursor: pointer;
+}
+.confirm-close:hover {
+	background: var(--sl-color-gray-6);
+}
+.confirm-close svg {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+.confirm-title {
+	margin: 0 2rem 0.75rem 0;
+	font-size: var(--sl-text-xl);
+	font-weight: 700;
+	line-height: 1.4;
+	text-wrap: balance;
+	word-break: keep-all;
+}
+.confirm-text {
+	margin: 0 0 1.5rem;
+	line-height: 1.6;
+	word-break: keep-all;
+}
+.confirm-actions {
+	justify-content: flex-end;
+	gap: 0.75rem;
+}
+.confirm-actions > * {
+	flex: 1 1 0;
+	min-height: 3rem;
+	font-weight: 600;
+}
+@media (min-width: 40rem) {
+	.confirm-actions > * {
+		flex: 0 0 auto;
+		min-width: 7.5rem;
+	}
+}
+.confirm-actions .reset-btn.is-danger {
+	border-color: var(--c-danger-fg);
+	background: var(--c-danger-fg);
+	color: var(--c-danger-bg);
+}
+.confirm-actions .reset-btn.is-danger:hover {
+	filter: brightness(1.1);
+	background: var(--c-danger-fg);
+	color: var(--c-danger-bg);
+}
+
+/* 넓은 화면: 이 가이드를 쓰는 방법은 목록(왼쪽 칸)과 같은 폭. 오른쪽 칸 20rem + 간격 1.5rem을 뺀다 */
+@media (min-width: 72rem) {
+	.home-howto {
+		max-width: calc(100% - 21.5rem);
 	}
 }

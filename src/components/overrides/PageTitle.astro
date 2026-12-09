@@ -41,4 +41,5 @@ const stale = lastVerified ? isStale(lastVerified) : false;
 		</p>
 	)
 }
-{needsExpert && <ExpertNote />}
+{/* 할 일 페이지는 요약 바로 아래(pages/tasks/[id].astro)에 둔다 */}
+{needsExpert && !path.startsWith('/tasks/') && <ExpertNote />}

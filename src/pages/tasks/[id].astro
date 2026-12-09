@@ -7,6 +7,7 @@ import MyDue from '../../components/MyDue.astro';
 import TopicIcon from '../../components/TopicIcon.astro';
 import Sources from '../../components/Sources.astro';
 import VerifyText from '../../components/VerifyText.astro';
+import ExpertNote from '../../components/ExpertNote.astro';
 import ProgressBar from '../../components/ProgressBar.astro';
 import StampMark from '../../components/StampMark.astro';
 import { getRallyTasks, toJson } from '../../lib/rally-tasks';
@@ -104,7 +105,7 @@ const rallyJson = toJson(rallyTasks);
 								</div>
 							</dl>
 							<a class="rally-btn" data-sd-continue href="/">이어서 하기</a>
-							<button type="button" class="arrival-link" data-stamp-undo>도장 되돌리기</button>
+							<button type="button" class="arrival-link" data-stamp-undo>완료 취소하기</button>
 						</div>
 					</div>
 				</div>
@@ -114,6 +115,7 @@ const rallyJson = toJson(rallyTasks);
 				<section class="stage-section" id="stage-learn" aria-labelledby="stage-learn-title">
 					<h2 id="stage-learn-title" class="sr-only">이해</h2>
 					{data.summary && <p class="task-page-summary">{data.summary}</p>}
+					{data.needsExpert && <ExpertNote />}
 					{
 						data.summary ? (
 							<details class="task-page-card task-more">
