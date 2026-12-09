@@ -8,8 +8,10 @@ import StampMark from './StampMark.astro';
 import VerifyText from './VerifyText.astro';
 import { buildRally } from '../lib/rally';
 import { getRallyTasks, toJson } from '../lib/rally-tasks';
+import { formatDate, isStale } from '../lib/taxonomy';
 
 const tasks = await getRallyTasks();
+const { lastVerified } = Astro.locals.starlightRoute.entry.data;
 const all = buildRally(tasks);
 const phases = all.filter((p) => p.tasks.length > 0);
 const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true }) as Record<string, { default: any }>;
@@ -23,7 +25,6 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 		<ul class="rally-trust">
 			<li>제도·기한은 공식 출처 링크와 함께</li>
 			<li>확인하지 못한 내용은 [확인 필요]로 표시</li>
-			<li>입국일·도장은 이 브라우저에만 저장</li>
 		</ul>
 		<button type="button" class="rally-btn-ghost rally-intro-close" data-rally-intro-close>
 			안내 닫기
@@ -174,6 +175,12 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 			</div>
 		</dialog>
 		<p class="task-hint">입국일과 도장은 서버로 전송되지 않고 지금 쓰는 브라우저에만 저장됩니다.</p>
+		{lastVerified && (
+			<p class:list={['page-verified', { 'is-stale': isStale(lastVerified) }]}>
+				마지막 확인일: <time datetime={lastVerified.toISOString().slice(0, 10)}>{formatDate(lastVerified)}</time>
+				{isStale(lastVerified) && <span> · 확인한 지 6개월이 넘어 바뀐 내용이 있을 수 있습니다.</span>}
+			</p>
+		)}
 	</div>
 	<script type="application/json" data-rally-data set:html={toJson(tasks)} />
 </div>

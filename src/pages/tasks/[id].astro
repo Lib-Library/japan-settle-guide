@@ -10,7 +10,6 @@ import VerifyText from '../../components/VerifyText.astro';
 import ProgressBar from '../../components/ProgressBar.astro';
 import StampMark from '../../components/StampMark.astro';
 import StampDialog from '../../components/StampDialog.astro';
-import { buildRally, positionOf } from '../../lib/rally';
 import { getRallyTasks, toJson } from '../../lib/rally-tasks';
 import { nextTask, PHASES, phaseOf, topicOf } from '../../lib/taxonomy';
 
@@ -41,10 +40,11 @@ const flow = (await getCollection('tasks'))
 	.sort((a, b) => rank(a.data.phase) - rank(b.data.phase) || a.data.order - b.data.order)
 	.map((t) => ({ id: t.id, title: t.data.title, phase: t.data.phase, phaseLabel: phaseOf(t.data.phase)!.label, optional: t.data.optional }));
 const upNext = nextTask(flow, task.id, new Set());
+// 이전 할 일: 목록 순서 바로 앞 (완료 여부와 상관없이 되돌아가 볼 수 있게)
+const prev = flow[flow.findIndex((t) => t.id === task.id) - 1];
 const flowJson = JSON.stringify(flow).replace(/</g, '\\u003c');
-// 할 일 위치(몇 구간 몇 번째)와 도장 대화상자용 데이터
+// 도장 대화상자용 데이터
 const rallyTasks = await getRallyTasks();
-const pos = positionOf(buildRally(rallyTasks), task.id)!;
 const rallyJson = toJson(rallyTasks);
 ---
 
@@ -62,7 +62,6 @@ const rallyJson = toJson(rallyTasks);
 	}}
 >
 	<div class="task-page not-content">
-		<p class="task-page-crumb">{pos.phase.label} · {pos.index ? `${pos.index}번째 할 일` : '선택 항목'} · <a href={`/#t-${task.id}`}>시기별 할 일에서 보기</a></p>
 		<div class="task-page-head">
 			<TopicIcon topic={data.topic} />
 			<div>
@@ -78,11 +77,13 @@ const rallyJson = toJson(rallyTasks);
 		</div>
 
 		<div class="task-layout">
-			<aside class="task-side" aria-label="마감일">
+			<aside class="task-side" aria-label="도장과 마감일">
 				<MyDue task={task} />
-				<p class="task-next-done" data-next-done role="status" hidden>
-					<span data-next-done-text>완료했어요.</span> 다음 할 일: <a data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/'}>{upNext?.title ?? '시기별 할 일 보기'}</a>
-				</p>
+				<div class="stamp-status" data-stamp-status role="status">
+					<span class="stamp-status-state" data-stamp-state>도장 전</span>
+					<a class="arrival-link" data-stamp-todo href="#stage-stamp">도장 찍으러 가기</a>
+					<button type="button" class="arrival-link" data-stamp-undo data-stamp-done hidden>도장 취소</button>
+				</div>
 			</aside>
 
 			<div class="task-main">
@@ -170,16 +171,28 @@ const rallyJson = toJson(rallyTasks);
 						<button type="button" class="rally-btn" data-stamp-btn>완료하고 도장 받기</button>
 						<div class="stage-stamp-done" data-stamp-done hidden>
 							<p>도장을 받았어요.</p>
-							<button type="button" class="rally-btn-ghost" data-stamp-undo>도장 취소</button>
 						</div>
 					</div>
-					<section class="task-page-card task-next" aria-labelledby="next-title">
-						<h2 id="next-title">다음 할 일</h2>
-						<a class="task-next-link" data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/'}>
-							<span class="task-next-phase" data-next-phase>{upNext?.phaseLabel ?? '모든 할 일을 마쳤어요'}</span>
-							<span class="task-next-title" data-next-title>{upNext?.title ?? '시기별 할 일 보기'}</span>
+					<nav class="task-pager" aria-label="이전·다음 할 일">
+						{
+							prev && (
+								<a class="task-pager-link is-prev" href={`/tasks/${prev.id}/`}>
+									<span class="task-pager-text">
+										<span class="task-pager-label">이전 할 일</span>
+										<span class="task-pager-title">{prev.title}</span>
+										<span class="task-pager-phase">{prev.phaseLabel}</span>
+									</span>
+								</a>
+							)
+						}
+						<a class="task-pager-link is-next" data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/'}>
+							<span class="task-pager-text">
+								<span class="task-pager-label">다음 할 일</span>
+								<span class="task-pager-title" data-next-title>{upNext?.title ?? '시기별 할 일 보기'}</span>
+								<span class="task-pager-phase" data-next-phase>{upNext?.phaseLabel ?? '모든 할 일을 마쳤어요'}</span>
+							</span>
 						</a>
-					</section>
+					</nav>
 					<p class="task-page-links">
 						<a href={`/#t-${task.id}`}>{phase.label} 시기별 할 일에서 보기</a>
 					</p>

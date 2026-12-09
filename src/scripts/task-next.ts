@@ -15,13 +15,8 @@ export function initTaskNext(root: ParentNode & Node, flow: Flow[], id: string) 
 		const done = new Set(Object.keys(progress).filter((k) => progress[k]));
 		const next = nextTask(flow, id, done);
 		root.querySelectorAll<HTMLAnchorElement>('[data-next-link]').forEach((a) => (a.href = next ? `/tasks/${next.id}/` : '/'));
-		$('[data-next-done] [data-next-link]').textContent = next?.title ?? '시기별 할 일 보기';
 		$('[data-next-phase]').textContent = next?.phaseLabel ?? '모든 할 일을 마쳤어요';
 		$('[data-next-title]').textContent = next?.title ?? '시기별 할 일 보기';
-		$('[data-next-done]').hidden = !done.has(id);
-		const here = flow.find((t) => t.id === id)!;
-		$('[data-next-done-text]').textContent =
-			next && next.phase !== here.phase ? `${here.phaseLabel} 할 일을 모두 마쳤어요.` : '완료했어요.';
 	}
 
 	document.addEventListener(PROGRESS_EVENT, render);

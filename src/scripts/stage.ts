@@ -21,6 +21,11 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const done = doneSet().has(id);
 		document.querySelectorAll<HTMLElement>('[data-stamp-btn]').forEach((b) => (b.hidden = done));
 		document.querySelectorAll<HTMLElement>('[data-stamp-done]').forEach((b) => (b.hidden = !done));
+		// 위쪽 상태 줄: 도장 전엔 아래 도장 칸으로 가는 링크, 도장 후엔 취소 (취소는 위쪽 한 곳에만 둔다)
+		document.querySelectorAll<HTMLElement>('[data-stamp-todo]').forEach((b) => (b.hidden = done));
+		document.querySelector('[data-stamp-status]')?.classList.toggle('is-done', done);
+		const state = document.querySelector('[data-stamp-state]');
+		if (state) state.textContent = done ? '도장 받음' : '도장 전';
 	}
 
 	const dialog = document.querySelector<HTMLDialogElement>('[data-stamp-dialog]')!;
@@ -65,6 +70,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 			openDialog();
 		} else if (target.closest('[data-stamp-undo]')) {
 			markDone(id, false);
+			if (dialog.open) dialog.close();
 		}
 	});
 	// "완료로 표시" 체크박스로 끝내도 같은 도장 화면을 연다. checklist.ts가 저장하기 전에(캡처 단계) 완주 여부를 기억하고,
@@ -87,7 +93,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
 	});
 	// 닫히면 도장 받기 버튼이 숨겨졌으므로 "도장 취소"로 초점을 돌린다
-	dialog.addEventListener('close', () => document.querySelector<HTMLElement>('[data-stamp-done] [data-stamp-undo]')?.focus());
+	dialog.addEventListener('close', () => document.querySelector<HTMLElement>('[data-stamp-undo]:not([hidden])')?.focus());
 
 	paint();
 	document.addEventListener(PROGRESS_EVENT, paint);
