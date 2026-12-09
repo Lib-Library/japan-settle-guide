@@ -48,6 +48,19 @@
 	--radius-md: 8px; /* medium3 */
 	--radius-lg: 10px; /* large */
 	--radius-xl: 12px; /* xlarge */
+	--radius-2xl: 16px; /* dialog */
+	/* 간격: 4px 격자. 새 간격은 아래 단계만 쓴다 (gap·padding·margin). 2px·6px는 아이콘 틈 같은 아주 작은 곳에만 */
+	--space-0h: 0.125rem; /* 2 */
+	--space-1: 0.25rem; /* 4 */
+	--space-1h: 0.375rem; /* 6 */
+	--space-2: 0.5rem; /* 8 */
+	--space-3: 0.75rem; /* 12 */
+	--space-4: 1rem; /* 16 */
+	--space-5: 1.25rem; /* 20 */
+	--space-6: 1.5rem; /* 24 */
+	--space-8: 2rem; /* 32 */
+	--space-10: 2.5rem; /* 40 */
+	--space-12: 3rem; /* 48 */
 }
 
 /* KRDS 초점 표시: 키보드로 이동할 때 주색 2px 테두리 */
@@ -107,7 +120,7 @@ h1 {
 }
 /* 소제목은 선 없이 여백으로 구분 (페이지 제목 아래 Starlight 기본선만 남긴다) */
 .sl-markdown-content h2 {
-	margin-top: 3rem;
+	margin-top: var(--space-12);
 	font-size: 1.6rem;
 }
 
@@ -157,12 +170,12 @@ site-search button {
 
 /* 마지막 확인일 */
 .page-verified {
-	margin-top: 0.5rem;
+	margin-top: var(--space-2);
 	color: var(--sl-color-gray-3);
 	font-size: var(--sl-text-sm);
 }
 .page-verified.is-stale {
-	padding-inline-start: 0.7rem;
+	padding-inline-start: var(--space-3);
 	border-inline-start: 3px solid var(--sl-color-accent);
 	color: var(--sl-color-text-accent);
 }
@@ -171,12 +184,12 @@ site-search button {
 .expert-note {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
-	gap: 0.25rem 0.75rem;
+	gap: var(--space-1) var(--space-3);
 	align-items: start;
-	margin-block: 1.25rem;
-	padding: 0.875rem 1rem;
+	margin-block: var(--space-5);
+	padding: var(--space-4);
 	border: 1px solid var(--sl-color-hairline);
-	border-radius: 0.75rem;
+	border-radius: var(--radius-xl);
 	background: var(--sl-color-gray-6);
 	color: var(--sl-color-gray-2);
 	font-size: var(--sl-text-sm);
@@ -185,7 +198,7 @@ site-search button {
 	grid-row: span 2;
 	width: 1.25rem;
 	height: 1.25rem;
-	margin-top: 0.1rem;
+	margin-top: var(--space-0h);
 	color: var(--sl-color-text-accent);
 }
 .expert-note strong {
@@ -203,42 +216,42 @@ site-search button {
 /* 출처 */
 .sources {
 	/* 구분선 없이 위쪽 여백으로만 나눈다 */
-	margin-top: 3rem;
+	margin-top: var(--space-12);
 	font-size: var(--sl-text-sm);
 }
 .sources-heading {
-	margin: 0 0 0.3rem;
+	margin: 0 0 var(--space-1h);
 	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .sources ul {
 	margin: 0;
-	padding-inline-start: 1.2rem;
+	padding-inline-start: var(--space-5);
 }
 .sources li {
-	margin-block: 0.2rem;
+	margin-block: var(--space-1);
 	overflow-wrap: anywhere;
 }
 .sources-date {
-	margin: 0.5rem 0 0;
+	margin: var(--space-2) 0 0;
 	color: var(--sl-color-gray-3);
 }
 
 /* 진행률: 가는 선 */
 .progress {
-	margin-block: 0.5rem;
+	margin-block: var(--space-2);
 }
 .progress-text {
 	display: flex;
 	justify-content: space-between;
-	gap: 1rem;
+	gap: var(--space-4);
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-gray-3);
 	font-variant-numeric: tabular-nums;
 }
 .progress-track {
 	height: 3px;
-	margin-top: 0.35rem;
+	margin-top: var(--space-1h);
 	background: var(--sl-color-gray-5);
 	overflow: hidden;
 }
@@ -254,7 +267,7 @@ site-search button {
 
 /* 체크리스트: 상자 대신 괘선으로 나눈 한 줄씩 */
 .task-list {
-	margin-top: 1.5rem;
+	margin-top: var(--space-6);
 }
 .task-hint,
 .task-empty {
@@ -265,7 +278,7 @@ site-search button {
 	margin-bottom: 0;
 }
 .task-list .task-hint {
-	margin-bottom: 0.5rem;
+	margin-bottom: var(--space-2);
 }
 .task-check-wrap {
 	/* 터치 영역 44px 이상 */
@@ -274,7 +287,7 @@ site-search button {
 	justify-content: center;
 	width: 3rem;
 	height: 3rem;
-	margin-top: 0.35rem;
+	margin-top: var(--space-1h);
 	cursor: pointer;
 }
 /* KRDS 체크박스: 2px 테두리, 체크하면 포인트 색으로 채우고 흰 체크 표시 */
@@ -286,7 +299,7 @@ site-search button {
 	height: 1.5rem;
 	margin: 0;
 	border: 2px solid var(--sl-color-gray-3);
-	border-radius: 4px;
+	border-radius: var(--radius-sm);
 	background: transparent;
 	cursor: pointer;
 }
@@ -308,7 +321,7 @@ site-search button {
 	outline-offset: 3px;
 }
 .task-tag {
-	margin-inline-start: 0.5rem;
+	margin-inline-start: var(--space-2);
 	padding: 0 0.4em;
 	border: 1px solid var(--sl-color-gray-4);
 	border-radius: var(--radius);
@@ -321,13 +334,17 @@ site-search button {
 	color: var(--sl-color-gray-3);
 }
 .task-body {
-	margin-inline: 0 0.5rem;
+	margin-inline: 0 var(--space-2);
 	font-size: var(--sl-text-sm);
+}
+/* not-content 안이라 Starlight의 문단 간격이 없다. 서로 다른 문단·목록은 12로 띄운다 (소제목은 아래 규칙) */
+.task-body > * + * {
+	margin-top: var(--space-3);
 }
 
 .reset-btn {
 	min-height: 2.75rem;
-	padding: 0 1rem;
+	padding: 0 var(--space-4);
 	border: 1px solid var(--sl-color-gray-4);
 	border-radius: var(--radius);
 	background: transparent;
@@ -343,7 +360,7 @@ site-search button {
 
 /* 카드 안의 소제목은 페이지 제목보다 작게 */
 .task-body :is(h2, h3) {
-	margin-top: 1.25rem;
+	margin-top: var(--space-5);
 	padding-top: 0;
 	border-top: 0;
 	font-family: var(--sl-font);
@@ -369,8 +386,8 @@ site-search button {
 
 /* 입국일 입력칸 */
 .arrival {
-	margin-block: 1.5rem;
-	padding: 1rem;
+	margin-block: var(--space-6);
+	padding: var(--space-4);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius);
 	background: var(--c-card-bg);
@@ -378,19 +395,19 @@ site-search button {
 .arrival-label {
 	display: block;
 	font-weight: 600;
-	margin-bottom: 0.5rem;
+	margin-bottom: var(--space-2);
 }
 .arrival-row,
 .arrival-actions {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.5rem;
+	gap: var(--space-2);
 	align-items: center;
 }
 .arrival-input {
 	flex: 1 1 10rem;
 	min-height: 44px;
-	padding: 0 0.75rem;
+	padding: 0 var(--space-3);
 	font: inherit;
 	border: 1px solid var(--sl-color-gray-4);
 	border-radius: var(--radius);
@@ -400,7 +417,7 @@ site-search button {
 .arrival-submit,
 .arrival-cta {
 	min-height: 44px;
-	padding: 0 1rem;
+	padding: 0 var(--space-4);
 	display: inline-flex;
 	align-items: center;
 	font: inherit;
@@ -416,7 +433,7 @@ site-search button {
 	display: inline-flex;
 	align-items: center;
 	min-height: 44px;
-	padding: 0 0.5rem;
+	padding: 0 var(--space-2);
 	font: inherit;
 	border: 0;
 	background: none;
@@ -429,24 +446,24 @@ site-search button {
 	display: none;
 }
 .arrival-error {
-	margin: 0.5rem 0 0;
+	margin: var(--space-2) 0 0;
 	color: var(--c-mark-fg);
 	font-weight: 600;
 }
 .arrival-hint {
-	margin: 0.5rem 0 0;
+	margin: var(--space-2) 0 0;
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-gray-3);
 }
 .arrival-summary {
 	display: grid;
-	gap: 0.125rem;
-	margin: 0 0 0.5rem;
+	gap: var(--space-0h);
+	margin: 0 0 var(--space-2);
 }
 /* 정보 위계: 지금 상태(입국까지 22일)가 먼저, 입국일은 보조 */
 .arrival-state {
 	font-size: var(--sl-text-base);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .arrival-date {
@@ -456,8 +473,8 @@ site-search button {
 
 /* 내 마감일: 할 일 페이지 위쪽의 가는 띠 (D-day + 날짜 한 줄). 완료는 아래 도장 버튼이 맡는다 */
 .my-due {
-	margin-block: 0.5rem 1rem;
-	padding: 0.75rem 1rem;
+	margin-block: var(--space-2) var(--space-4);
+	padding: var(--space-3) var(--space-4);
 	border-left: 4px solid var(--sl-color-accent);
 	border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
 	background: var(--c-card-bg);
@@ -466,31 +483,31 @@ site-search button {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.5rem;
+	gap: var(--space-2);
 	margin: 0;
 	font-size: var(--sl-text-base);
 }
 .my-due-d {
-	padding: 0 0.5rem;
+	padding: 0 var(--space-2);
 	border-radius: 999px;
 	background: var(--sl-color-accent);
 	color: var(--c-on-accent);
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 }
 .my-due-d.is-late {
 	background: var(--c-overdue);
 }
 .my-due-basis {
-	margin: 0.25rem 0 0;
+	margin: var(--space-1) 0 0;
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-gray-3);
 }
 .my-due-links {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.25rem 1rem;
-	margin-top: 0.25rem;
+	gap: var(--space-1) var(--space-4);
+	margin-top: var(--space-1);
 }
 .my-due .arrival {
 	margin: 0;
@@ -499,13 +516,13 @@ site-search button {
 	background: none;
 }
 .my-due .my-due-title {
-	margin: 0 0 0.5rem;
+	margin: 0 0 var(--space-2);
 	font-size: var(--sl-text-base);
 }
 .due-badge {
 	display: inline-block;
-	margin-left: 0.25rem;
-	padding: 0 0.5rem;
+	margin-left: var(--space-1);
+	padding: 0 var(--space-2);
 	border-radius: var(--radius-sm);
 	font-size: var(--sl-text-xs);
 	font-weight: 600;
@@ -522,10 +539,10 @@ site-search button {
 }
 .schedule-item {
 	display: flex;
-	gap: 0.625rem;
+	gap: var(--space-2);
 	align-items: center;
 	margin: 0;
-	padding-block: 0.625rem;
+	padding-block: var(--space-3);
 	border-bottom: 1px solid var(--sl-color-hairline);
 }
 .schedule-item:last-child {
@@ -555,7 +572,7 @@ site-search button {
 	text-decoration: underline;
 }
 .schedule-when {
-	margin: 0.125rem 0 0;
+	margin: var(--space-0h) 0 0;
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-gray-3);
 }
@@ -567,7 +584,7 @@ site-search button {
 }
 .schedule-ics {
 	justify-content: center;
-	gap: 0.5rem;
+	gap: var(--space-2);
 	min-height: 52px;
 	border-radius: var(--radius-xl);
 	font-size: var(--sl-text-base);
@@ -580,7 +597,7 @@ site-search button {
 	display: none;
 }
 .schedule-basis {
-	margin: 0.125rem 0 0;
+	margin: var(--space-0h) 0 0;
 	font-size: var(--sl-text-xs);
 	color: var(--sl-color-gray-3);
 }
@@ -593,28 +610,28 @@ site-search button {
 .schedule .schedule-h {
 	display: flex;
 	align-items: center;
-	gap: 0.5rem;
-	margin: 0 0 0.25rem;
+	gap: var(--space-2);
+	margin: 0 0 var(--space-1);
 	font-size: var(--sl-text-lg);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .schedule-empty {
-	margin: 0.5rem 0 0;
+	margin: var(--space-2) 0 0;
 	color: var(--sl-color-gray-3);
 }
 .schedule-empty[hidden] {
 	display: none;
 }
 .schedule-day + .schedule-day {
-	margin-top: 1.25rem;
+	margin-top: var(--space-5);
 }
 .schedule .day-head {
-	margin: 0.75rem 0 0;
-	padding-bottom: 0.375rem;
+	margin: var(--space-3) 0 0;
+	padding-bottom: var(--space-1h);
 	border-bottom: 1px solid var(--sl-color-hairline);
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .day-head span {
@@ -626,13 +643,13 @@ site-search button {
 }
 .phase-tasks .schedule-item {
 	align-items: flex-start;
-	gap: 0.25rem;
-	padding-block: 0.375rem;
+	gap: var(--space-1);
+	padding-block: var(--space-1h);
 }
 /* 결재란: 줄 오른쪽 네모 칸 하나. 테 색이 기한 종류(기한 빨강 · [예상] 주황 · [권장]·날짜 없음 회색), 체크하면 朱肉색 済 도장 */
 .phase-tasks .schedule-item-body {
 	order: -1;
-	padding-top: 0.5rem;
+	padding-top: var(--space-2);
 }
 .phase-tasks .task-check {
 	width: 2rem;
@@ -663,7 +680,7 @@ site-search button {
 	color: var(--jsg-hanko);
 	font-family: var(--font-ja);
 	font-size: 0.8rem;
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1;
 	transform: rotate(-12deg);
 }
@@ -673,8 +690,8 @@ site-search button {
 .schedule-meta {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.125rem 0.75rem;
-	margin: 0.125rem 0 0;
+	gap: var(--space-0h) var(--space-3);
+	margin: var(--space-0h) 0 0;
 	font-size: var(--sl-text-xs);
 	color: var(--sl-color-gray-3);
 }
@@ -735,7 +752,7 @@ site-search button {
 	top: calc(100% + 0.5rem);
 	left: 0;
 	width: min(20rem, calc(100vw - 2rem));
-	padding: 0.75rem;
+	padding: var(--space-3);
 	border: 1px solid var(--sl-color-gray-5);
 	border-radius: var(--radius-xl);
 	background: var(--sl-color-black);
@@ -752,7 +769,7 @@ site-search button {
 }
 .datepicker-title {
 	margin: 0;
-	font-weight: 700;
+	font-weight: 600;
 }
 .datepicker-move {
 	width: 44px;
@@ -772,7 +789,7 @@ site-search button {
 }
 .datepicker-table {
 	width: 100%;
-	margin: 0.25rem 0;
+	margin: var(--space-1) 0;
 	border-collapse: collapse;
 	table-layout: fixed;
 }
@@ -783,7 +800,7 @@ site-search button {
 	text-align: center;
 }
 .datepicker-table th {
-	padding-block: 0.375rem;
+	padding-block: var(--space-1h);
 	font-size: var(--sl-text-xs);
 	font-weight: 500;
 	color: var(--sl-color-gray-3);
@@ -821,11 +838,11 @@ site-search button {
 	display: flex;
 	justify-content: space-between;
 	border-top: 1px solid var(--sl-color-hairline);
-	padding-top: 0.25rem;
+	padding-top: var(--space-1);
 }
 .datepicker-text-btn {
 	min-height: 44px;
-	padding: 0 0.75rem;
+	padding: 0 var(--space-3);
 	border: 0;
 	border-radius: var(--radius-lg);
 	background: none;
@@ -865,8 +882,8 @@ site-search button {
 .page-eyebrow {
 	display: flex;
 	align-items: center;
-	gap: 0.375rem;
-	margin: 0 0 0.5rem;
+	gap: var(--space-1h);
+	margin: 0 0 var(--space-2);
 	color: var(--sl-color-text-accent);
 	font-size: var(--sl-text-sm);
 	font-weight: 600;
@@ -888,21 +905,21 @@ site-search button {
 .home {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: 1.5rem;
+	gap: var(--space-6);
 }
 .home-tools {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.75rem;
+	gap: var(--space-3);
 }
 .home-card {
-	padding: 1.25rem;
+	padding: var(--space-5);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
 	background: var(--c-card-bg);
 }
 .home .home-card-title {
-	margin: 0 0 0.75rem;
+	margin: 0 0 var(--space-3);
 	font-size: var(--sl-text-lg);
 	font-weight: 600;
 	color: var(--sl-color-white);
@@ -910,11 +927,11 @@ site-search button {
 
 .home-chip {
 	flex-shrink: 0;
-	padding: 0.15rem 0.5rem;
+	padding: 0.15rem var(--space-2);
 	border-radius: var(--radius-sm);
 	font-variant-numeric: tabular-nums;
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 	background: var(--sl-color-accent-low);
 	color: var(--sl-color-text-accent);
 }
@@ -938,9 +955,9 @@ site-search button {
 .home-phase {
 	position: relative;
 	display: flex;
-	gap: 0.875rem;
+	gap: var(--space-3);
 	margin: 0;
-	padding-bottom: 0.75rem;
+	padding-bottom: var(--space-3);
 }
 .home-phase:not(:last-child)::before {
 	content: '';
@@ -983,13 +1000,13 @@ site-search button {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	gap: 0.25rem;
+	gap: var(--space-1);
 	min-height: 44px;
 	color: var(--sl-color-white);
 	text-decoration: none;
 }
 .home-phase.is-current .home-phase-link {
-	padding: 0.75rem;
+	padding: var(--space-3);
 	border-radius: var(--radius-lg);
 	background: var(--sl-color-accent-low);
 }
@@ -997,7 +1014,7 @@ site-search button {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 0.5rem;
+	gap: var(--space-2);
 }
 .home-phase-label {
 	font-weight: 600;
@@ -1006,7 +1023,7 @@ site-search button {
 	text-decoration: underline;
 }
 .home-here {
-	padding: 0.1rem 0.5rem;
+	padding: 0.1rem var(--space-2);
 	border-radius: var(--radius-sm);
 	font-size: var(--sl-text-xs);
 	font-weight: 600;
@@ -1033,10 +1050,10 @@ site-search button {
 .home-tool {
 	display: flex;
 	flex-direction: column;
-	gap: 0.625rem;
+	gap: var(--space-2);
 	min-height: 7rem;
 	box-sizing: border-box;
-	padding: 1.25rem;
+	padding: var(--space-5);
 	font-weight: 600;
 	color: var(--sl-color-white);
 	text-decoration: none;
@@ -1046,8 +1063,8 @@ site-search button {
 }
 
 .home-howto {
-	margin-bottom: 1.25rem;
-	padding: 0 1rem;
+	margin-bottom: var(--space-5);
+	padding: 0 var(--space-4);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
 }
@@ -1062,7 +1079,7 @@ site-search button {
 /* 할 일 줄의 마감 칩 (입국일이 있을 때) */
 .task-due-chip {
 	display: inline-block;
-	margin-top: 0.35rem;
+	margin-top: var(--space-1h);
 	font-size: var(--sl-text-xs);
 }
 .task-due-chip[hidden],
@@ -1088,7 +1105,7 @@ site-search button {
 }
 .task-row-arrow {
 	flex-shrink: 0;
-	padding-inline-end: 0.25rem;
+	padding-inline-end: var(--space-1);
 	color: var(--sl-color-gray-3);
 }
 
@@ -1096,9 +1113,9 @@ site-search button {
 .task-summary {
 	display: flex;
 	align-items: center;
-	gap: 1rem;
-	margin-block: 1.5rem;
-	padding: 1rem;
+	gap: var(--space-4);
+	margin-block: var(--space-6);
+	padding: var(--space-4);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
 }
@@ -1119,7 +1136,7 @@ site-search button {
 	height: 3.5rem;
 	border-radius: 999px;
 	background: var(--sl-color-bg);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .task-summary-text p {
@@ -1135,7 +1152,7 @@ site-search button {
 	color: var(--sl-color-text-accent);
 }
 .task-summary .task-hint {
-	margin-top: 0.25rem;
+	margin-top: var(--space-1);
 }
 .task-steps {
 	list-style: none;
@@ -1143,16 +1160,16 @@ site-search button {
 	padding: 0;
 }
 .task-step {
-	margin: 0 0 1.5rem;
+	margin: 0 0 var(--space-6);
 }
 .task-step-title {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.625rem;
-	margin: 0 0 0.25rem;
+	gap: var(--space-2);
+	margin: 0 0 var(--space-1);
 	font-size: var(--sl-text-lg);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .task-step-num {
@@ -1170,7 +1187,7 @@ site-search button {
 .task-step-now,
 .task-step-done {
 	display: none;
-	padding: 0.1rem 0.5rem;
+	padding: 0.1rem var(--space-2);
 	border-radius: 999px;
 	font-size: var(--sl-text-xs);
 	font-weight: 600;
@@ -1202,7 +1219,7 @@ site-search button {
 .task-page {
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
+	gap: var(--space-4);
 }
 .task-page > p,
 .task-page-head p,
@@ -1212,7 +1229,7 @@ site-search button {
 .task-page-head {
 	display: flex;
 	align-items: center;
-	gap: 0.875rem;
+	gap: var(--space-3);
 }
 /* 할 일 페이지 머리: 주제 이모지만 크게 (주제 이름·원어 두 줄 높이에 맞춘다) */
 .task-page-head .topic-icon {
@@ -1225,6 +1242,14 @@ site-search button {
 	font-weight: 600;
 	line-height: 1.3;
 	color: var(--sl-color-text-accent);
+}
+.task-page-topic .task-tag {
+	padding: 0.1em 0.6em;
+	border-color: var(--jsg-indigo);
+	background: var(--jsg-indigo);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--jsg-on-indigo);
 }
 .task-page-term {
 	line-height: 1.3;
@@ -1242,18 +1267,18 @@ site-search button {
 .task-page-facts {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-	gap: 0.5rem;
+	gap: var(--space-2);
 }
 .task-page-fact,
 .task-page-card {
-	padding: 1.25rem;
+	padding: var(--space-5);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
 }
 .task-page-fact-label {
 	display: flex;
 	align-items: center;
-	gap: 0.375rem;
+	gap: var(--space-1h);
 	font-size: var(--sl-text-sm);
 	font-weight: 600;
 	color: var(--sl-color-gray-3);
@@ -1263,7 +1288,7 @@ site-search button {
 	height: 1rem;
 }
 .task-page-fact .task-page-fact-text {
-	margin-top: 0.375rem;
+	margin-top: var(--space-1h);
 	font-weight: 600;
 	line-height: 1.5;
 	color: var(--sl-color-white);
@@ -1272,12 +1297,12 @@ site-search button {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 1rem;
+	gap: var(--space-4);
 }
 .task-page-card-head h2 {
 	margin: 0;
 	font-size: var(--sl-text-lg);
-	font-weight: 700;
+	font-weight: 600;
 }
 .task-page-card-head .progress {
 	flex: 0 1 9rem;
@@ -1286,7 +1311,7 @@ site-search button {
 }
 .task-bring {
 	list-style: none;
-	margin: 0.25rem 0 0;
+	margin: var(--space-1) 0 0;
 	padding: 0;
 }
 .task-bring li {
@@ -1299,9 +1324,9 @@ site-search button {
 .task-bring label {
 	display: flex;
 	align-items: center;
-	gap: 0.75rem;
+	gap: var(--space-3);
 	min-height: 48px;
-	padding-block: 0.5rem;
+	padding-block: var(--space-2);
 	line-height: 1.5;
 	cursor: pointer;
 }
@@ -1314,10 +1339,10 @@ site-search button {
 }
 /* 정보 계층: 1 제목·한 줄 요약(가장 크게, 왼쪽 막대) → 2 내 마감일(주색 테두리 카드) → 3 어디서·언제까지·준비물(기본 카드) → 4 자세히 보기(같은 박스 카드, 접힘) → 5 출처·다음 할 일 */
 .task-page-summary {
-	padding-left: 0.875rem;
+	padding-left: var(--space-4);
 	border-left: 4px solid var(--sl-color-accent);
 	font-size: var(--sl-text-xl);
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.5;
 	color: var(--sl-color-white);
 }
@@ -1326,17 +1351,17 @@ site-search button {
 }
 .task-page-card.task-more {
 	/* 아래 준비물 등과 같은 박스 카드. 위아래 여백은 summary의 높이(52px)가 맡는다 */
-	padding: 0 1.25rem;
+	padding: 0 var(--space-5);
 }
 .task-page-card.task-more[open] {
-	padding-bottom: 1.25rem;
+	padding-bottom: var(--space-5);
 }
 .task-more > summary {
 	min-height: 52px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	font-weight: 700;
+	font-weight: 600;
 	cursor: pointer;
 	list-style: none;
 }
@@ -1356,7 +1381,7 @@ site-search button {
 	transform: rotate(-135deg);
 }
 .task-more[open] > summary {
-	margin-bottom: 0.5rem;
+	margin-bottom: var(--space-2);
 }
 .task-more > .task-body > :first-child {
 	margin-top: 0;
@@ -1365,19 +1390,31 @@ site-search button {
 	margin-top: 0;
 }
 .task-page .sources {
-	margin: 1rem 0 0;
-	padding: 0 0.25rem;
+	margin: var(--space-4) 0 0;
+	padding: 0 var(--space-1);
 }
 /* 할 일 페이지: 완료 뒤 다음 할 일 */
 .task-page-links {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.5rem 1.25rem;
+	gap: var(--space-2) var(--space-5);
 }
-.task-page-links .is-primary {
+.reset-btn.is-primary {
 	border-color: var(--jsg-indigo);
 	background: var(--jsg-indigo);
 	color: var(--jsg-on-indigo);
+}
+/* 글 속에 넣는 링크 버튼 */
+a.reset-btn {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+}
+/* 본문 사이에 놓은 버튼: 위아래를 넉넉히 띄운다 */
+.sl-markdown-content > a.reset-btn {
+	display: flex;
+	width: fit-content;
+	margin-block: var(--space-6);
 }
 .task-page-links a {
 	display: inline-flex;
@@ -1391,15 +1428,15 @@ site-search button {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
-	gap: 0.25rem 0.5rem;
-	margin-block: 1rem 0.75rem;
-	padding: 0.75rem 1rem;
+	gap: var(--space-1) var(--space-2);
+	margin-block: var(--space-4) var(--space-3);
+	padding: var(--space-3) var(--space-4);
 	border-radius: var(--radius-xl);
 	background: var(--sl-color-accent-low);
 }
 .stat-v {
 	font-size: var(--sl-text-2xl);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-text-accent);
 }
 .stat-d {
@@ -1408,14 +1445,14 @@ site-search button {
 }
 
 .rows {
-	margin-block: 0.75rem;
+	margin-block: var(--space-6);
 	border: 1px solid var(--sl-color-gray-5);
 	border-radius: var(--radius-lg);
 	overflow: hidden;
 }
 .rows-title {
 	margin: 0;
-	padding: 0.5rem 0.75rem;
+	padding: var(--space-2) var(--space-3);
 	background: var(--sl-color-gray-6);
 	font-size: var(--sl-text-sm);
 	font-weight: 600;
@@ -1442,9 +1479,9 @@ site-search button {
 	display: flex;
 	justify-content: space-between;
 	align-items: flex-start;
-	gap: 0.75rem;
+	gap: var(--space-3);
 	margin: 0;
-	padding: 0.625rem 0.75rem;
+	padding: 0.625rem var(--space-3);
 	border-top: 1px solid var(--sl-color-hairline);
 }
 .row:first-child {
@@ -1458,7 +1495,7 @@ site-search button {
 	color: var(--sl-color-white);
 }
 .row-d {
-	margin-top: 0.125rem;
+	margin-top: var(--space-0h);
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-gray-2);
 }
@@ -1468,13 +1505,13 @@ site-search button {
 .row-v {
 	flex-shrink: 0;
 	white-space: nowrap; /* 전화번호·금액이 하이픈·물결에서 쪼개지지 않게 */
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-text-accent);
 	text-align: end;
 }
 .row-tag {
 	flex-shrink: 0;
-	padding: 0 0.5rem;
+	padding: 0 var(--space-2);
 	border-radius: var(--radius-sm);
 	background: var(--sl-color-gray-6);
 	font-size: var(--sl-text-xs);
@@ -1483,10 +1520,10 @@ site-search button {
 }
 
 /* 콜아웃: 왼쪽 굵은 선 + 옅은 배경. tip은 Starlight 기본 보라 대신 포인트 색 */
+/* 안내 상자: 왼쪽 띠 없이 배경색과 아이콘으로 구분, 네 모서리 모두 둥글게 */
 .sl-markdown-content .starlight-aside {
 	border: 0;
-	border-inline-start: 4px solid var(--sl-color-asides-border);
-	border-radius: 0 var(--radius-xl) var(--radius-xl) 0;
+	border-radius: var(--radius-xl);
 }
 .starlight-aside--tip {
 	--sl-color-asides-text-accent: var(--sl-color-text-accent);
@@ -1518,19 +1555,19 @@ site-search button {
 
 /* 단계 제목과 설명 사이는 좁게 */
 .sl-markdown-content .sl-steps > li > p + p {
-	margin-top: 0.25rem;
+	margin-top: var(--space-1);
 }
 
 /* 주제 페이지의 할 일 목록은 테두리 상자 하나로 감싼다 */
 .task-list-box {
-	margin-top: 0.5rem;
+	margin-top: var(--space-2);
 }
 .task-list-box .task-row .topic-icon {
 	width: 1.75rem;
 	height: 1.75rem;
 }
 .task-list-box .schedule-list {
-	padding-inline: 1rem;
+	padding-inline: var(--space-4);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
 	background: var(--sl-color-bg-nav);
@@ -1540,7 +1577,7 @@ site-search button {
 .task-row-done {
 	display: none;
 	flex-shrink: 0;
-	padding: 0 0.5rem;
+	padding: 0 var(--space-2);
 	border-radius: var(--radius-sm);
 	background: var(--c-ok-bg);
 	font-size: var(--sl-text-xs);
@@ -1553,7 +1590,7 @@ site-search button {
 
 /* 홈 주제별 가이드 카드 (도구 카드와 같은 2열, 높이만 낮게) */
 .home-topic {
-	gap: 0.375rem;
+	gap: var(--space-1h);
 	min-height: 0;
 }
 .home-topic-count {
@@ -1581,7 +1618,7 @@ site-search button {
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 0.125rem;
+	gap: var(--space-0h);
 	font-size: var(--sl-text-xs);
 	color: var(--sl-color-gray-3);
 	text-decoration: none;
@@ -1598,16 +1635,10 @@ site-search button {
 	outline: 2px solid var(--sl-color-text-accent);
 	outline-offset: -4px;
 }
-/* 탭바에 가리지 않게 본문 아래 여백 */
-body {
-	padding-bottom: calc(56px + env(safe-area-inset-bottom));
-}
+/* 탭바에 가리지 않게 하는 아래 여백은 푸터(.site-footer)가 맡는다 */
 @media (min-width: 50rem) {
 	.bottom-nav {
 		display: none;
-	}
-	body {
-		padding-bottom: 0;
 	}
 }
 
@@ -1617,7 +1648,7 @@ body {
 .glossary-topic-card {
 	display: flex;
 	flex-direction: column;
-	gap: 0.5rem;
+	gap: var(--space-2);
 	height: 100%;
 	box-sizing: border-box;
 	color: var(--sl-color-white);
@@ -1640,15 +1671,15 @@ body {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
 	align-items: stretch; /* 한 줄의 카드 높이를 맞춘다 */
-	gap: 0.75rem;
-	margin: 1rem 0 0;
+	gap: var(--space-3);
+	margin: var(--space-4) 0 0;
 	padding: 0;
 	list-style: none;
 }
 .glossary-card {
 	display: flex;
 	flex-direction: column;
-	gap: 0.25rem;
+	gap: var(--space-1);
 }
 .glossary-card p {
 	margin: 0;
@@ -1667,11 +1698,11 @@ body {
 	color: var(--sl-color-gray-3);
 }
 .glossary-card .glossary-meaning {
-	margin: 0.25rem 0 0.5rem;
+	margin: var(--space-1) 0 var(--space-2);
 }
 .glossary-tasks {
 	margin: auto 0 0; /* 할 일 링크는 카드 바닥에 붙여 구분선 높이를 맞춘다 */
-	padding: 0.5rem 0 0;
+	padding: var(--space-2) 0 0;
 	border-top: 1px solid var(--sl-color-hairline);
 	list-style: none;
 	font-size: var(--sl-text-sm);
@@ -1694,9 +1725,9 @@ body {
 .confirm-dialog {
 	margin: auto;
 	width: min(24rem, calc(100vw - 2rem));
-	padding: 1.5rem 1.25rem 1.25rem;
+	padding: var(--space-6) var(--space-5) var(--space-5);
 	border: 0;
-	border-radius: 1.25rem;
+	border-radius: var(--radius-2xl);
 	background: var(--sl-color-bg);
 	color: var(--sl-color-white);
 }
@@ -1704,24 +1735,24 @@ body {
 	background: rgb(0 0 0 / 0.5);
 }
 .confirm-title {
-	margin: 0 0 0.5rem;
+	margin: 0 0 var(--space-2);
 	font-size: var(--sl-text-lg);
 }
 .confirm-text {
-	margin: 0 0 1rem;
+	margin: 0 0 var(--space-4);
 	font-size: var(--sl-text-sm);
 	color: var(--jsg-muted);
 }
 /* 가로 배치: 취소 · 지우기 (되돌릴 수 없는 쪽이 오른쪽). 글자는 칸 안에서 줄바꿈 */
 .confirm-actions {
 	display: flex;
-	gap: 0.5rem;
+	gap: var(--space-2);
 }
 .confirm-actions > * {
 	flex: 1 1 0;
 	min-width: 0;
 	min-height: 2.75rem;
-	padding-inline: 0.5rem;
+	padding-inline: var(--space-2);
 	font-size: var(--sl-text-sm);
 	line-height: 1.3;
 	text-wrap: balance;
@@ -1740,7 +1771,7 @@ body {
 	display: none;
 }
 .arrival-done {
-	margin: 0.5rem 0 0;
+	margin: var(--space-2) 0 0;
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-gray-2);
 }
@@ -1761,13 +1792,13 @@ body {
 .site-nav {
 	display: flex;
 	align-items: center;
-	gap: 0.25rem;
+	gap: var(--space-1);
 }
 .site-nav a {
 	display: flex;
 	align-items: center;
 	height: 2.5rem;
-	padding-inline: 0.75rem;
+	padding-inline: var(--space-3);
 	border-radius: var(--radius-lg);
 	color: var(--sl-color-gray-2);
 	font-size: var(--sl-text-sm);
@@ -1790,7 +1821,7 @@ body {
 	.home-tool {
 		flex-direction: row;
 		align-items: center;
-		gap: 1rem;
+		gap: var(--space-4);
 		min-height: 0;
 	}
 }
@@ -1799,18 +1830,18 @@ body {
 .task-layout {
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
+	gap: var(--space-6);
 }
 .task-main {
 	display: flex;
 	flex-direction: column;
-	gap: 1rem;
+	gap: var(--space-10);
 	min-width: 0;
 }
 .task-side {
 	display: flex;
 	flex-direction: column;
-	gap: 0.75rem;
+	gap: var(--space-3);
 }
 @media (min-width: 72rem) {
 	:root:has(:is(.task-page, .schedule, .rally)) {
@@ -1820,7 +1851,7 @@ body {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) 20rem;
 		align-items: start;
-		gap: 1.5rem;
+		gap: var(--space-6);
 	}
 	.task-main {
 		grid-column: 1;
@@ -1844,7 +1875,7 @@ body {
 	background: var(--c-card-bg);
 }
 .task-page-facts .task-page-fact {
-	padding: 0.875rem 1.25rem;
+	padding: 0.875rem var(--space-5);
 	border: 0;
 	border-radius: 0;
 	background: none;
@@ -1859,7 +1890,7 @@ body {
 	.task-page-facts .task-page-fact {
 		display: grid;
 		grid-template-columns: 7.5rem minmax(0, 1fr);
-		gap: 1rem;
+		gap: var(--space-4);
 		align-items: start;
 	}
 	.task-page-facts .task-page-fact .task-page-fact-text {
@@ -1870,14 +1901,14 @@ body {
 /* 본문: 번호 목록은 단계 표시(연결선), "놓치기 쉬운 점"은 경고 카드, 인용은 안내 상자 */
 .task-body ol {
 	counter-reset: step;
-	margin: 0.75rem 0;
+	margin: var(--space-3) 0;
 	padding: 0;
 	list-style: none;
 }
 .task-body ol > li {
 	position: relative;
 	margin: 0;
-	padding: 0 0 1rem 2.5rem;
+	padding: 0 0 var(--space-4) 2.5rem;
 	counter-increment: step;
 }
 .task-body ol > li::before {
@@ -1893,7 +1924,7 @@ body {
 	background: var(--sl-color-accent);
 	color: var(--c-on-accent);
 	font-size: var(--sl-text-xs);
-	font-weight: 700;
+	font-weight: 600;
 }
 .task-body ol > li:not(:last-child)::after {
 	content: '';
@@ -1907,8 +1938,8 @@ body {
 .task-body [id='놓치기-쉬운-점'] {
 	display: flex;
 	align-items: center;
-	gap: 0.5rem;
-	margin-top: 1.5rem;
+	gap: var(--space-2);
+	margin-top: var(--space-6);
 }
 .task-body [id='놓치기-쉬운-점']::before {
 	content: '!';
@@ -1920,25 +1951,25 @@ body {
 	background: var(--c-mark-bg);
 	color: var(--c-mark-fg);
 	font-size: var(--sl-text-xs);
-	font-weight: 800;
+	font-weight: 600;
 }
 .task-body [id='놓치기-쉬운-점'] + ul {
 	display: grid;
-	gap: 0.5rem;
-	margin: 0.5rem 0 0;
+	gap: var(--space-2);
+	margin: var(--space-2) 0 0;
 	padding: 0;
 	list-style: none;
 }
 .task-body [id='놓치기-쉬운-점'] + ul > li {
 	margin: 0;
-	padding: 0.75rem 1rem;
+	padding: var(--space-3) var(--space-4);
 	border-radius: var(--radius-lg);
 	background: var(--c-mark-bg);
 	color: var(--c-mark-fg);
 }
 .task-body blockquote {
 	margin-inline: 0;
-	padding: 0.75rem 1rem;
+	padding: var(--space-3) var(--space-4);
 	border: 0;
 	border-left: 4px solid var(--sl-color-accent);
 	border-radius: var(--radius-lg);
@@ -1949,8 +1980,8 @@ body {
 /* 공식 출처: 링크 한 줄씩 카드 */
 .task-page .sources ul {
 	display: grid;
-	gap: 0.5rem;
-	margin: 0.5rem 0 0;
+	gap: var(--space-2);
+	margin: var(--space-2) 0 0;
 	padding: 0;
 	list-style: none;
 }
@@ -1961,8 +1992,8 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 1rem;
-	padding: 0.75rem 1rem;
+	gap: var(--space-4);
+	padding: var(--space-3) var(--space-4);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-lg);
 	background: var(--c-card-bg);
@@ -2061,10 +2092,10 @@ body {
 .rally-btn-ghost {
 	display: block;
 	min-height: 2.75rem;
-	padding: 0.75rem 1rem;
-	border-radius: 0.75rem;
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-xl);
 	font: inherit;
-	font-weight: 700;
+	font-weight: 600;
 	text-align: center;
 	text-decoration: none;
 	cursor: pointer;
@@ -2094,14 +2125,14 @@ body {
 	display: grid;
 	/* 한 칸이 안쪽 내용(입력칸 등)의 최소 폭 때문에 화면보다 넓어지지 않게 */
 	grid-template-columns: minmax(0, 1fr);
-	gap: 1rem;
+	gap: var(--space-4);
 }
 .rally-card {
 	display: grid;
-	gap: 0.75rem;
-	padding: 1.25rem;
+	gap: var(--space-3);
+	padding: var(--space-5);
 	border: 2px solid var(--jsg-line);
-	border-radius: 1rem;
+	border-radius: var(--radius-xl);
 	background: var(--sl-color-bg);
 }
 .rally-card h2 {
@@ -2117,21 +2148,21 @@ body {
 }
 .rally-card-label {
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--sl-color-text-accent);
 }
 .rally-top {
-	padding-top: 1.5rem;
+	padding-top: var(--space-6);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 1rem;
-	font-weight: 700;
+	gap: var(--space-4);
+	font-weight: 600;
 }
 .rally-count {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.5rem;
+	gap: var(--space-2);
 	font-size: var(--sl-text-xl);
 }
 .rally-count-total {
@@ -2141,16 +2172,16 @@ body {
 .rally-foot {
 	display: grid;
 	justify-items: start;
-	gap: 0.5rem;
-	margin-top: 1.5rem;
+	gap: var(--space-2);
+	margin-top: var(--space-6);
 }
 .rally-top-actions {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.75rem;
+	gap: var(--space-3);
 }
 .rally-ics {
-	padding: 0.25rem 0.625rem;
+	padding: var(--space-1) var(--space-3);
 	border: 1px solid var(--jsg-line);
 	border-radius: 999px;
 	background: none;
@@ -2165,7 +2196,7 @@ body {
 .rally-node-when {
 	display: block;
 	font-size: var(--sl-text-xs);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--jsg-muted);
 }
 .rally-node-when[hidden] {
@@ -2176,13 +2207,13 @@ body {
 }
 .rally-body {
 	display: grid;
-	gap: 1.5rem;
+	gap: var(--space-6);
 	align-items: start;
 }
 .rally-side {
 	/* 좁은 화면: 지금 할 일 카드를 목록 위로 올린다 (진행 현황 링크 카드는 넓은 화면에서만) */
 	display: grid;
-	gap: 1rem;
+	gap: var(--space-4);
 	order: -1;
 }
 .rally-side .rally-card-link {
@@ -2222,14 +2253,14 @@ body {
 }
 .rally-phase {
 	display: grid;
-	gap: 0.875rem;
-	padding-bottom: 2rem;
+	gap: var(--space-3);
+	padding-bottom: var(--space-8);
 }
 .rally-step {
 	display: flex;
 	align-items: center;
-	gap: 0.625rem;
-	margin: 0.5rem 0 0;
+	gap: var(--space-2);
+	margin: var(--space-2) 0 0;
 	font-size: var(--sl-text-sm);
 	color: var(--jsg-muted);
 }
@@ -2242,19 +2273,19 @@ body {
 }
 .rally-nodes {
 	display: grid;
-	gap: 1rem;
+	gap: var(--space-4);
 	justify-items: center;
 }
 .rally-node {
 	display: grid;
 	justify-items: center;
-	gap: 0.5rem;
+	gap: var(--space-2);
 	transform: translateX(calc(var(--x) * 1px));
 }
 .rally-node-link {
 	display: grid;
 	justify-items: center;
-	gap: 0.375rem;
+	gap: var(--space-1h);
 	min-width: 4rem;
 	color: inherit;
 	text-decoration: none;
@@ -2262,7 +2293,7 @@ body {
 .rally-node-text {
 	display: grid;
 	justify-items: center;
-	gap: 0.125rem;
+	gap: var(--space-0h);
 }
 .rally-dot {
 	display: grid;
@@ -2274,7 +2305,7 @@ body {
 	box-sizing: border-box;
 	box-shadow: 0 5px 0 var(--jsg-line);
 	background: var(--sl-color-bg);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--jsg-muted);
 }
 .rally-dot > * {
@@ -2337,18 +2368,18 @@ body {
 }
 .rally-late {
 	font-size: var(--sl-text-xs);
-	font-weight: 700;
+	font-weight: 600;
 	color: var(--c-overdue);
 }
 .rally-bubble {
 	position: relative;
 	order: -1;
 	display: grid;
-	gap: 0.375rem;
+	gap: var(--space-1h);
 	width: min(17rem, calc(100vw - 3rem));
-	padding: 0.875rem;
+	padding: var(--space-4);
 	border: 2px solid var(--jsg-line);
-	border-radius: 1rem;
+	border-radius: var(--radius-xl);
 	background: var(--sl-color-bg);
 	/* 노드의 지그재그 이동을 되돌려 말풍선은 항상 가운데 (좁은 화면에서 밖으로 나가지 않게) */
 	transform: translateX(calc(var(--x) * -1px));
@@ -2369,17 +2400,17 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 0.5rem;
+	gap: var(--space-2);
 	margin: 0;
 }
 .rally-bubble-d {
-	font-weight: 900;
+	font-weight: 600;
 	color: var(--jsg-hanko);
 }
 .rally-bubble-title {
 	margin: 0;
 	font-size: var(--sl-text-lg);
-	font-weight: 700;
+	font-weight: 600;
 }
 .rally-bubble-term {
 	margin: 0;
@@ -2389,7 +2420,7 @@ body {
 .rally-goal {
 	display: grid;
 	justify-items: center;
-	padding-top: 0.5rem;
+	padding-top: var(--space-2);
 }
 .rally-goal-empty {
 	display: grid;
@@ -2405,7 +2436,7 @@ body {
 	color: var(--jsg-muted);
 }
 .rally-goal-text {
-	margin: 0.5rem 0 0;
+	margin: var(--space-2) 0 0;
 	max-width: 20rem;
 	font-size: var(--sl-text-sm);
 	line-height: 1.5;
@@ -2431,7 +2462,7 @@ body {
 }
 .rally-list > summary {
 	cursor: pointer;
-	font-weight: 700;
+	font-weight: 600;
 }
 .rally-node-deadline {
 	display: none;
@@ -2451,17 +2482,17 @@ body {
 	.rally-phases {
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-		gap: 0.5rem;
+		gap: var(--space-2);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	.rally-phase-card {
 		display: grid;
-		gap: 0.375rem;
-		padding: 0.625rem 0.75rem;
+		gap: var(--space-1h);
+		padding: 0.625rem var(--space-3);
 		border: 2px solid var(--jsg-line);
-		border-radius: 0.75rem;
+		border-radius: var(--radius-xl);
 		color: inherit;
 		text-decoration: none;
 		min-height: 2.75rem;
@@ -2472,7 +2503,7 @@ body {
 	}
 	.rally-phase-card-label {
 		font-size: var(--sl-text-sm);
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.rally-nodes {
 		justify-items: start;
@@ -2485,7 +2516,7 @@ body {
 	.rally-node-link {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
+		gap: var(--space-4);
 	}
 	.rally-node-text {
 		justify-items: start;
@@ -2503,7 +2534,7 @@ body {
 		font-weight: 500;
 	}
 	.rally-node[data-state='now'] .rally-node-title {
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.rally-bubble {
 		transform: none;
@@ -2515,7 +2546,7 @@ body {
 
 .stage-section {
 	display: grid;
-	gap: 1rem;
+	gap: var(--space-4);
 	scroll-margin-top: calc(var(--sl-nav-height) + 4rem);
 }
 /* 도장 칸: 서류의 확인란처럼 [할 일 | 도장] 두 칸. 빈 칸을 누르거나 아래 버튼으로 도장을 찍는다 */
@@ -2541,7 +2572,7 @@ body {
 }
 
 .phase-tasks {
-	padding: 0.25rem 0.875rem 0.75rem;
+	padding: var(--space-1) 0.875rem var(--space-3);
 }
 .phase-done > summary {
 	min-height: 44px;
@@ -2553,13 +2584,13 @@ body {
 }
 .phase-link {
 	display: inline-block;
-	margin: 0 0.875rem 0.75rem;
+	margin: 0 0.875rem var(--space-3);
 	font-size: var(--sl-text-sm);
 }
 .schedule-ics-wrap {
 	display: grid;
-	gap: 0.5rem;
-	margin-top: 1.25rem;
+	gap: var(--space-2);
+	margin-top: var(--space-5);
 }
 /* 칸과 도장을 한 줄 가운데에 맞춘다. 칸 안 도장은 기울이지 않는다 (작은 칸에서는 줄이 틀어져 보인다) */
 /* 입국일이 있으면 안 끝낸 칸에 기한 상태 (마감 일정의 지난 기한·이번 주와 같은 기준) */
@@ -2568,7 +2599,7 @@ body {
  * 위의 지도 규칙을 덮어쓴다. 말풍선은 오른쪽·위의 "지금 할 일" 카드가 같은 일을 하므로 숨긴다. */
 .rally-nodes {
 	display: grid;
-	gap: 0.5rem;
+	gap: var(--space-2);
 	justify-items: stretch;
 }
 .rally-node {
@@ -2578,7 +2609,7 @@ body {
 	transform: none;
 	scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
 	border: 2px solid var(--jsg-line);
-	border-radius: 0.875rem;
+	border-radius: var(--radius-xl);
 	background: var(--c-card-bg);
 }
 .rally-node:target {
@@ -2587,14 +2618,14 @@ body {
 .rally-node-link {
 	display: flex;
 	align-items: center;
-	gap: 0.875rem;
+	gap: var(--space-3);
 	min-width: 0;
-	padding: 0.5rem 0.75rem;
+	padding: var(--space-2) var(--space-3);
 }
 .rally-node-text {
 	display: grid;
 	justify-items: start;
-	gap: 0.125rem;
+	gap: var(--space-0h);
 	min-width: 0;
 }
 .rally-node-short {
@@ -2628,13 +2659,13 @@ body {
 }
 .rally-node[data-state='now'] .rally-node-title::after {
 	content: '지금';
-	margin-left: 0.5rem;
-	padding: 0 0.5rem;
+	margin-left: var(--space-2);
+	padding: 0 var(--space-2);
 	border-radius: 999px;
 	background: var(--jsg-indigo);
 	color: var(--jsg-on-indigo);
 	font-size: var(--sl-text-xs);
-	font-weight: 700;
+	font-weight: 600;
 }
 .rally-node[data-state='done'] .rally-node-title {
 	text-decoration: line-through;
@@ -2661,14 +2692,14 @@ body {
 /* ── 시기 탭 (시기별 할 일): 한 번에 한 시기만 보여 화면이 길어지지 않게 ── */
 .rally-main {
 	display: grid;
-	gap: 1rem;
+	gap: var(--space-4);
 	min-width: 0;
 }
 .rally-tabs {
 	display: flex;
-	gap: 0.5rem;
-	margin-inline: calc(var(--sl-content-pad-x, 1rem) * -1);
-	padding: 0.25rem var(--sl-content-pad-x, 1rem) 0.5rem;
+	gap: var(--space-2);
+	margin-inline: calc(var(--sl-content-pad-x, var(--space-4)) * -1);
+	padding: var(--space-1) var(--sl-content-pad-x, var(--space-4)) var(--space-2);
 	overflow-x: auto;
 	scroll-snap-type: x proximity;
 	scrollbar-width: none;
@@ -2680,12 +2711,12 @@ body {
 .rally-tab {
 	flex: none;
 	display: grid;
-	gap: 0.25rem;
+	gap: var(--space-1);
 	justify-items: start;
 	width: 8.5rem;
-	padding: 0.625rem 0.75rem;
+	padding: 0.625rem var(--space-3);
 	border: 2px solid var(--jsg-line);
-	border-radius: 0.75rem;
+	border-radius: var(--radius-xl);
 	background: var(--c-card-bg);
 	color: var(--sl-color-white);
 	font: inherit;
@@ -2702,7 +2733,7 @@ body {
 .rally-tab-label {
 	min-height: 2.6em;
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 }
 .rally-tab-bar {
 	display: block;
@@ -2727,7 +2758,7 @@ body {
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
 		margin-inline: 0;
-		padding-inline: 2px;
+		padding-inline: var(--space-0h);
 		overflow: visible;
 	}
 	.rally-tab {
@@ -2739,16 +2770,16 @@ body {
 	.rally-tabs {
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
-		gap: 0.25rem;
+		gap: var(--space-1);
 		margin-inline: 0;
-		padding: 0.375rem 2px 0.5rem;
+		padding: var(--space-1h) 2px var(--space-2);
 		overflow: visible;
 	}
 	.rally-tab {
 		width: auto;
 		justify-items: center;
-		padding: 0.5rem 0.125rem;
-		border-radius: 0.625rem;
+		padding: var(--space-2) var(--space-0h);
+		border-radius: var(--radius-lg);
 		text-align: center;
 	}
 	.rally-tab-label {
@@ -2762,9 +2793,9 @@ body {
 	}
 }
 .rally-guide {
-	padding: 0 0.875rem;
+	padding: 0 var(--space-4);
 	border: 2px solid var(--jsg-line);
-	border-radius: 0.875rem;
+	border-radius: var(--radius-xl);
 	background: var(--c-card-bg);
 }
 .rally-guide > summary {
@@ -2772,7 +2803,7 @@ body {
 	align-items: center;
 	justify-content: space-between;
 	min-height: 2.75rem;
-	font-weight: 700;
+	font-weight: 600;
 	cursor: pointer;
 	list-style: none;
 }
@@ -2799,11 +2830,11 @@ body {
 	}
 }
 .rally-guide .sl-markdown-content {
-	padding-bottom: 0.75rem;
+	padding-bottom: var(--space-3);
 	font-size: var(--sl-text-sm);
 }
 .rally-guide p {
-	margin: 0 0 0.75rem;
+	margin: 0 0 var(--space-3);
 }
 .rally-guide p:last-child {
 	margin-bottom: 0;
@@ -2858,13 +2889,13 @@ body {
 .rally-phase-title {
 	margin: 0;
 	font-size: var(--sl-text-h1);
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.35;
 	color: var(--sl-color-accent);
 }
 .rally-card .due-badge {
 	margin-left: 0;
-	padding: 0 0.5rem;
+	padding: 0 var(--space-2);
 	border: 1px solid var(--jsg-line);
 	background: none;
 	color: var(--jsg-muted);
@@ -2877,7 +2908,7 @@ body {
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 0 1rem;
+	gap: 0 var(--space-4);
 }
 .schedule .arrival-summary {
 	margin: 0;
@@ -2915,8 +2946,8 @@ body {
 	box-sizing: border-box;
 	width: 100%;
 	min-height: 44px;
-	margin-bottom: 1rem;
-	padding: 0 0.75rem;
+	margin-bottom: var(--space-4);
+	padding: 0 var(--space-3);
 	border: 1px solid var(--sl-color-gray-4);
 	border-radius: var(--radius-lg);
 	background: var(--c-card-bg);
@@ -2928,7 +2959,7 @@ body {
 	outline-offset: 2px;
 }
 .glossary-hint {
-	margin: 0 0 0.75rem;
+	margin: 0 0 var(--space-3);
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-gray-3);
 }
@@ -2956,12 +2987,12 @@ body {
 
 /* 지금 할 일 카드: 입국일 입력을 카드 안에 두고, 좁은 화면에서는 작게 */
 .rally-card[data-rally-card] {
-	gap: 0.75rem;
-	padding: 1rem;
+	gap: var(--space-3);
+	padding: var(--space-4);
 }
 .rally-now {
 	display: grid;
-	gap: 0.25rem 0.75rem;
+	gap: var(--space-1) var(--space-3);
 }
 .rally-now[hidden] {
 	display: none;
@@ -2974,11 +3005,11 @@ body {
 	background: none;
 }
 .rally-now:not([hidden]) + .arrival {
-	padding-top: 0.75rem;
+	padding-top: var(--space-3);
 	border-top: 1px solid var(--sl-color-hairline);
 }
 .rally-card .arrival-label {
-	margin-bottom: 0.25rem;
+	margin-bottom: var(--space-1);
 	font-size: var(--sl-text-sm);
 }
 /* 저장 위치 안내는 화면 맨 아래에 있어 카드에서는 줄인다 */
@@ -2989,7 +3020,7 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 0.5rem;
+	gap: var(--space-2);
 }
 .rally-card .arrival-summary {
 	margin: 0;
@@ -3009,7 +3040,7 @@ body {
 		grid-column: 2;
 		grid-row: 1 / span 2;
 		align-self: center;
-		padding-inline: 1rem;
+		padding-inline: var(--space-4);
 	}
 	.rally-bubble-title {
 		font-size: var(--sl-text-base);
@@ -3022,14 +3053,14 @@ body {
 .task-pager {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.75rem;
+	gap: var(--space-2);
 }
 .task-pager-link {
 	display: flex;
 	align-items: center;
-	gap: 0.75rem;
+	gap: var(--space-3);
 	min-height: 44px;
-	padding: 0.875rem 1rem;
+	padding: var(--space-4);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-lg);
 	color: inherit;
@@ -3041,7 +3072,7 @@ body {
 .task-pager-link::before,
 .task-pager-link::after {
 	color: var(--sl-color-text-accent);
-	font-weight: 700;
+	font-weight: 600;
 }
 .task-pager-link.is-prev::before {
 	content: '←';
@@ -3056,7 +3087,7 @@ body {
 }
 .task-pager-text {
 	display: grid;
-	gap: 0.125rem;
+	gap: var(--space-0h);
 	min-width: 0;
 }
 .task-pager-label,
@@ -3082,33 +3113,42 @@ body {
 .rally-main,
 .task-page,
 .task-layout {
-	gap: 1.5rem;
+	gap: var(--space-6);
 }
 .rally-foot {
-	margin-top: 1rem;
+	margin-top: var(--space-4);
 }
 .rally-phase {
-	gap: 1rem;
+	gap: var(--space-4);
 }
 .rally-step {
-	margin-top: 1.25rem;
+	margin-top: var(--space-5);
 }
 .rally-step + .rally-nodes {
-	margin-top: -0.375rem;
+	margin-top: calc(var(--space-1h) * -1);
 }
 .rally-goal {
-	padding-top: 1rem;
+	padding-top: var(--space-4);
 }
 .task-main {
-	gap: 2rem;
+	gap: var(--space-10);
 }
+/* 한 구역 안: 같은 정보는 가깝게(12). 구역끼리는 .task-main의 40 */
 .stage-section {
-	gap: 1.25rem;
+	gap: var(--space-3);
+}
+/* 요약 · 전문가 안내 · 자세히 보기는 서로 다른 정보라 24씩 띄운다 */
+#stage-learn {
+	gap: var(--space-6);
+}
+/* 출처 → 이전·다음 → 돌아가기는 서로 다른 묶음이라 24씩 띄우고, 이전·다음 두 카드만 붙인다 */
+#stage-stamp {
+	gap: var(--space-6);
 }
 
 /* 도장 칸: 위쪽(모바일은 맨 위, 데스크톱은 오른쪽 고정 칸). 도장 전엔 큰 빈 도장 자리, 받은 뒤엔 큰 도장과 이어서 하기 */
 .stamp-panel {
-	padding: 1rem;
+	padding: var(--space-4);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
 	background: var(--c-card-bg);
@@ -3120,7 +3160,7 @@ body {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
 	align-items: center;
-	gap: 0 1rem;
+	gap: 0 var(--space-4);
 }
 .stamp-slot {
 	flex: none;
@@ -3133,7 +3173,7 @@ body {
 	background: none;
 	font: inherit;
 	font-size: var(--sl-text-sm);
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.35;
 	color: var(--sl-color-gray-3);
 	cursor: pointer;
@@ -3144,7 +3184,7 @@ body {
 }
 .stamp-panel-text {
 	display: grid;
-	gap: 0.25rem;
+	gap: var(--space-1);
 	margin: 0;
 	min-width: 0;
 }
@@ -3159,7 +3199,7 @@ body {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
 	align-items: center;
-	gap: 0 1rem;
+	gap: 0 var(--space-4);
 }
 .stamp-panel-done .stamp-lg {
 	--s: 7rem;
@@ -3167,7 +3207,7 @@ body {
 .stamp-panel-body {
 	display: grid;
 	justify-items: start;
-	gap: 0.375rem;
+	gap: var(--space-1h);
 	min-width: 0;
 }
 .stamp-result-title {
@@ -3184,7 +3224,7 @@ body {
 }
 .stamp-panel-body .rally-btn {
 	width: 100%;
-	margin-top: 0.25rem;
+	margin-top: var(--space-1);
 }
 .stamp-panel-body .arrival-link {
 	font-size: var(--sl-text-sm);
@@ -3201,7 +3241,7 @@ body {
 	}
 	.stamp-panel-text {
 		justify-items: center;
-		margin-top: 0.75rem;
+		margin-top: var(--space-3);
 	}
 	.stamp-panel-done {
 		grid-template-columns: minmax(0, 1fr);
@@ -3214,7 +3254,7 @@ body {
 	.stamp-panel-body {
 		justify-items: center;
 		width: 100%;
-		margin-top: 0.75rem;
+		margin-top: var(--space-3);
 	}
 }
 
@@ -3222,14 +3262,14 @@ body {
 .stamp-stats {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 0.5rem;
+	gap: var(--space-2);
 	width: 100%;
-	margin: 0.25rem 0;
+	margin: var(--space-1) 0;
 }
 .stamp-stats > div {
 	display: grid;
-	gap: 0.25rem;
-	padding: 0.5rem 0.625rem;
+	gap: var(--space-1);
+	padding: var(--space-2) var(--space-3);
 	border: 1px solid var(--jsg-line);
 	border-radius: var(--radius-lg);
 	text-align: start;
@@ -3242,7 +3282,7 @@ body {
 .stamp-stats dd {
 	margin: 0;
 	font-size: var(--sl-text-lg);
-	font-weight: 700;
+	font-weight: 600;
 	font-variant-numeric: tabular-nums;
 }
 .stamp-bar {
@@ -3283,7 +3323,7 @@ body {
 	.stamp-panel-done.is-fresh .stamp-panel-body {
 		justify-items: center;
 		width: 100%;
-		margin-top: 0.75rem;
+		margin-top: var(--space-3);
 	}
 }
 
@@ -3291,14 +3331,14 @@ body {
 /* 아코디언(이 시기 안내·이 가이드를 쓰는 방법): 자세히 보기와 같은 박스 — 제목 왼쪽, 화살표 오른쪽, 안쪽 글은 제목과 같은 왼쪽 선 */
 .rally-guide,
 .home-howto {
-	padding: 0 1.25rem;
+	padding: 0 var(--space-5);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
 	background: var(--c-card-bg);
 }
 .rally-guide[open],
 .home-howto[open] {
-	padding-bottom: 1.25rem;
+	padding-bottom: var(--space-5);
 }
 .rally-guide > summary,
 .home-howto > summary {
@@ -3306,7 +3346,7 @@ body {
 	align-items: center;
 	justify-content: space-between;
 	min-height: 52px;
-	font-weight: 700;
+	font-weight: 600;
 	list-style: none;
 	cursor: pointer;
 }
@@ -3328,7 +3368,7 @@ body {
 }
 .rally-guide[open] > summary,
 .home-howto[open] > summary {
-	margin-bottom: 0.5rem;
+	margin-bottom: var(--space-2);
 }
 .rally-guide .sl-markdown-content {
 	padding-bottom: 0;
@@ -3342,11 +3382,11 @@ body {
 	padding-inline-start: 1.0625rem;
 }
 .home-howto > :is(p, ul, ol) + :is(p, ul) {
-	margin-top: 0.75rem;
+	margin-top: var(--space-3);
 }
 .home-howto > p:last-child {
-	margin-top: 1rem;
-	padding-top: 1rem;
+	margin-top: var(--space-4);
+	padding-top: var(--space-4);
 	border-top: 1px solid var(--sl-color-hairline);
 }
 .home-howto > ol > li {
@@ -3354,15 +3394,15 @@ body {
 	padding-inline-start: 0;
 }
 .home-howto > ol > li + li {
-	margin-top: 0.5rem;
+	margin-top: var(--space-2);
 }
 
 /* 확인 창(진행 상황 초기화): KRDS 모달 — 오른쪽 위 닫기, 제목·본문, 아래 오른쪽 버튼(취소는 테두리, 위험 동작은 채움) */
 .confirm-dialog {
 	position: relative;
 	width: min(26rem, calc(100vw - 2rem));
-	padding: 2rem 1.5rem 1.5rem;
-	border-radius: 1.25rem;
+	padding: var(--space-8) var(--space-6) var(--space-6);
+	border-radius: var(--radius-2xl);
 	box-shadow: 0 0 0.125rem rgb(0 0 0 / 0.12), 0 1rem 1.5rem rgb(0 0 0 / 0.16);
 }
 .confirm-dialog::backdrop {
@@ -3390,21 +3430,21 @@ body {
 	height: 1.5rem;
 }
 .confirm-title {
-	margin: 0 2rem 0.75rem 0;
+	margin: 0 var(--space-8) var(--space-3) 0;
 	font-size: var(--sl-text-xl);
-	font-weight: 700;
+	font-weight: 600;
 	line-height: 1.4;
 	text-wrap: balance;
 	word-break: keep-all;
 }
 .confirm-text {
-	margin: 0 0 1.5rem;
+	margin: 0 0 var(--space-6);
 	line-height: 1.6;
 	word-break: keep-all;
 }
 .confirm-actions {
 	justify-content: flex-end;
-	gap: 0.75rem;
+	gap: var(--space-3);
 }
 .confirm-actions > * {
 	flex: 1 1 0;
@@ -3446,8 +3486,46 @@ body {
 	padding-top: 0;
 }
 .content-panel:first-of-type {
-	padding-bottom: 0.5rem;
+	padding-bottom: var(--space-2);
 }
 :root:has(.task-page) .content-panel + .content-panel {
-	padding-top: 0.75rem;
+	padding-top: var(--space-3);
+}
+
+/* 푸터: 모든 페이지 맨 아래. 화면 끝까지 회색 띠(box-shadow + clip-path로 본문 폭 밖까지 채우고 아래로도 이어 탭바 뒤까지 덮는다).
+   본문과 48 띄운다. 고지·링크는 같은 묶음이라 8, 서비스 이름은 한 단계 더 띄운다 */
+.site-footer {
+	display: grid;
+	gap: var(--space-2);
+	margin-block: var(--space-12) calc(var(--space-6) * -1); /* 아래 -24는 본문 칸의 아래 여백을 지워 위아래 여백을 같게 한다 */
+	/* 모바일: 아래는 탭바(56)만큼 더 채워 글자와 탭바 사이가 위쪽 여백(40)과 같다 */
+	padding-block: var(--space-10) calc(var(--space-10) + 56px + env(safe-area-inset-bottom));
+	background: var(--sl-color-gray-6);
+	box-shadow: 0 0 0 100vmax var(--sl-color-gray-6);
+	clip-path: inset(0 -100vmax -100vmax);
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+}
+@media (min-width: 50rem) {
+	.site-footer {
+		padding-bottom: var(--space-10);
+	}
+}
+/* Starlight가 main 아래에 주는 여백(3vh)도 지워 푸터가 바닥에 닿게 한다 */
+main:has(> .content-panel .site-footer) {
+	padding-bottom: 0;
+}
+.site-footer p {
+	margin: 0;
+}
+.site-footer-link {
+	width: fit-content;
+	color: var(--sl-color-gray-2);
+	text-underline-offset: 0.2em;
+}
+.site-footer-link:hover {
+	color: var(--sl-color-text-accent);
+}
+.site-footer-copy {
+	margin-top: var(--space-4);
 }
