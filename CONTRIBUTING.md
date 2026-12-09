@@ -74,7 +74,6 @@ needsExpert: false           # 세무·법률 판단이 필요하면 true
 - **요약 숫자** → `<Stat value="집세 4~7개월분">보조 설명</Stat>`
 - **번호 절차** → `import { Steps } from '@astrojs/starlight/components'` 후 번호 목록을 `<Steps>` … `</Steps>`로 감쌉니다. 각 단계는 `**제목**` 다음 빈 줄, 들여쓴 보조 설명.
 - **강조·경고** → `:::tip[제목]` / `:::caution[제목]` … `:::` (한 섹션에 하나 이하)
-- **할 일 요약** → 첫 문단 다음 `<TopicTasks topic="주제" />` (페이지 끝 `<TaskList>`와 같은 props)
 
 ## 일본어 표기 규칙
 

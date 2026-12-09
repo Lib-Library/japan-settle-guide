@@ -24,7 +24,6 @@ const { lastVerified } = (await getEntry('docs', 'glossary'))!.data;
 		title: `${topic.label} 용어`,
 		description: `${topic.label} 관련 일본어 용어 ${terms.length}개를 원어, 한글 독음, 뜻으로 정리했습니다.`,
 		lastVerified,
-		tableOfContents: false,
 		prev,
 		next,
 	}}

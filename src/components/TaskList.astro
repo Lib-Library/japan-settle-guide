@@ -73,7 +73,7 @@ const ids = tasks.map((t) => t.id);
 		</div>
 	) : (
 		<div class="task-list not-content" id="checklist">
-			<p class="task-hint">항목을 누르면 할 일 페이지로 이동합니다. 도장은 각 할 일 페이지에서 찍습니다.</p>
+			<p class="task-hint">할 일을 누르면 자세한 방법이 나와요.</p>
 			<ul class="schedule-list">
 				{tasks.map((task) => (
 					<TaskRow task={task} showPhase readonly />

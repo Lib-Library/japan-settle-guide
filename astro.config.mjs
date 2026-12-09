@@ -70,6 +70,7 @@ export default defineConfig({
 			],
 			customCss: ['krds-uiux/resources/css/token/krds_tokens.css', './src/styles/custom.css'],
 			pagefind: false,
+			tableOfContents: false, // 목차는 쓰지 않는다
 			components: {
 				PageTitle: './src/components/overrides/PageTitle.astro',
 				MarkdownContent: './src/components/overrides/MarkdownContent.astro',
