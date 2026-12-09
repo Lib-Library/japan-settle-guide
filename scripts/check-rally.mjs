@@ -33,7 +33,7 @@ const byId = (id) => TASKS.find((x) => x.id === id);
 assert.deepEqual(phases.map((p) => p.no), [1, 2, 3, 4, 5]);
 assert.deepEqual(phases[0].tasks.map((x) => x.id), ['army', 'coe']);
 assert.deepEqual(phases[1].steps.map((s) => s.label), ['입주한 날', '전입신고', '휴대폰 → 은행 계좌']);
-assert.equal(phases[1].tagline, '집 주소부터 등록하기');
+assert.equal(phases[1].tagline, '입국 후 2주 이내');
 assert.deepEqual(phases[3].tasks, []);
 
 // 지그재그 가로 위치 (반복)
@@ -65,6 +65,15 @@ assert.equal(currentTask(phases, done('photo', 'gas', 'tennyu', 'bank'), '2026-1
 // 뒤 구간도 다 했으면 앞 구간에 남은 일
 assert.equal(currentTask(phases, done('photo', 'gas', 'tennyu', 'bank', 'mynumber', 'leave'), '2026-11-24', '2026-11-29')?.id, 'coe');
 // 입국일 없음 + 아무것도 안 함 → 첫 구간의 선택 아닌 첫 할 일
+assert.equal(currentTask(phases, done(), null, '2026-11-29')?.id, 'coe');
+// 기한 임박: 입국 14일째, 전입신고(예상 14일)가 하루 남았으면 지도 순서(photo)보다 먼저. 기한이 지났어도 그대로
+assert.equal(currentTask(phases, done(), '2026-11-16', '2026-11-29')?.id, 'tennyu');
+assert.equal(currentTask(phases, done(), '2026-11-16', '2026-12-03')?.id, 'tennyu');
+// 기한이 3일 넘게 남았으면 순서대로 (입국 6일째: 전입신고 9일 남음)
+assert.equal(currentTask(phases, done(), '2026-11-24', '2026-11-29')?.id, 'photo');
+// 임박한 일을 끝내면 다시 순서대로
+assert.equal(currentTask(phases, done('tennyu'), '2026-11-16', '2026-11-29')?.id, 'photo');
+// 입국일이 없으면 기한을 모르니 순서대로
 assert.equal(currentTask(phases, done(), null, '2026-11-29')?.id, 'coe');
 // 선택 항목만 남으면 지금 스테이지가 없다 (랠리 완주)
 assert.equal(currentTask(phases, ALL, null, '2026-11-29'), undefined);

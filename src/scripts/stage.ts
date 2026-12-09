@@ -1,5 +1,5 @@
-// 할 일 페이지(할 일): 진행 칸 표시, 아래 고정 버튼, 도장 받기·취소, 도장 획득 대화상자.
-import { daysBetween, dLabel, planItem, todayYmd, toDots } from '../lib/due';
+// 할 일 페이지: 도장 받기·취소, 도장 획득 대화상자.
+import { daysBetween, planItem, todayYmd, toDots } from '../lib/due';
 import { buildRally, nextInMap, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
 import { getProgress, markDone, PROGRESS_EVENT } from './checklist';
@@ -17,59 +17,11 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		return arrival ? planItem({ id, phase: me.phase, due: me.due }, arrival) : null;
 	};
 
-	const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-stage-link]')];
-	const sections = links.map((a) => document.getElementById(a.hash.slice(1))!);
-	const nextLink = document.querySelector<HTMLAnchorElement>('[data-stage-next]')!;
-	const finalBtn = document.querySelector<HTMLElement>('[data-stage-final]')!;
-	const bottom = document.querySelector<HTMLElement>('[data-stage-bottom]')!;
-	let step = 0;
-
 	function paint() {
 		const done = doneSet().has(id);
-		links.forEach((a, j) => {
-			a.toggleAttribute('data-on', j <= step);
-			if (j === step) a.setAttribute('aria-current', 'step');
-			else a.removeAttribute('aria-current');
-		});
-		const after = links[step + 1];
-		nextLink.hidden = !after;
-		if (after) {
-			nextLink.href = after.hash;
-			nextLink.textContent = `다음: ${after.textContent!.trim()}`;
-		}
-		// 아래 고정 도장 버튼은 마지막 구역에서만, 이미 도장이면 숨김
-		finalBtn.hidden = Boolean(after) || done;
-		bottom.hidden = nextLink.hidden && finalBtn.hidden;
-		document.querySelectorAll<HTMLElement>('[data-stamp-btn]:not([data-stage-final])').forEach((b) => (b.hidden = done));
+		document.querySelectorAll<HTMLElement>('[data-stamp-btn]').forEach((b) => (b.hidden = done));
 		document.querySelectorAll<HTMLElement>('[data-stamp-done]').forEach((b) => (b.hidden = !done));
-		const item = dueItem();
-		document.querySelector('[data-stage-d]')!.textContent =
-			item?.date && !done ? dLabel(daysBetween(todayYmd(), item.date)) : '';
 	}
-
-	// 화면 가운데쯤 들어온 구역의 칸을 켠다
-	const io = new IntersectionObserver(
-		(entries) => {
-			for (const e of entries) {
-				if (!e.isIntersecting) continue;
-				step = sections.indexOf(e.target as HTMLElement);
-				paint();
-			}
-		},
-		{ rootMargin: '-40% 0px -55% 0px' },
-	);
-	sections.forEach((s) => io.observe(s));
-	// 짧은 페이지는 맨 아래까지 내려도 마지막 구역이 가운데에 못 들어온다: 끝까지 내리면 마지막 칸으로
-	window.addEventListener(
-		'scroll',
-		() => {
-			if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 && step !== sections.length - 1) {
-				step = sections.length - 1;
-				paint();
-			}
-		},
-		{ passive: true },
-	);
 
 	const dialog = document.querySelector<HTMLDialogElement>('[data-stamp-dialog]')!;
 	const $ = <T extends HTMLElement = HTMLElement>(s: string) => dialog.querySelector<T>(s)!;
@@ -98,7 +50,9 @@ export function initStage(id: string, tasks: RallyTask[]) {
 			$('[data-sd-next-title]').textContent = nx.title;
 			$<HTMLAnchorElement>('[data-sd-next]').href = `/tasks/${nx.id}/`;
 		}
-		$<HTMLAnchorElement>('[data-sd-continue]').href = nx ? `/tasks/${nx.id}/` : '/my/';
+		// 이어서 할 일이 없으면 아래 "시기별 할 일 보기"만 남긴다
+		$<HTMLAnchorElement>('[data-sd-continue]').hidden = !nx;
+		if (nx) $<HTMLAnchorElement>('[data-sd-continue]').href = `/tasks/${nx.id}/`;
 		dialog.showModal();
 		$('[data-sd-title]').focus();
 	}

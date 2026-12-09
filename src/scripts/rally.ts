@@ -1,8 +1,8 @@
 // 시기별 할 일(RallyMap.astro)을 체크·입국일 상태로 칠한다: 시기 탭(주소 #시기id·#t-할일id 와 연동), 도장, 지금 할 일 카드, 지남 표시, 구간 도장, 도장 수, 첫 방문 안내.
-import { arrivalSummary, daysBetween, dLabel, planItem, todayYmd, toDots } from '../lib/due';
+import { daysBetween, dLabel, isPastPreArrival, isShown, planItem, todayYmd, toDots } from '../lib/due';
 import { activePhase, buildRally, currentTask, lateLabel, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
-import { BADGE } from './calendar';
+import { BADGE, downloadScheduleIcs } from './calendar';
 import { getProgress, PROGRESS_EVENT } from './checklist';
 
 const INTRO_KEY = 'jsg:intro-dismissed:v1';
@@ -31,10 +31,11 @@ const STATE_TEXT = { done: '도장 받음', now: '지금 할 일', todo: '남음
 function fillTask(el: Element, t: RallyTask, arrival: string | null, today: string) {
 	const q = <T extends HTMLElement = HTMLElement>(s: string) => el.querySelector<T>(s)!;
 	const item = arrival ? planItem({ id: t.id, phase: t.phase, due: t.due }, arrival) : null;
-	const badge = item ? BADGE[item.kind] : undefined;
+	const firm = item && isShown(item) ? item : null;
+	const badge = firm ? BADGE[firm.kind] : undefined;
 	q('[data-b-badge]').hidden = !badge;
 	q('[data-b-badge]').textContent = badge ?? '';
-	q('[data-b-d]').textContent = item?.date ? dLabel(daysBetween(today, item.date)) : '';
+	q('[data-b-d]').textContent = firm ? dLabel(daysBetween(today, firm.date)) : '';
 	q('[data-b-title]').textContent = t.title;
 	q('[data-b-term]').hidden = !t.term;
 	q('[data-b-term]').textContent = t.term ? `${t.term.ja}(${t.term.reading})` : '';
@@ -119,7 +120,14 @@ export function initRally() {
 			li.querySelector('[data-rally-state]')!.textContent = STATE_TEXT[state];
 			const late = li.querySelector<HTMLElement>('[data-rally-late]')!;
 			const label = lateLabel(t, done, arrival, today);
-			late.hidden = !label;
+			// 입국일이 있으면 줄에 'D-8 · 12.12까지'. 지난 기한은 날짜 문장이 '○일 지남'을 말하므로 '지남' 칩은 겹쳐서 뺀다
+			const item = arrival && !t.optional && !done.has(t.id) ? planItem({ id: t.id, phase: t.phase, due: t.due }, arrival) : null;
+			const when = li.querySelector<HTMLElement>('[data-rally-when]')!;
+			const show = Boolean(item && isShown(item)) && !isPastPreArrival(item!, today);
+			when.hidden = !show;
+			when.dataset.overdue = String(show && item!.date! < today);
+			when.textContent = show ? [`${dLabel(daysBetween(today, item!.date!))} · ${toDots(item!.date!).slice(5)}까지`, BADGE[item!.kind]].filter(Boolean).join(' · ') : '';
+			late.hidden = !label || (label === '지남' && show);
 			late.textContent = label ?? '';
 		});
 
@@ -141,34 +149,14 @@ export function initRally() {
 			opt.hidden = left === 0;
 			opt.textContent = `선택 항목 ${left}개가 남아 있어요. 해당될 때만 하면 돼요.`;
 		}
-		const chip = root.querySelector<HTMLElement>('[data-rally-arrival]');
-		if (chip) chip.textContent = arrival ? arrivalSummary(arrival, today) : '입국일 넣기';
+		const ics = root.querySelector<HTMLElement>('[data-rally-ics]');
+		if (ics) ics.hidden = !arrival;
 
 		const nowCard = root.querySelector<HTMLElement>('[data-rally-now]');
 		if (nowCard) {
 			nowCard.hidden = !now;
 			if (now) fillTask(nowCard, now, arrival, today);
 		}
-		// 지금 카드 아래: 지금 구간에서 안 끝낸 기한 있는 일 중 가장 급한 하나 (지금 할 일와 같으면 생략).
-		// 입국일이 있으면 날짜가 가까운 순, 없으면 지도 순서의 첫 번째와 기한 문장
-		const urgent = root.querySelector<HTMLElement>('[data-rally-urgent]');
-		if (urgent) {
-			const here = phases.find((p) => p.id === activePhase(phases, done, arrival, today))!;
-			const rows = here.tasks
-				.filter((t) => !t.optional && !done.has(t.id) && t.due && t.due.kind !== 'none')
-				.map((t) => ({ t, date: arrival ? planItem({ id: t.id, phase: t.phase, due: t.due }, arrival).date : null }))
-				.sort((x, y) => (x.date ?? '9999').localeCompare(y.date ?? '9999'));
-			const top = rows[0];
-			urgent.hidden = !top || top.t.id === now?.id;
-			if (top) {
-				urgent.querySelector('[data-u-title]')!.textContent = top.t.title;
-				urgent.querySelector('[data-u-when]')!.textContent = top.date
-					? `${dLabel(daysBetween(today, top.date))} · ${toDots(top.date).slice(5)}까지`
-					: (top.t.deadline ?? '');
-				urgent.querySelector<HTMLAnchorElement>('[data-u-link]')!.href = `/tasks/${top.t.id}/`;
-			}
-		}
-
 		// 첫 방문(입국일·도장 없음)에만 안내. /?intro면 기록이 있어도 보이되, 닫았으면 숨긴다
 		if (intro) {
 			const forced = new URLSearchParams(location.search).has('intro');
@@ -185,6 +173,10 @@ export function initRally() {
 	root.querySelector('[data-rally-intro-close]')?.addEventListener('click', () => {
 		dismissIntro();
 		render();
+	});
+	root.querySelector('[data-rally-ics]')?.addEventListener('click', () => {
+		const arrival = getArrival();
+		if (arrival) downloadScheduleIcs(tasks, arrival, getProgress(), todayYmd());
 	});
 	render();
 	document.addEventListener(PROGRESS_EVENT, render);

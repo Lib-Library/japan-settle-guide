@@ -1,7 +1,6 @@
 // 입국일을 localStorage에 저장/복원하고 입국일 입력칸([data-arrival])을 그린다.
 // 저장 형식: 'YYYY-MM-DD' 하나. 체크 진행 상황(jsg:progress:v1)과는 따로 둔다.
 import { arrivalSummary, formatKo, parseLooseYmd, parseYmd, todayYmd, toDots } from '../lib/due.ts';
-import { resetProgress } from './checklist.ts';
 
 const STORAGE_KEY = 'jsg:arrival:v1';
 const EVENT = 'jsg:arrival';
@@ -44,13 +43,17 @@ function render() {
 		const editing = root.dataset.editing === 'true';
 		root.querySelector<HTMLElement>('[data-arrival-form]')!.hidden = Boolean(arrival) && !editing;
 		root.querySelector<HTMLElement>('[data-arrival-set]')!.hidden = !arrival || editing;
-		// 지우기를 누르면 버튼 대신 선택지(입국일만 / 체크 기록도)를 보여 준다
-		const confirming = Boolean(arrival) && root.dataset.confirming === 'true';
-		root.querySelector<HTMLElement>('[data-arrival-clear]')!.hidden = !arrival || confirming;
-		root.querySelector<HTMLElement>('[data-arrival-confirm]')!.hidden = !confirming;
+		root.querySelector<HTMLElement>('[data-arrival-clear]')!.hidden = !arrival;
 		if (!arrival) return;
 		root.querySelector('[data-arrival-done]')!.textContent = '';
-		root.querySelector('[data-arrival-summary]')!.textContent = `입국일 ${formatKo(arrival, today)} · ${arrivalSummary(arrival, today)}`;
+		// 큰 글씨는 지금 상태(입국까지 22일), 작은 글씨는 입국일
+		const state = document.createElement('strong');
+		state.className = 'arrival-state';
+		state.textContent = arrivalSummary(arrival, today);
+		const date = document.createElement('span');
+		date.className = 'arrival-date';
+		date.textContent = `입국일 ${formatKo(arrival, today)}`;
+		root.querySelector('[data-arrival-summary]')!.replaceChildren(state, date);
 		root.querySelector<HTMLInputElement>('[data-arrival-input]')!.value = toDots(arrival);
 	});
 }
@@ -58,7 +61,6 @@ function render() {
 /** 입력칸을 다시 입력 상태로 연다 (할 일 페이지의 "입국일 바꾸기" 등에서 쓴다) */
 export function editArrival(root: HTMLElement) {
 	root.dataset.editing = 'true';
-	root.dataset.confirming = 'false';
 	render();
 	root.querySelector<HTMLInputElement>('[data-arrival-input]')!.focus();
 }
@@ -97,28 +99,14 @@ export function initArrival() {
 		const target = e.target as HTMLElement;
 		const edit = target.closest('[data-arrival-edit]');
 		if (edit) editArrival(edit.closest<HTMLElement>('[data-arrival]')!);
-		const root = target.closest<HTMLElement>('[data-arrival]');
-		if (!root) return;
-		const setConfirming = (on: boolean) => {
-			root.dataset.confirming = String(on);
-			render();
-		};
-		if (target.closest('[data-arrival-clear]')) {
-			setConfirming(true);
-			root.querySelector<HTMLElement>('[data-arrival-clear-only]')!.focus();
-		} else if (target.closest('[data-arrival-clear-cancel]')) {
-			setConfirming(false);
-			root.querySelector<HTMLElement>('[data-arrival-clear]')!.focus();
-		} else if (target.closest('[data-arrival-clear-only], [data-arrival-clear-all]')) {
-			const all = Boolean(target.closest('[data-arrival-clear-all]'));
-			root.dataset.editing = 'false';
-			root.dataset.confirming = 'false';
-			if (all) resetProgress();
-			setArrival(null);
-			root.querySelector('[data-arrival-done]')!.textContent = all ? '입국일과 체크 기록을 모두 지웠어요.' : '입국일을 지웠어요.';
-			const input = root.querySelector<HTMLInputElement>('[data-arrival-input]')!;
-			input.value = '';
-			input.focus();
-		}
+		// 입국일 지우기: 입국일만 지운다 (체크 기록은 맨 아래 "진행 상황 초기화"). 다시 넣기 쉬운 값이라 확인 없이 바로 지운다
+		if (!target.closest('[data-arrival-clear]')) return;
+		const root = target.closest<HTMLElement>('[data-arrival]')!;
+		root.dataset.editing = 'false';
+		setArrival(null);
+		root.querySelector('[data-arrival-done]')!.textContent = '입국일을 지웠어요.';
+		const input = root.querySelector<HTMLInputElement>('[data-arrival-input]')!;
+		input.value = '';
+		input.focus();
 	});
 }

@@ -432,8 +432,19 @@ site-search button {
 	color: var(--sl-color-gray-3);
 }
 .arrival-summary {
+	display: grid;
+	gap: 0.125rem;
 	margin: 0 0 0.5rem;
-	font-weight: 600;
+}
+/* 정보 위계: 지금 상태(입국까지 22일)가 먼저, 입국일은 보조 */
+.arrival-state {
+	font-size: var(--sl-text-base);
+	font-weight: 700;
+	color: var(--sl-color-white);
+}
+.arrival-date {
+	font-size: var(--sl-text-sm);
+	color: var(--jsg-muted);
 }
 
 /* 내 마감일: 할 일 페이지 위쪽의 가는 띠 (D-day + 날짜 한 줄). 완료는 아래 도장 버튼이 맡는다 */
@@ -687,9 +698,11 @@ site-search button {
 	position: relative;
 	display: flex;
 	flex: 1 1 12rem;
+	min-width: 0;
 }
 .datepicker .arrival-input {
 	flex: 1;
+	width: 100%; /* 입력칸 기본 폭(size=20)이 아이폰에서 더 넓어 칸을 밀어내지 않게 */
 	min-width: 0;
 	border-radius: var(--radius) 0 0 var(--radius);
 }
@@ -1293,7 +1306,7 @@ site-search button {
 	color: var(--sl-color-gray-3);
 	text-decoration: line-through;
 }
-/* 정보 계층: 1 제목·한 줄 요약(가장 크게, 왼쪽 막대) → 2 내 마감일(주색 테두리 카드) → 3 어디서·언제까지·준비물(기본 카드) → 4 자세히 보기(테두리 없이 구분선만) → 5 출처·다음 할 일 */
+/* 정보 계층: 1 제목·한 줄 요약(가장 크게, 왼쪽 막대) → 2 내 마감일(주색 테두리 카드) → 3 어디서·언제까지·준비물(기본 카드) → 4 자세히 보기(같은 박스 카드, 접힘) → 5 출처·다음 할 일 */
 .task-page-summary {
 	padding-left: 0.875rem;
 	border-left: 4px solid var(--sl-color-accent);
@@ -1306,9 +1319,11 @@ site-search button {
 	border-color: var(--sl-color-accent);
 }
 .task-page-card.task-more {
-	padding: 0 0.25rem;
-	border-width: 1px 0;
-	border-radius: 0;
+	/* 아래 준비물 등과 같은 박스 카드. 위아래 여백은 summary의 높이(52px)가 맡는다 */
+	padding: 0 1.25rem;
+}
+.task-page-card.task-more[open] {
+	padding-bottom: 1.25rem;
 }
 .task-more > summary {
 	min-height: 52px;
@@ -1693,22 +1708,42 @@ body {
 	}
 }
 
-/* 입국일 지우기 선택지 (ArrivalInput): 입국일만 / 체크 기록도 모두 */
-.arrival-confirm {
-	margin-top: 0.75rem;
-	padding: 0.75rem 1rem;
-	border: 1px solid var(--sl-color-hairline);
-	border-radius: var(--radius-lg);
+/* 확인 창 (진행 상황 초기화): 취소 · 지우기 */
+.confirm-dialog {
+	margin: auto;
+	width: min(24rem, calc(100vw - 2rem));
+	padding: 1.5rem 1.25rem 1.25rem;
+	border: 0;
+	border-radius: 1.25rem;
+	background: var(--sl-color-bg);
+	color: var(--sl-color-white);
 }
-.arrival-confirm[hidden] {
-	display: none;
+.confirm-dialog::backdrop {
+	background: rgb(0 0 0 / 0.5);
 }
-.arrival-confirm-title {
+.confirm-title {
 	margin: 0 0 0.5rem;
-	font-weight: 600;
+	font-size: var(--sl-text-lg);
 }
-.arrival-confirm .arrival-hint {
-	margin: 0.5rem 0 0;
+.confirm-text {
+	margin: 0 0 1rem;
+	font-size: var(--sl-text-sm);
+	color: var(--jsg-muted);
+}
+/* 가로 배치: 취소 · 지우기 (되돌릴 수 없는 쪽이 오른쪽). 글자는 칸 안에서 줄바꿈 */
+.confirm-actions {
+	display: flex;
+	gap: 0.5rem;
+}
+.confirm-actions > * {
+	flex: 1 1 0;
+	min-width: 0;
+	min-height: 2.75rem;
+	padding-inline: 0.5rem;
+	font-size: var(--sl-text-sm);
+	line-height: 1.3;
+	text-wrap: balance;
+	word-break: keep-all;
 }
 /* 되돌릴 수 없는 쪽만 위험 색 */
 .reset-btn.is-danger {
@@ -2002,7 +2037,6 @@ body {
 }
 .rally [hidden],
 .task-page [hidden],
-.book [hidden],
 .stamp-dialog [hidden] {
 	display: none !important;
 }
@@ -2090,6 +2124,8 @@ body {
 
 .rally {
 	display: grid;
+	/* 한 칸이 안쪽 내용(입력칸 등)의 최소 폭 때문에 화면보다 넓어지지 않게 */
+	grid-template-columns: minmax(0, 1fr);
 	gap: 1rem;
 }
 .rally-card,
@@ -2144,9 +2180,41 @@ body {
 	font-weight: 500;
 	color: var(--jsg-muted);
 }
-.rally-arrival {
+.rally-foot {
+	display: grid;
+	justify-items: start;
+	gap: 0.5rem;
+	margin-top: 1.5rem;
+}
+.rally-top-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+.rally-ics {
+	padding: 0.25rem 0.625rem;
+	border: 1px solid var(--jsg-line);
+	border-radius: 999px;
+	background: none;
+	color: inherit;
+	font: inherit;
 	font-size: var(--sl-text-sm);
+	cursor: pointer;
+}
+.rally-ics[hidden] {
+	display: none;
+}
+.rally-node-when {
+	display: block;
+	font-size: var(--sl-text-xs);
+	font-weight: 700;
 	color: var(--jsg-muted);
+}
+.rally-node-when[hidden] {
+	display: none;
+}
+.rally-node-when[data-overdue='true'] {
+	color: var(--c-overdue);
 }
 .rally-body {
 	display: grid;
@@ -2175,44 +2243,6 @@ body {
 		order: 0;
 	}
 }
-/* 지금 카드 아래의 "기한이 가장 가까운 일" 한 줄 */
-.rally-urgent {
-	display: grid;
-	gap: 0.5rem;
-	margin-top: 1rem;
-	padding-top: 1rem;
-	border-top: 1px solid var(--sl-color-hairline);
-}
-.rally-urgent[hidden] {
-	display: none !important;
-}
-.rally-urgent .rally-card-label {
-	margin: 0;
-}
-.rally-urgent-row {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-	min-height: 44px;
-	font-weight: 600;
-	color: var(--sl-color-white);
-	text-decoration: none;
-}
-.rally-urgent-row:hover [data-u-title] {
-	text-decoration: underline;
-}
-.rally-urgent-when {
-	flex: none;
-	padding: 0.125rem 0.5rem;
-	border-radius: var(--radius);
-	background: var(--sl-color-red-low);
-	color: var(--sl-color-red-high);
-	font-size: var(--sl-text-xs);
-}
-.rally-urgent-more {
-	font-size: var(--sl-text-sm);
-}
 
 .rally-map {
 	overflow-x: clip;
@@ -2227,61 +2257,6 @@ body {
 	display: grid;
 	gap: 0.875rem;
 	padding-bottom: 2rem;
-}
-.rally-banner {
-	position: sticky;
-	top: calc(var(--sl-nav-height) + 0.5rem);
-	z-index: 2;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr) auto;
-	gap: 0.25rem 0.75rem;
-	align-items: start;
-	padding: 1rem;
-	border-radius: 1rem;
-	background: var(--jsg-indigo);
-	color: var(--jsg-on-indigo);
-}
-.rally-banner-no,
-.rally-banner-title {
-	grid-column: 1;
-}
-.rally-banner-no {
-	margin: 0;
-	font-size: var(--sl-text-sm);
-	opacity: 0.8;
-}
-.rally-banner-title {
-	margin: 0;
-	font-size: var(--sl-text-lg);
-	line-height: 1.35;
-	color: inherit;
-}
-.rally-banner .progress {
-	grid-column: 1 / -1;
-}
-.rally-banner .progress-text {
-	color: inherit;
-}
-.rally-banner .progress-track {
-	background: color-mix(in srgb, currentColor 20%, transparent);
-}
-.rally-banner .progress-fill {
-	background: currentColor;
-}
-.rally-banner-list {
-	grid-row: 1 / 3;
-	grid-column: 2;
-	display: grid;
-	place-items: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	border-radius: 0.75rem;
-	background: color-mix(in srgb, currentColor 14%, transparent);
-	color: inherit;
-}
-.rally-banner-list svg {
-	width: 1.375rem;
-	height: 1.375rem;
 }
 .rally-step {
 	display: flex;
@@ -2553,74 +2528,72 @@ body {
 	}
 }
 
-.stage-nav {
-	position: sticky;
-	top: var(--sl-nav-height);
-	z-index: 3;
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	padding: 0.5rem 0;
-	background: var(--sl-color-bg);
-}
-.stage-close {
-	display: grid;
-	place-items: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	color: var(--jsg-muted);
-}
-.stage-steps {
-	flex: 1;
-	display: grid;
-	grid-auto-columns: minmax(0, 1fr);
-	grid-auto-flow: column;
-	gap: 0.375rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-.stage-steps a {
-	display: grid;
-	align-content: center;
-	gap: 0.25rem;
-	min-height: 2.75rem;
-	font-size: var(--sl-text-xs);
-	color: var(--jsg-muted);
-	text-decoration: none;
-}
-.stage-steps a::before {
-	content: '';
-	height: 0.5rem;
-	border-radius: 0.25rem;
-	background: var(--jsg-line);
-}
-.stage-steps a[data-on]::before {
-	background: var(--jsg-indigo);
-}
-.stage-steps a[aria-current] {
-	font-weight: 700;
-	color: var(--sl-color-white);
-}
-.stage-d {
-	min-width: 2.75rem;
-	font-weight: 900;
-	text-align: right;
-	color: var(--jsg-hanko);
-}
 .stage-section {
 	display: grid;
 	gap: 1rem;
 	scroll-margin-top: calc(var(--sl-nav-height) + 4rem);
 }
+/* 도장 칸: 서류의 확인란처럼 [할 일 | 도장] 두 칸. 빈 칸을 누르거나 아래 버튼으로 도장을 찍는다 */
 .stage-stamp {
 	display: grid;
-	justify-items: center;
 	gap: 0.75rem;
-	padding: 1.5rem 1rem;
-	border: 2px solid var(--jsg-line);
-	border-radius: 1rem;
+	padding: 1rem;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: var(--c-card-bg);
+}
+.seal-form {
+	display: grid;
+	grid-template-columns: 1fr 7.5rem;
+	margin: 0;
+	border: 2px solid var(--jsg-hanko);
+}
+.seal-cell {
+	display: grid;
+	grid-template-rows: auto 1fr;
+	min-width: 0;
+}
+.seal-cell + .seal-cell {
+	border-inline-start: 2px solid var(--jsg-hanko);
+}
+.seal-cell dt {
+	padding: 0.25rem;
+	border-bottom: 2px solid var(--jsg-hanko);
+	background: color-mix(in srgb, var(--jsg-hanko) 8%, transparent);
+	font-size: var(--sl-text-xs);
+	font-weight: 700;
 	text-align: center;
+	color: var(--jsg-hanko);
+}
+.seal-cell dd {
+	display: grid;
+	place-items: center;
+	min-height: 5.5rem;
+	margin: 0;
+	padding: 0.5rem 0.75rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: center;
+}
+.seal-slot {
+	display: grid;
+	place-items: center;
+	width: 4.5rem;
+	height: 4.5rem;
+	border: 2px dashed var(--sl-color-gray-4);
+	border-radius: 50%;
+	background: none;
+	font: inherit;
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+	cursor: pointer;
+}
+.seal-slot[hidden] {
+	display: none;
+}
+.seal-slot.is-filled {
+	border: 0;
+	cursor: default;
 }
 .stage-stamp > .rally-btn {
 	width: 100%;
@@ -2630,24 +2603,12 @@ body {
 	justify-items: center;
 	gap: 0.5rem;
 }
+.stage-stamp-done[hidden] {
+	display: none;
+}
 .stage-stamp-done p {
 	margin: 0;
 	font-weight: 700;
-}
-/* 모바일 하단 탭(56px) 위에 붙는다 */
-.stage-bottom {
-	position: sticky;
-	bottom: calc(56px + env(safe-area-inset-bottom));
-	z-index: 3;
-	display: grid;
-	padding: 0.75rem 0;
-	border-top: 1px solid var(--jsg-line);
-	background: var(--sl-color-bg);
-}
-@media (min-width: 50rem) {
-	.stage-bottom {
-		bottom: 0;
-	}
 }
 
 .stamp-dialog {
@@ -2737,61 +2698,6 @@ body {
 	}
 }
 
-/* 스탬프북 */
-.book {
-	display: grid;
-	gap: 1rem;
-}
-.book-list {
-	display: grid;
-	gap: 0.75rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-.book-phase {
-	border: 2px solid var(--jsg-line);
-	border-radius: 0.875rem;
-	background: var(--c-card-bg);
-}
-.book-row {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	padding: 0.75rem 0.875rem;
-	list-style: none;
-	cursor: pointer;
-}
-.book-row::-webkit-details-marker {
-	display: none;
-}
-.book-chevron {
-	flex: none;
-	width: 0.5rem;
-	height: 0.5rem;
-	border: solid var(--jsg-muted);
-	border-width: 0 2px 2px 0;
-	transform: rotate(45deg);
-	transition: transform 0.15s;
-}
-.book-details[open] .book-chevron {
-	transform: rotate(-135deg);
-}
-.book-details[open] > .book-row {
-	border-bottom: 1px solid var(--jsg-line);
-}
-.book-phase-head .book-chip {
-	padding: 0 0.5rem;
-	border-radius: 999px;
-	font-size: var(--sl-text-xs);
-	font-weight: 700;
-	color: var(--c-overdue);
-	background: color-mix(in srgb, var(--c-overdue) 12%, transparent);
-}
-.book-phase-head .book-chip[data-kind='soon'] {
-	color: var(--c-soon);
-	background: color-mix(in srgb, var(--c-soon) 12%, transparent);
-}
 .phase-tasks {
 	padding: 0.25rem 0.875rem 0.75rem;
 }
@@ -2813,134 +2719,8 @@ body {
 	gap: 0.5rem;
 	margin-top: 1.25rem;
 }
-.book-phase-main {
-	flex: 1;
-	min-width: 0;
-	display: grid;
-	gap: 0.5rem;
-}
-.book-phase-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0.5rem;
-	margin: 0;
-	font-weight: 700;
-}
-.book-phase-head span {
-	font-size: var(--sl-text-sm);
-	font-weight: 500;
-	color: var(--jsg-muted);
-}
-.book-cells {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
 /* 칸과 도장을 한 줄 가운데에 맞춘다. 칸 안 도장은 기울이지 않는다 (작은 칸에서는 줄이 틀어져 보인다) */
-.book-cell {
-	display: grid;
-	place-items: center;
-	width: 2.5rem;
-	height: 2.5rem;
-	border: 2px dashed var(--jsg-line);
-	border-radius: 50%;
-	box-sizing: border-box;
-}
-.book-cell .stamp,
-.book-goal .stamp,
-.book-phase[data-complete='true'] .book-goal-empty {
-	display: none;
-}
-.book-cell[data-done='true'] {
-	border: 0;
-}
 /* 입국일이 있으면 안 끝낸 칸에 기한 상태 (마감 일정의 지난 기한·이번 주와 같은 기준) */
-.book-cell[data-due='overdue'] {
-	border: 0;
-	background: var(--c-danger-fg);
-}
-.book-cell[data-due='soon'] {
-	border-style: solid;
-	border-color: var(--c-danger-fg);
-}
-.book-head {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0.25rem 1rem;
-}
-.book-head h2 {
-	margin: 0;
-	font-size: var(--sl-text-2xl);
-}
-.book-head h2 span {
-	font-size: var(--sl-text-lg);
-	font-weight: 500;
-	color: var(--jsg-muted);
-}
-.book-legend {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.75rem;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	font-size: var(--sl-text-xs);
-	color: var(--jsg-muted);
-}
-.book-legend li {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-}
-.book-legend .book-cell {
-	display: inline-block;
-	width: 1.25rem;
-	height: 1.25rem;
-}
-.book-legend .book-cell .stamp {
-	--s: 1.25rem;
-}
-.book-cell .stamp {
-	--s: 2.5rem;
-	transform: none;
-}
-.book-cell[data-done='true'] .stamp,
-.book-phase[data-complete='true'] .book-goal .stamp {
-	display: inline-flex;
-}
-.book-goal .stamp {
-	--s: 4.5rem;
-}
-.book-goal-empty {
-	display: grid;
-	place-items: center;
-	width: 4.5rem;
-	height: 4.5rem;
-	border: 2px dashed var(--jsg-line);
-	border-radius: 50%;
-	box-sizing: border-box;
-	font-size: var(--sl-text-xs);
-	line-height: 1.3;
-	text-align: center;
-	color: var(--jsg-muted);
-}
-.book-summary {
-	margin: 0 0 0.75rem;
-	font-size: var(--sl-text-sm);
-	font-weight: 600;
-	color: var(--sl-color-gray-2);
-}
-.book-foot {
-	display: grid;
-	gap: 0.5rem;
-	justify-items: start;
-}
 
 /* ── 시기별 할 일: 지그재그 길 대신 목록 (정적 페이지에서는 한 줄씩 훑고 누르는 쪽이 빠르다) ──
  * 위의 지도 규칙을 덮어쓴다. 말풍선은 오른쪽·위의 "지금 할 일" 카드가 같은 일을 하므로 숨긴다. */
@@ -3035,10 +2815,6 @@ body {
 .rally-bubble {
 	display: none;
 }
-/* 구간 머리띠는 따라오지 않는다 (목록에서는 화면을 너무 많이 가린다) */
-.rally-banner {
-	position: static;
-}
 
 /* ── 시기 탭 (시기별 할 일): 한 번에 한 시기만 보여 화면이 길어지지 않게 ── */
 .rally-main {
@@ -3116,6 +2892,33 @@ body {
 		width: auto;
 	}
 }
+/* 모바일: 5칸을 한 줄에 나눠 담는다(스크롤 없음). 제목은 두 줄로 접고 막대 없이 숫자만 */
+@media (max-width: 49.9375rem) {
+	.rally-tabs {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: 0.25rem;
+		margin-inline: 0;
+		padding: 0.375rem 2px 0.5rem;
+		overflow: visible;
+	}
+	.rally-tab {
+		width: auto;
+		justify-items: center;
+		padding: 0.5rem 0.125rem;
+		border-radius: 0.625rem;
+		text-align: center;
+	}
+	.rally-tab-label {
+		min-height: 0;
+		font-size: var(--sl-text-xs);
+		line-height: 1.25;
+		word-break: keep-all;
+	}
+	.rally-tab-bar {
+		display: none;
+	}
+}
 .rally-guide {
 	padding: 0 0.875rem;
 	border: 2px solid var(--jsg-line);
@@ -3125,9 +2928,33 @@ body {
 .rally-guide > summary {
 	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	min-height: 2.75rem;
 	font-weight: 700;
 	cursor: pointer;
+	list-style: none;
+}
+.rally-guide > summary::-webkit-details-marker {
+	display: none;
+}
+/* 화살표: 자세히 보기(.task-more)와 같은 모양 */
+.rally-guide > summary::after {
+	content: '';
+	width: 0.5rem;
+	height: 0.5rem;
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	transition: transform 0.15s;
+}
+.rally-guide[open] > summary::after {
+	transform: rotate(-135deg);
+}
+@media (prefers-reduced-motion: reduce) {
+	.rally-guide > summary::after,
+	.task-more > summary::after {
+		transition: none;
+	}
 }
 .rally-guide .sl-markdown-content {
 	padding-bottom: 0.75rem;
@@ -3177,28 +3004,14 @@ body {
 	transform: scale(0.98);
 	box-shadow: none;
 }
-/* 기한 알약 → 조용한 글자. 제목이 먼저, 날짜는 그 아래 */
-.rally-urgent-row {
-	flex-direction: column;
-	align-items: flex-start;
-	justify-content: center;
-	gap: 0.125rem;
-	font-weight: 500;
-}
-.rally-urgent-when {
-	padding: 0;
-	background: none;
-	color: var(--c-overdue);
-	font-variant-numeric: tabular-nums;
-}
-/* 시기 배너: 한 줄 제목만 */
-.rally-banner {
-	padding: 0.875rem 1rem;
-	align-items: center;
-}
-.rally-banner-title {
-	font-size: var(--sl-text-base);
-	font-weight: 500;
+/* 시기 제목: 탭 아래 한 줄 */
+.sl-markdown-content .rally-phase-title,
+.rally-phase-title {
+	margin: 0;
+	font-size: var(--sl-text-h1);
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--sl-color-accent);
 }
 .rally-card .due-badge {
 	margin-left: 0;
@@ -3207,9 +3020,6 @@ body {
 	background: none;
 	color: var(--jsg-muted);
 	font-weight: 500;
-}
-.sl-markdown-content .rally-banner-title {
-	margin: 0;
 }
 :root:has(.rally) .content-panel:first-of-type {
 	padding-block: 0.75rem;
@@ -3252,9 +3062,7 @@ body {
 .schedule .schedule-h,
 .schedule .day-head,
 .rally-list > summary,
-.rally-guide > summary,
-.book-phase-head,
-.stage-d {
+.rally-guide > summary {
 	font-weight: 600;
 }
 
@@ -3283,4 +3091,87 @@ body {
 .glossary-hint[hidden],
 .glossary-grid[hidden] {
 	display: none;
+}
+
+/* 눌리는 영역 44px 확보: 모양과 배치는 그대로 두고 보이지 않는 영역만 넓힌다 (문장 속 링크는 제외) */
+.page-eyebrow a,
+.task-page-crumb a {
+	position: relative;
+}
+.page-eyebrow a::after,
+.task-page-crumb a::after {
+	content: '';
+	position: absolute;
+	inset: -0.75rem -0.375rem;
+}
+/* 머리글 제목은 부모가 넘치는 부분을 잘라서 보이지 않는 영역이 안 먹는다: 높이를 직접 키운다 */
+.site-title {
+	min-height: 44px;
+}
+.rally-ics {
+	min-height: 44px;
+}
+
+/* 지금 할 일 카드: 입국일 입력을 카드 안에 두고, 좁은 화면에서는 작게 */
+.rally-card[data-rally-card] {
+	gap: 0.75rem;
+	padding: 1rem;
+}
+.rally-now {
+	display: grid;
+	gap: 0.25rem 0.75rem;
+}
+.rally-now[hidden] {
+	display: none;
+}
+.rally-card[data-rally-card] .arrival {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+.rally-now:not([hidden]) + .arrival {
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--sl-color-hairline);
+}
+.rally-card .arrival-label {
+	margin-bottom: 0.25rem;
+	font-size: var(--sl-text-sm);
+}
+/* 저장 위치 안내는 화면 맨 아래에 있어 카드에서는 줄인다 */
+.rally-card .arrival-hint {
+	display: none;
+}
+.rally-card .arrival-set:not([hidden]) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+.rally-card .arrival-summary {
+	margin: 0;
+}
+.rally-card .arrival-actions {
+	flex: none;
+}
+/* 카드가 목록 위에 쌓이는 화면: 시작하기를 제목 옆으로 보내 한 줄을 줄인다 */
+@media (max-width: 71.9375rem) {
+	.rally-now {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	.rally-now > * {
+		grid-column: 1;
+	}
+	.rally-now > .rally-btn {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: center;
+		padding-inline: 1rem;
+	}
+	.rally-bubble-title {
+		font-size: var(--sl-text-base);
+		font-weight: 600;
+		line-height: 1.4;
+	}
 }

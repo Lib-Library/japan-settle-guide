@@ -1,6 +1,6 @@
 // 스탬프 랠리 지도: 시기(구간)·단계(구분선)·할 일(스테이지)을 묶고, 지금 스테이지와 도장 수를 계산한다.
 // DOM을 쓰지 않는다. 빌드(RallyMap.astro 등)와 브라우저(src/scripts/rally.ts 등)가 같이 쓴다. 검사: scripts/check-rally.mjs
-import { currentPhase, planItem, type Due } from './due.ts';
+import { currentPhase, daysBetween, isPastPreArrival, planItem, type Due } from './due.ts';
 import { nextTask, PHASES, PHASE_STEPS, stepOf, type PhaseId } from './taxonomy.ts';
 
 export interface RallyTask {
@@ -67,9 +67,36 @@ export function activePhase(phases: RallyPhase[], done: Done, arrival: string | 
 	return (open ?? phases[phases.length - 1]).id;
 }
 
-/** 말풍선이 붙는 스테이지: 지금 구간 → 뒤 구간 → 앞 구간 순서로 도장 없는 선택 아닌 첫 할 일. 없으면 랠리 완주 */
+/** 기한이 이 일수 안으로 다가왔거나 이미 지났으면 지도 순서보다 먼저 보여 준다 */
+export const SOON_DAYS = 3;
+
+/**
+ * 입국일이 있을 때, 기한이 임박한(SOON_DAYS 이내 또는 지난) 선택 아닌 일 중 가장 이른 것. 지난 구간의 밀린 일도 포함한다.
+ * 정해진 날짜(exact)와 예상(estimate)만 본다. '권장' 시기(window)는 느슨해서 순서를 바꾸지 않는다.
+ * 입국 전 항목이 입국일 이후까지 안 끝났으면 날짜가 의미 없으므로 뺀다 (isPastPreArrival)
+ */
+function urgentTask(phases: RallyPhase[], done: Done, arrival: string, today: string): RallyTask | undefined {
+	let best: { t: RallyTask; date: string } | undefined;
+	for (const t of phases.flatMap((p) => p.tasks)) {
+		if (t.optional || done.has(t.id)) continue;
+		const it = planItem(t, arrival);
+		if (!it.date || it.kind === 'window' || it.kind === 'none' || isPastPreArrival(it, today)) continue;
+		if (daysBetween(today, it.date) > SOON_DAYS) continue;
+		if (!best || it.date < best.date) best = { t, date: it.date };
+	}
+	return best?.t;
+}
+
+/**
+ * 말풍선이 붙는 스테이지. 입국일이 있고 기한이 임박한 일이 있으면 그 일(urgentTask),
+ * 아니면 지금 구간 → 뒤 구간 → 앞 구간 순서로 도장 없는 선택 아닌 첫 할 일. 없으면 랠리 완주
+ */
 export function currentTask(phases: RallyPhase[], done: Done, arrival: string | null, today: string): RallyTask | undefined {
 	const here = phases.findIndex((p) => p.id === activePhase(phases, done, arrival, today));
+	if (arrival) {
+		const urgent = urgentTask(phases, done, arrival, today);
+		if (urgent) return urgent;
+	}
 	const left = (p: RallyPhase) => p.tasks.find((t) => !t.optional && !done.has(t.id));
 	for (const p of [...phases.slice(here), ...phases.slice(0, here)]) {
 		const t = left(p);

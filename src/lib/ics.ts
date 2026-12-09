@@ -58,12 +58,7 @@ export function buildIcs(events: IcsEvent[], now: Date): string {
  * 새로 만들지는 캘린더 앱마다 다르다.
  */
 export function taskEvent(task: { id: string; title: string }, item: PlanItem, origin: string): IcsEvent {
-	const note =
-		item.kind === 'estimate'
-			? '예상 날짜입니다 (입국일로 어림). '
-			: item.kind === 'window'
-				? '이 사이트가 권하는 시기입니다 (법정 기한 아님). '
-				: '';
+	const note = item.kind === 'estimate' ? '예상 날짜입니다 (입국일로 어림). ' : '';
 	const url = `${origin}/tasks/${task.id}/`;
 	return {
 		uid: `${task.id}@japan-settle-guide`,

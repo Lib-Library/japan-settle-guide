@@ -44,21 +44,12 @@ const { id, showCta = true } = Astro.props;
 		<p class="arrival-error" data-arrival-error role="alert" hidden>입국일을 2026.12.01처럼 넣거나 달력에서 골라 주세요.</p>
 		<p class="arrival-hint" id={`${id}-hint`}>예: 2026.12.01 · 입력한 날짜는 이 브라우저에만 저장돼요.</p>
 		<button type="button" class="arrival-link" data-arrival-clear hidden>입국일 지우기</button>
-		<div class="arrival-confirm" role="group" aria-labelledby={`${id}-confirm`} data-arrival-confirm hidden>
-			<p class="arrival-confirm-title" id={`${id}-confirm`}>입국일을 지울까요?</p>
-			<div class="arrival-actions">
-				<button type="button" class="reset-btn" data-arrival-clear-only>입국일만 지우기</button>
-				<button type="button" class="reset-btn is-danger" data-arrival-clear-all>체크 기록도 모두 지우기</button>
-				<button type="button" class="arrival-link" data-arrival-clear-cancel>취소</button>
-			</div>
-			<p class="arrival-hint">체크 기록은 지우면 되돌릴 수 없어요.</p>
-		</div>
 		<p class="arrival-done" data-arrival-done role="status"></p>
 	</form>
 	<div class="arrival-set" data-arrival-set hidden>
 		<p class="arrival-summary" data-arrival-summary tabindex="-1"></p>
 		<div class="arrival-actions">
-			{showCta && <a class="arrival-cta" href="/my/">마감 일정 보기 →</a>}
+			{showCta && <a class="arrival-cta" href="/">시기별 할 일 보기 →</a>}
 			<button type="button" class="arrival-link" data-arrival-edit>바꾸기</button>
 		</div>
 	</div>

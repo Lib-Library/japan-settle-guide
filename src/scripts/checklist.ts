@@ -72,7 +72,7 @@ export function markDone(id: string, on: boolean) {
 	render();
 }
 
-/** 체크 표시·준비물 체크를 모두 지운다 (진행 상황 초기화, 입국일과 함께 지우기) */
+/** 체크 표시·준비물 체크를 모두 지운다 (진행 상황 초기화) */
 export function resetProgress() {
 	progress = {};
 	save(progress);
@@ -95,10 +95,22 @@ export function initChecklist() {
 	});
 
 	document.addEventListener('click', (e) => {
-		const btn = (e.target as HTMLElement).closest('[data-progress-reset]');
-		if (!btn) return;
-		if (!confirm('모든 체크 표시를 지울까요? 되돌릴 수 없습니다.')) return;
-		resetProgress();
+		const target = e.target as HTMLElement;
+		const dialog = document.querySelector<HTMLDialogElement>('[data-reset-confirm]');
+		if (target.closest('[data-progress-reset]')) {
+			dialog?.showModal();
+		} else if (!dialog?.open) {
+			return;
+		} else if (target.closest('[data-reset-yes]')) {
+			resetProgress();
+			dialog.close();
+		} else if (target.closest('[data-reset-cancel]')) {
+			dialog.close();
+		} else if (target === dialog) {
+			// 창 바깥(배경)을 누르면 닫는다. 창 자신의 여백 클릭은 좌표로 구분
+			const r = dialog.getBoundingClientRect();
+			if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+		}
 	});
 
 	// 다른 탭에서 체크한 내용도 반영

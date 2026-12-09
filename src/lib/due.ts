@@ -23,6 +23,9 @@ export interface PlanItem {
 	preArrival?: true;
 }
 
+/** 화면에 날짜로 보여 줄 항목: 정해진 날짜(exact)나 예상(estimate)만. 권장 시기(window)는 근거 없는 값이라 보여 주지 않는다 */
+export const isShown = (it: PlanItem): it is PlanItem & { date: string } => it.date !== null && (it.kind === 'exact' || it.kind === 'estimate');
+
 export interface Schedule {
 	overdue: PlanItem[];
 	/** 입국일이 지났는데 안 끝낸 입국 전 항목 */

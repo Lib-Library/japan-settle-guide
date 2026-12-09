@@ -1,7 +1,7 @@
-// 할 일의 "내 마감일" 상자([data-my-due])를 채운다. 할 일 페이지와 사이드 패널(drawer.ts)이 함께 쓴다.
+// 할 일의 "내 마감일" 상자([data-my-due])를 채운다. 할 일 페이지가 쓴다.
 import { daysBetween, dLabel, formatKo, planItem, todayYmd, type Due, type PlanItem } from '../lib/due';
 import { taskEvent } from '../lib/ics';
-import { editArrival, getArrival, onArrivalChange } from './arrival';
+import { getArrival, onArrivalChange } from './arrival';
 import { BADGE, downloadIcs } from './calendar';
 
 export function initMyDue(box: HTMLElement) {
@@ -31,23 +31,11 @@ export function initMyDue(box: HTMLElement) {
 		const badge = box.querySelector<HTMLElement>('[data-my-due-badge]')!;
 		badge.hidden = !BADGE[current.kind];
 		badge.textContent = BADGE[current.kind] ?? '';
-		const basis =
-			current.kind === 'estimate'
-				? `입국일로 어림한 날짜예요. 실제 기준: ${deadline}`
-				: current.kind === 'window'
-					? `이 사이트가 권하는 시기예요 (법정 기한 아님). 기준: ${deadline}`
-					: `기준: ${deadline}`;
-		box.querySelector('[data-my-due-basis]')!.textContent = basis;
+		box.querySelector('[data-my-due-basis]')!.textContent = `${current.kind === 'estimate' ? '입국일로 어림한 날짜 · ' : ''}기준: ${deadline}`;
 	}
 
 	render();
 	onArrivalChange(render);
-	// 결과 대신 입력칸을 다시 보여 준다. 저장하면 onArrivalChange로 결과 화면으로 돌아온다.
-	box.querySelector('[data-my-due-edit]')?.addEventListener('click', () => {
-		box.querySelector<HTMLElement>('[data-my-due-result]')!.hidden = true;
-		box.querySelector<HTMLElement>('[data-my-due-empty]')!.hidden = false;
-		editArrival(box.querySelector<HTMLElement>('[data-arrival]')!);
-	});
 	box.querySelector('[data-ics-one]')?.addEventListener('click', () => {
 		if (!current) return;
 		downloadIcs([taskEvent({ id: box.dataset.id!, title: box.dataset.title! }, current, location.origin)], `${box.dataset.id}.ics`);

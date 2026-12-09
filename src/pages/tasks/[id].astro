@@ -62,21 +62,6 @@ const rallyJson = toJson(rallyTasks);
 	}}
 >
 	<div class="task-page not-content">
-		<nav class="stage-nav" aria-label="할 일 진행">
-			<a class="stage-close" href={`/#t-${task.id}`} aria-label="시기별 할 일로 돌아가기">
-				<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-					<path d="M18 6 6 18M6 6l12 12"></path>
-				</svg>
-			</a>
-			<ol class="stage-steps">
-				<li><a href="#stage-learn" data-stage-link>이해</a></li>
-				{data.bring.length > 0 && <li><a href="#stage-bring" data-stage-link>준비물</a></li>}
-				<li><a href="#stage-where" data-stage-link>하는 곳</a></li>
-				<li><a href="#stage-stamp" data-stage-link>도장</a></li>
-			</ol>
-			<span class="stage-d" data-stage-d></span>
-		</nav>
-
 		<p class="task-page-crumb">{pos.phase.label} · {pos.index ? `${pos.index}번째 할 일` : '선택 항목'} · <a href={`/#t-${task.id}`}>시기별 할 일에서 보기</a></p>
 		<div class="task-page-head">
 			<TopicIcon topic={data.topic} />
@@ -96,7 +81,7 @@ const rallyJson = toJson(rallyTasks);
 			<aside class="task-side" aria-label="마감일">
 				<MyDue task={task} />
 				<p class="task-next-done" data-next-done role="status" hidden>
-					<span data-next-done-text>완료했어요.</span> 다음 할 일: <a data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/my/'}>{upNext?.title ?? '마감 일정 보기'}</a>
+					<span data-next-done-text>완료했어요.</span> 다음 할 일: <a data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/'}>{upNext?.title ?? '시기별 할 일 보기'}</a>
 				</p>
 			</aside>
 
@@ -169,30 +154,37 @@ const rallyJson = toJson(rallyTasks);
 					<h2 id="stage-stamp-title" class="sr-only">도장</h2>
 					<Sources sources={data.sources} heading={`공식 출처 ${data.sources.length}개`} />
 					<div class="stage-stamp">
+						<dl class="seal-form">
+							<div class="seal-cell">
+								<dt>할 일</dt>
+								<dd>{data.title}</dd>
+							</div>
+							<div class="seal-cell seal-cell-mark">
+								<dt>도장</dt>
+								<dd>
+									<button type="button" class="seal-slot" data-stamp-btn aria-label="완료하고 도장 받기">여기에 찍기</button>
+									<span class="seal-slot is-filled" data-stamp-done hidden><StampMark size="md" label="도장 받음" /></span>
+								</dd>
+							</div>
+						</dl>
 						<button type="button" class="rally-btn" data-stamp-btn>완료하고 도장 받기</button>
 						<div class="stage-stamp-done" data-stamp-done hidden>
-							<StampMark size="md" label="도장 받음" />
 							<p>도장을 받았어요.</p>
 							<button type="button" class="rally-btn-ghost" data-stamp-undo>도장 취소</button>
 						</div>
 					</div>
 					<section class="task-page-card task-next" aria-labelledby="next-title">
 						<h2 id="next-title">다음 할 일</h2>
-						<a class="task-next-link" data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/my/'}>
+						<a class="task-next-link" data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/'}>
 							<span class="task-next-phase" data-next-phase>{upNext?.phaseLabel ?? '모든 할 일을 마쳤어요'}</span>
-							<span class="task-next-title" data-next-title>{upNext?.title ?? '마감 일정 보기'}</span>
+							<span class="task-next-title" data-next-title>{upNext?.title ?? '시기별 할 일 보기'}</span>
 						</a>
 					</section>
 					<p class="task-page-links">
 						<a href={`/#t-${task.id}`}>{phase.label} 시기별 할 일에서 보기</a>
-						<a href="/my/">마감 일정 보기</a>
 					</p>
 				</section>
 
-				<div class="stage-bottom" data-stage-bottom hidden>
-					<a class="rally-btn" href="#stage-learn" data-stage-next>다음</a>
-					<button type="button" class="rally-btn" data-stamp-btn data-stage-final hidden>완료하고 도장 받기</button>
-				</div>
 			</div>
 		</div>
 		<StampDialog />
