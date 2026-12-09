@@ -9,7 +9,6 @@ import Sources from '../../components/Sources.astro';
 import VerifyText from '../../components/VerifyText.astro';
 import ProgressBar from '../../components/ProgressBar.astro';
 import StampMark from '../../components/StampMark.astro';
-import StampDialog from '../../components/StampDialog.astro';
 import { getRallyTasks, toJson } from '../../lib/rally-tasks';
 import { nextTask, PHASES, phaseOf, topicOf } from '../../lib/taxonomy';
 
@@ -79,10 +78,34 @@ const rallyJson = toJson(rallyTasks);
 		<div class="task-layout">
 			<aside class="task-side" aria-label="도장과 마감일">
 				<MyDue task={task} />
-				<div class="stamp-status" data-stamp-status role="status">
-					<span class="stamp-status-state" data-stamp-state>도장 전</span>
-					<a class="arrival-link" data-stamp-todo href="#stage-stamp">도장 찍으러 가기</a>
-					<button type="button" class="arrival-link" data-stamp-undo data-stamp-done hidden>도장 취소</button>
+				<div class="stamp-panel" data-stamp-status role="status">
+					<div class="stamp-panel-todo" data-stamp-todo>
+						<button type="button" class="stamp-slot" data-stamp-btn aria-label="완료하고 도장 받기">여기에<br />도장 찍기</button>
+						<p class="stamp-panel-text">
+							<strong>끝냈나요?</strong>
+						</p>
+					</div>
+					<div class="stamp-panel-done" data-stamp-done data-stamp-result hidden>
+						<span class="stamp-result-mark"><StampMark size="lg" sub="" date="" label="도장" tilt={-10} /></span>
+						<div class="stamp-panel-body">
+							<h3 class="stamp-result-title" tabindex="-1" data-sd-title>도장을 받았어요</h3>
+							<p class="stamp-result-note" data-sd-note hidden></p>
+							<dl class="stamp-stats">
+								<div>
+									<dt data-sd-phase-label>이번 시기</dt>
+									<dd data-sd-phase></dd>
+									<span class="stamp-bar" aria-hidden="true"><span data-sd-phase-fill></span></span>
+								</div>
+								<div>
+									<dt>전체</dt>
+									<dd data-sd-all></dd>
+									<span class="stamp-bar" aria-hidden="true"><span data-sd-all-fill></span></span>
+								</div>
+							</dl>
+							<a class="rally-btn" data-sd-continue href="/">이어서 하기</a>
+							<button type="button" class="arrival-link" data-stamp-undo>도장 되돌리기</button>
+						</div>
+					</div>
 				</div>
 			</aside>
 
@@ -152,27 +175,8 @@ const rallyJson = toJson(rallyTasks);
 				</section>
 
 				<section class="stage-section" id="stage-stamp" aria-labelledby="stage-stamp-title">
-					<h2 id="stage-stamp-title" class="sr-only">도장</h2>
+					<h2 id="stage-stamp-title" class="sr-only">출처와 이어지는 할 일</h2>
 					<Sources sources={data.sources} heading={`공식 출처 ${data.sources.length}개`} />
-					<div class="stage-stamp">
-						<dl class="seal-form">
-							<div class="seal-cell">
-								<dt>할 일</dt>
-								<dd>{data.title}</dd>
-							</div>
-							<div class="seal-cell seal-cell-mark">
-								<dt>도장</dt>
-								<dd>
-									<button type="button" class="seal-slot" data-stamp-btn aria-label="완료하고 도장 받기">여기에 찍기</button>
-									<span class="seal-slot is-filled" data-stamp-done hidden><StampMark size="md" label="도장 받음" /></span>
-								</dd>
-							</div>
-						</dl>
-						<button type="button" class="rally-btn" data-stamp-btn>완료하고 도장 받기</button>
-						<div class="stage-stamp-done" data-stamp-done hidden>
-							<p>도장을 받았어요.</p>
-						</div>
-					</div>
 					<nav class="task-pager" aria-label="이전·다음 할 일">
 						{
 							prev && (
@@ -200,7 +204,6 @@ const rallyJson = toJson(rallyTasks);
 
 			</div>
 		</div>
-		<StampDialog />
 	</div>
 </StarlightPage>
 

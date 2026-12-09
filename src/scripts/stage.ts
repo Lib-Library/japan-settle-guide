@@ -1,4 +1,4 @@
-// 할 일 페이지: 도장 받기·취소, 도장 획득 대화상자.
+// 할 일 페이지: 도장 받기·취소. 도장을 받으면 도장 칸 자리에 큰 도장·진행 현황·이어서 할 일을 보여 준다 (팝업 없음).
 import { daysBetween, planItem, todayYmd, toDots } from '../lib/due';
 import { buildRally, nextInMap, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
@@ -17,83 +17,62 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		return arrival ? planItem({ id, phase: me.phase, due: me.due }, arrival) : null;
 	};
 
+	const result = document.querySelector<HTMLElement>('[data-stamp-result]')!;
+	const $ = <T extends HTMLElement = HTMLElement>(s: string) => result.querySelector<T>(s)!;
+
+	let fresh = false; // 방금 이 화면에서 도장을 찍었는지 (그때만 눌리는 효과와 구간 완주 문구)
+
+	function fill() {
+		const done = doneSet();
+		const counts = stampCounts(phases, done);
+		const complete = fresh && phaseComplete(phase, done);
+		$('[data-stamp-sub]').textContent = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
+		$('[data-stamp-date]').textContent = toDots(todayYmd());
+		$('[data-sd-title]').textContent = complete ? `${phase.label}을 모두 마쳤어요` : `${me.short} 도장을 받았어요`;
+		const item = dueItem();
+		const left = item?.date && item.kind !== 'window' ? daysBetween(todayYmd(), item.date) : 0;
+		$('[data-sd-note]').hidden = left <= 0;
+		$('[data-sd-note]').textContent = left > 0 ? `기한 ${left}일을 남기고 끝냈어요.` : '';
+		const mine = counts.byPhase[phase.id];
+		const show = (key: string, d: number, t: number) => {
+			$(`[data-sd-${key}]`).textContent = `${d} / ${t}`;
+			$(`[data-sd-${key}-fill]`).style.width = `${t ? Math.round((d / t) * 100) : 0}%`;
+		};
+		$('[data-sd-phase-label]').textContent = phase.label;
+		show('phase', mine.done, mine.total);
+		show('all', counts.done, counts.total);
+		// 이어서 할 일이 없으면 버튼은 시기별 할 일 목록으로
+		const nx = nextInMap(phases, id, done);
+		const go = $<HTMLAnchorElement>('[data-sd-continue]');
+		go.href = nx ? `/tasks/${nx.id}/` : '/';
+		go.textContent = nx ? '이어서 하기' : '시기별 할 일 보기';
+		go.title = nx ? nx.title : '';
+	}
+
 	function paint() {
 		const done = doneSet().has(id);
 		document.querySelectorAll<HTMLElement>('[data-stamp-btn]').forEach((b) => (b.hidden = done));
 		document.querySelectorAll<HTMLElement>('[data-stamp-done]').forEach((b) => (b.hidden = !done));
-		// 위쪽 상태 줄: 도장 전엔 아래 도장 칸으로 가는 링크, 도장 후엔 취소 (취소는 위쪽 한 곳에만 둔다)
+		// 위쪽 상태 줄: 도장 전엔 아래 도장 칸으로 가는 링크, 도장 후엔 취소
 		document.querySelectorAll<HTMLElement>('[data-stamp-todo]').forEach((b) => (b.hidden = done));
 		document.querySelector('[data-stamp-status]')?.classList.toggle('is-done', done);
-		const state = document.querySelector('[data-stamp-state]');
-		if (state) state.textContent = done ? '도장 받음' : '도장 전';
-	}
-
-	const dialog = document.querySelector<HTMLDialogElement>('[data-stamp-dialog]')!;
-	const $ = <T extends HTMLElement = HTMLElement>(s: string) => dialog.querySelector<T>(s)!;
-
-	let wasComplete = false; // 이 도장을 찍기 전에 구간이 이미 완주였는지
-
-	function openDialog() {
-		const done = doneSet();
-		const counts = stampCounts(phases, done);
-		const today = todayYmd();
-		// 이 도장으로 구간이 끝났으면 큰 도장을 구간 도장으로 바꿔 보여 준다
-		const complete = !wasComplete && phaseComplete(phase, done);
-		$('[data-stamp-sub]').textContent = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
-		$('[data-stamp-date]').textContent = toDots(today);
-		$('[data-sd-title]').textContent = complete ? `${phase.label}을 모두 마쳤어요` : `${me.short} 도장을 찍었어요`;
-		const item = dueItem();
-		const left = item?.date && item.kind !== 'window' ? daysBetween(today, item.date) : 0;
-		$('[data-sd-note]').hidden = left <= 0;
-		$('[data-sd-note]').textContent = left > 0 ? `기한 ${left}일을 남기고 끝냈어요.` : '';
-		$('[data-sd-phase-label]').textContent = phase.label;
-		$('[data-sd-phase]').textContent = `${counts.byPhase[phase.id].done} / ${counts.byPhase[phase.id].total}`;
-		$('[data-sd-all]').textContent = `${counts.done} / ${counts.total}`;
-		const nx = nextInMap(phases, id, done);
-		$('[data-sd-next]').hidden = !nx;
-		if (nx) {
-			$('[data-sd-next-title]').textContent = nx.title;
-			$<HTMLAnchorElement>('[data-sd-next]').href = `/tasks/${nx.id}/`;
-		}
-		// 이어서 할 일이 없으면 아래 "시기별 할 일 보기"만 남긴다
-		$<HTMLAnchorElement>('[data-sd-continue]').hidden = !nx;
-		if (nx) $<HTMLAnchorElement>('[data-sd-continue]').href = `/tasks/${nx.id}/`;
-		dialog.showModal();
-		$('[data-sd-title]').focus();
+		result.classList.toggle('is-fresh', done && fresh);
+		if (done) fill();
 	}
 
 	document.addEventListener('click', (e) => {
 		const target = e.target as HTMLElement;
 		if (target.closest('[data-stamp-btn]')) {
-			wasComplete = phaseComplete(phase, doneSet());
+			fresh = true;
 			markDone(id, true);
-			openDialog();
+			// 누른 버튼이 사라지므로 결과 제목으로 초점을 옮긴다 (화면 읽기 프로그램에도 알려진다)
+			$('[data-sd-title]').focus();
 		} else if (target.closest('[data-stamp-undo]')) {
+			fresh = false;
 			markDone(id, false);
-			if (dialog.open) dialog.close();
+			document.querySelector<HTMLElement>('[data-stamp-btn]:not([hidden])')?.focus();
 		}
 	});
-	// "완료로 표시" 체크박스로 끝내도 같은 도장 화면을 연다. checklist.ts가 저장하기 전에(캡처 단계) 완주 여부를 기억하고,
-	// 저장이 끝난 다음 틱에 연다
-	document.addEventListener(
-		'change',
-		(e) => {
-			const input = e.target as HTMLInputElement;
-			if (!input.matches?.('.task-check') || input.dataset.taskId !== id || !input.checked) return;
-			wasComplete = phaseComplete(phase, doneSet());
-			setTimeout(openDialog, 0);
-		},
-		true,
-	);
-	$('[data-sd-close]').addEventListener('click', () => dialog.close());
-	// 바깥(배경)을 누르면 닫는다. dialog 자신의 여백 클릭도 target이 dialog라 좌표로 구분
-	dialog.addEventListener('click', (e) => {
-		if (e.target !== dialog) return;
-		const r = dialog.getBoundingClientRect();
-		if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-	});
-	// 닫히면 도장 받기 버튼이 숨겨졌으므로 "도장 취소"로 초점을 돌린다
-	dialog.addEventListener('close', () => document.querySelector<HTMLElement>('[data-stamp-undo]:not([hidden])')?.focus());
 
 	paint();
 	document.addEventListener(PROGRESS_EVENT, paint);
