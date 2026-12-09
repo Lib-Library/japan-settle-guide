@@ -1,5 +1,6 @@
 // 입국일을 localStorage에 저장/복원하고 입국일 입력칸([data-arrival])을 그린다.
 // 저장 형식: 'YYYY-MM-DD' 하나. 체크 진행 상황(jsg:progress:v1)과는 따로 둔다.
+import { ARRIVAL_ENABLED } from '../lib/features.ts';
 import { arrivalSummary, formatKo, parseLooseYmd, parseYmd, todayYmd, toDots } from '../lib/due.ts';
 
 const STORAGE_KEY = 'jsg:arrival:v1';
@@ -8,6 +9,7 @@ const EVENT = 'jsg:arrival';
 let memory: string | null = null;
 
 export function getArrival(): string | null {
+	if (!ARRIVAL_ENABLED) return null;
 	try {
 		const v = localStorage.getItem(STORAGE_KEY);
 		if (v !== null) return parseYmd(v);

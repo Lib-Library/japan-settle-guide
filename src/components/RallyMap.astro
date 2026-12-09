@@ -9,6 +9,7 @@ import VerifyText from './VerifyText.astro';
 import { buildRally } from '../lib/rally';
 import { getRallyTasks, toJson } from '../lib/rally-tasks';
 import { formatDate, isStale } from '../lib/taxonomy';
+import { ARRIVAL_ENABLED } from '../lib/features';
 
 const tasks = await getRallyTasks();
 const { lastVerified } = Astro.locals.starlightRoute.entry.data;
@@ -21,7 +22,7 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 	<section class="rally-intro" data-rally-intro hidden aria-labelledby="rally-intro-title">
 		<h2 id="rally-intro-title">입국 전부터 귀국까지, 할 일을 하나씩</h2>
 		<p>일본 회사에 입사해 처음 일본에 오는 분이 할 일 {tasks.length}개를 순서대로 안내해요. 끝낸 일에는 도장을 찍어요.</p>
-		<p>아래 카드에 입국일을 넣으면 기한이 있는 일의 남은 날짜도 알려 드려요. 입국일을 몰라도 바로 시작할 수 있어요.</p>
+		{ARRIVAL_ENABLED && <p>아래 카드에 입국일을 넣으면 기한이 있는 일의 남은 날짜도 알려 드려요. 입국일을 몰라도 바로 시작할 수 있어요.</p>}
 		<ul class="rally-trust">
 			<li>제도·기한은 공식 출처 링크와 함께</li>
 			<li>확인하지 못한 내용은 [확인 필요]로 표시</li>
@@ -37,7 +38,7 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 			<span class="rally-count-total">/ {tasks.filter((t) => !t.optional).length}</span>
 		</span>
 		<span class="rally-top-actions">
-			<button type="button" class="rally-ics" data-rally-ics hidden>캘린더에 넣기</button>
+			{ARRIVAL_ENABLED && <button type="button" class="rally-ics" data-rally-ics hidden>캘린더에 넣기</button>}
 		</span>
 	</div>
 	<div class="rally-body">
@@ -155,7 +156,7 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 						시작하기
 					</a>
 				</div>
-				<ArrivalInput id="arrival-home" showCta={false} />
+				{ARRIVAL_ENABLED && <ArrivalInput id="arrival-home" showCta={false} />}
 			</section>
 		</aside>
 	</div>
@@ -168,13 +169,13 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 		<button type="button" class="reset-btn" data-progress-reset>진행 상황 초기화</button>
 		<dialog class="confirm-dialog" aria-labelledby="reset-confirm-title" data-reset-confirm>
 			<h2 class="confirm-title" id="reset-confirm-title">도장 기록을 모두 지울까요?</h2>
-			<p class="confirm-text">체크한 할 일이 모두 지워지고 되돌릴 수 없어요. 입국일은 그대로 남아요.</p>
+			<p class="confirm-text">체크한 할 일이 모두 지워지고 되돌릴 수 없어요.{ARRIVAL_ENABLED && ' 입국일은 그대로 남아요.'}</p>
 			<div class="confirm-actions">
 				<button type="button" class="reset-btn" data-reset-cancel autofocus>취소</button>
 				<button type="button" class="reset-btn is-danger" data-reset-yes>지우기</button>
 			</div>
 		</dialog>
-		<p class="task-hint">입국일과 도장은 서버로 전송되지 않고 지금 쓰는 브라우저에만 저장됩니다.</p>
+		<p class="task-hint">{ARRIVAL_ENABLED ? '입국일과 도장은' : '도장은'} 서버로 전송되지 않고 지금 쓰는 브라우저에만 저장됩니다.</p>
 		{lastVerified && (
 			<p class:list={['page-verified', { 'is-stale': isStale(lastVerified) }]}>
 				마지막 확인일: <time datetime={lastVerified.toISOString().slice(0, 10)}>{formatDate(lastVerified)}</time>

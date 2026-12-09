@@ -3,6 +3,7 @@
 // 날짜를 만들 수 없는 항목(귀국 시기 등)은 그리지 않는다. 완료는 아래 도장 버튼이 맡는다.
 import type { CollectionEntry } from 'astro:content';
 import ArrivalInput from './ArrivalInput.astro';
+import { ARRIVAL_ENABLED } from '../lib/features';
 
 interface Props {
 	task: CollectionEntry<'tasks'>;
@@ -10,7 +11,7 @@ interface Props {
 const { task } = Astro.props;
 const { phase, due, deadline, title } = task.data;
 // 정해진 기한이 있는 일만 띠를 그린다 (근거 없는 권장 날짜는 보여 주지 않는다)
-const datable = Boolean(due) && due!.kind !== 'none';
+const datable = ARRIVAL_ENABLED && Boolean(due) && due!.kind !== 'none';
 ---
 
 {
