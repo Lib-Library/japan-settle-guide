@@ -64,7 +64,7 @@ const rallyJson = toJson(rallyTasks);
 		<div class="task-page-head">
 			<TopicIcon topic={data.topic} />
 			<div>
-				<p class="task-page-topic">{topicOf(data.topic)?.label}{data.optional && <span class="task-tag">선택</span>}</p>
+				<p class="task-page-topic">{topicOf(data.topic)?.label}</p>
 				{
 					data.term && (
 						<p class="task-page-term">
@@ -82,8 +82,8 @@ const rallyJson = toJson(rallyTasks);
 					<div class="stamp-panel-todo" data-stamp-todo>
 						<button type="button" class="stamp-slot" data-stamp-btn aria-label="완료하고 도장 찍기">여기에<br />도장 찍기</button>
 						<p class="stamp-panel-text">
-							<strong>완료했나요?</strong>
-							<span>완료한 일에는 도장을 찍어주세요.</span>
+							<strong>완료했나요?{data.optional && <span class="task-tag">선택</span>}</strong>
+							<span>{data.optional ? '해당되는 사람만 하면 돼요. 완료한 일 개수에는 들어가지 않아요.' : '완료한 일에는 도장을 찍어 주세요.'}</span>
 						</p>
 					</div>
 					<div class="stamp-panel-done" data-stamp-done data-stamp-result hidden>
