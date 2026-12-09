@@ -1,31 +1,11 @@
-// 시기별 할 일(RallyMap.astro)을 체크·입국일 상태로 칠한다: 시기 탭(주소 #시기id·#t-할일id 와 연동), 도장, 지금 할 일 카드, 지남 표시, 구간 도장, 도장 수, 첫 방문 안내.
+// 시기별 할 일(RallyMap.astro)을 체크·입국일 상태로 칠한다: 시기 탭(주소 #시기id·#t-할일id 와 연동), 도장, 지금 할 일 카드, 지남 표시, 구간 도장, 도장 수.
 import { daysBetween, dLabel, isPastPreArrival, isShown, planItem, todayYmd, toDots } from '../lib/due';
 import { activePhase, buildRally, currentTask, lateLabel, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
 import { BADGE, downloadScheduleIcs } from './calendar';
 import { getProgress, PROGRESS_EVENT } from './checklist';
 
-const INTRO_KEY = 'jsg:intro-dismissed:v1';
-let introClosed = false; // 저장소를 못 쓸 때 이번 방문 동안만
-
-function introDismissed() {
-	try {
-		return introClosed || localStorage.getItem(INTRO_KEY) === '1';
-	} catch {
-		return introClosed;
-	}
-}
-
-function dismissIntro() {
-	introClosed = true;
-	try {
-		localStorage.setItem(INTRO_KEY, '1');
-	} catch {
-		/* 이번 방문 동안만 닫힌다 */
-	}
-}
-
-const STATE_TEXT = { done: '도장 받음', now: '지금 할 일', todo: '남음' } as const;
+const STATE_TEXT = { done: '도장 찍음', now: '지금 할 일', todo: '남음' } as const;
 
 /** 지금 할 일 카드의 [data-b-*] 칸을 할 일로 채운다 */
 function fillTask(el: Element, t: RallyTask, arrival: string | null, today: string) {
@@ -48,7 +28,6 @@ export function initRally() {
 	const tasks = JSON.parse(root.querySelector('[data-rally-data]')?.textContent ?? '[]') as RallyTask[];
 	const phases = buildRally(tasks);
 	const byId = new Map(tasks.map((t) => [t.id, t]));
-	const intro = root.querySelector<HTMLElement>('[data-rally-intro]');
 	let scrolled = false;
 
 	// 시기 탭: 고른 시기의 패널만 보인다. 주소에 #시기id 를 남겨 뒤로 가기·공유·돌아오기가 같은 탭을 연다
@@ -157,23 +136,13 @@ export function initRally() {
 			nowCard.hidden = !now;
 			if (now) fillTask(nowCard, now, arrival, today);
 		}
-		// 첫 방문(입국일·도장 없음)에만 안내. /?intro면 기록이 있어도 보이되, 닫았으면 숨긴다
-		if (intro) {
-			const forced = new URLSearchParams(location.search).has('intro');
-			intro.hidden = introDismissed() || (!forced && (Boolean(arrival) || done.size > 0));
-		}
-
-		// 처음 그릴 때 한 번: 할 일 페이지에서 #t-… 로 돌아왔으면 그 줄을 화면 가운데로 (안내가 보이면 안내부터 읽게 둔다)
-		if (!scrolled && (!intro || intro.hidden) && location.hash.startsWith('#t-')) {
+		// 처음 그릴 때 한 번: 할 일 페이지에서 #t-… 로 돌아왔으면 그 줄을 화면 가운데로
+		if (!scrolled && location.hash.startsWith('#t-')) {
 			scrolled = true;
 			document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center', inline: 'nearest' });
 		}
 	}
 
-	root.querySelector('[data-rally-intro-close]')?.addEventListener('click', () => {
-		dismissIntro();
-		render();
-	});
 	root.querySelector('[data-rally-ics]')?.addEventListener('click', () => {
 		const arrival = getArrival();
 		if (arrival) downloadScheduleIcs(tasks, arrival, getProgress(), todayYmd());

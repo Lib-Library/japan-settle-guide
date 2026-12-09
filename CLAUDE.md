@@ -29,7 +29,7 @@
 - `src/lib/due.ts`·`src/lib/ics.ts` — 입국일 마감일 계산·캘린더 파일 (검사: `scripts/check-due.mjs`). tasks의 `due` 필드는 `deadline` 문장의 숫자만 쓴다. `due`가 없는 일의 "권장 시기" 날짜(시기 끝날, `planItem`의 kind `window`)는 계산만 하고 화면·캘린더에는 보이지 않는다 (`isShown`, 시기 판단에만 사용)
 - MVP 기간에는 입국일·D-day·캘린더 UI를 `src/lib/features.ts`의 `ARRIVAL_ENABLED = false`로 꺼 두었다 (코드는 그대로, true로 바꾸면 다시 켜진다). 아래 입국일·마감일 설명은 켰을 때의 동작이다
 - `src/scripts/arrival.ts` — 입국일을 localStorage(`jsg:arrival:v1`)에 저장
-- `src/scripts/rally.ts`(경로 갱신)(홈: 시기 탭·D-day·캘린더. 입국일 입력은 "지금 할 일" 카드 안의 ArrivalInput) — 도장 화면 스크립트. 첫 방문 안내를 닫았는지는 `jsg:intro-dismissed:v1`에 저장. 계산 검사: `scripts/check-rally.mjs`
+- `src/scripts/rally.ts`(경로 갱신)(홈: 시기 탭·D-day·캘린더. 입국일 입력은 "지금 할 일" 카드 안의 ArrivalInput) — 도장 화면 스크립트. 계산 검사: `scripts/check-rally.mjs`
 - 방문 통계·카드뉴스 링크 규칙: `docs/analytics.md` (토큰은 환경 변수 `PUBLIC_CF_BEACON_TOKEN`)
 
 ## 반드시 지킬 규칙

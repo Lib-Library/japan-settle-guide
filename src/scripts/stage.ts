@@ -28,7 +28,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const complete = fresh && phaseComplete(phase, done);
 		$('[data-stamp-sub]').textContent = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
 		$('[data-stamp-date]').textContent = toDots(todayYmd());
-		$('[data-sd-title]').textContent = complete ? `${phase.label}을 모두 마쳤어요` : `${me.short} 도장을 받았어요`;
+		$('[data-sd-title]').textContent = complete ? `${phase.label}을 모두 마쳤어요` : `${me.short} 도장을 찍었어요`;
 		const item = dueItem();
 		const left = item?.date && item.kind !== 'window' ? daysBetween(todayYmd(), item.date) : 0;
 		$('[data-sd-note]').hidden = left <= 0;

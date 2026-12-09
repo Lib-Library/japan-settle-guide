@@ -2081,8 +2081,7 @@ body {
 	grid-template-columns: minmax(0, 1fr);
 	gap: 1rem;
 }
-.rally-card,
-.rally-intro {
+.rally-card {
 	display: grid;
 	gap: 0.75rem;
 	padding: 1.25rem;
@@ -2090,13 +2089,11 @@ body {
 	border-radius: 1rem;
 	background: var(--sl-color-bg);
 }
-.rally-card h2,
-.rally-intro h2 {
+.rally-card h2 {
 	margin: 0;
 	font-size: var(--sl-text-lg);
 }
-.rally-card p,
-.rally-intro p {
+.rally-card p {
 	margin: 0;
 }
 .rally-card-link {
@@ -2107,15 +2104,6 @@ body {
 	font-size: var(--sl-text-sm);
 	font-weight: 700;
 	color: var(--sl-color-text-accent);
-}
-.rally-trust {
-	margin: 0;
-	padding-left: 1.1rem;
-	font-size: var(--sl-text-sm);
-	color: var(--jsg-muted);
-}
-.rally-intro-close {
-	justify-self: end;
 }
 .rally-top {
 	display: flex;
