@@ -2,13 +2,27 @@
 // 본문 끝에 페이지 frontmatter의 출처 목록을 자동으로 붙인다.
 import Default from '@astrojs/starlight/components/MarkdownContent.astro';
 import Sources from '../Sources.astro';
+import { topicOf } from '../../lib/taxonomy';
 
 const { sources, lastVerified } = Astro.locals.starlightRoute.entry.data;
 // 주제·용어집·소개 페이지 끝에는 목록으로 돌아가는 버튼을 둔다 (용어집 카테고리는 용어집으로, 나머지는 주제별 가이드로)
 const path = Astro.url.pathname;
 const backHref = /^\/glossary\/[^/]+\/$/.test(path) ? '/glossary/' : /^\/(topics\/[^/]+|glossary|about)\/$/.test(path) ? '/topics/' : null;
+// 용어집 분류 페이지에는 같은 분야의 주제 가이드로 가는 버튼을 함께 둔다
+const guide = topicOf(path.match(/^\/glossary\/([^/]+)\/$/)?.[1] ?? '');
 ---
 
 <Default><slot /></Default>
 <Sources sources={sources ?? []} lastVerified={lastVerified} heading="이 페이지의 공식 출처" />
-{backHref && <p class="task-page-links not-content"><a class="reset-btn" href={backHref}>목록으로 돌아가기</a></p>}
+{
+	backHref && (
+		<p class="task-page-links not-content">
+			<a class="reset-btn" href={backHref}>목록으로 돌아가기</a>
+			{guide && (
+				<a class="reset-btn is-primary" href={`/topics/${guide.id}/`}>
+					{guide.label} 가이드 보기
+				</a>
+			)}
+		</p>
+	)
+}

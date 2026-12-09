@@ -28,9 +28,5 @@ const { lastVerified } = (await getEntry('docs', 'glossary'))!.data;
 		next,
 	}}
 >
-	<p class="glossary-nav">
-		<a href="/glossary/">← 용어집 목록</a>
-		<a href={`/topics/${topic.id}/`}>{topic.label} 가이드 보기</a>
-	</p>
 	<GlossaryCards terms={terms} />
 </StarlightPage>

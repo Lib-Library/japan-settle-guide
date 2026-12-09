@@ -21,8 +21,8 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 <div class="rally not-content" data-rally data-full>
 	<div class="rally-top">
 		<span class="rally-count">
-			<StampMark size="xs" label="" />
-			완료 <b data-rally-done>0</b>
+			<StampMark size="sm" label="" />
+			완료한 일 <b data-rally-done>0</b>
 			<span class="rally-count-total">/ {tasks.filter((t) => !t.optional).length}</span>
 		</span>
 		<span class="rally-top-actions">
@@ -118,11 +118,15 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 								))}
 								<div class="rally-goal" data-rally-goal={p.id}>
 									<span class="rally-goal-empty">
-										시기
-										<br />
 										도장
+										<br />
+										자리
 									</span>
 									<StampMark size="sm" label={`${p.label} 완주`} />
+									<p class="rally-goal-text rally-goal-todo">
+										{p.label}의 할 일을 모두 마치면 도장이 찍혀요. 선택 항목은 빼고 세어요.
+									</p>
+									<p class="rally-goal-text rally-goal-done">{p.label}의 할 일을 모두 마쳤어요.</p>
 								</div>
 							</section>
 						);
@@ -180,7 +184,7 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 				<button type="button" class="reset-btn is-danger" data-reset-yes>지우기</button>
 			</div>
 		</dialog>
-		<p class="task-hint">{ARRIVAL_ENABLED ? '입국일과 도장은' : '도장은'} 서버로 전송되지 않고 지금 쓰는 브라우저에만 저장됩니다.</p>
+		<p class="task-hint">{ARRIVAL_ENABLED ? '입국일과 완료한 일은' : '완료한 일은'} 지금 쓰는 브라우저에만 저장돼요. 다른 기기에서는 보이지 않아요.</p>
 		{lastVerified && (
 			<p class:list={['page-verified', { 'is-stale': isStale(lastVerified) }]}>
 				마지막 확인일: <time datetime={lastVerified.toISOString().slice(0, 10)}>{formatDate(lastVerified)}</time>

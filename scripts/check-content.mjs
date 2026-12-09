@@ -22,6 +22,7 @@ const verify = [];
 const stale = [];
 const noSources = [];
 const brokenBold = [];
+const noExpertNote = [];
 const now = Date.now();
 
 for await (const file of walk(ROOT)) {
@@ -47,6 +48,8 @@ for await (const file of walk(ROOT)) {
 	}
 	const posix = rel.replaceAll('\\', '/'); // Windows에서도 같은 경로 형식으로 비교
 	if (posix.startsWith('docs/topics/') && !posix.endsWith('/index.mdx') && !/^sources:/m.test(fm)) noSources.push(rel);
+	// 주제 페이지는 전문가 확인 안내를 본문에 직접 넣는다
+	if (posix.startsWith('docs/topics/') && /^needsExpert:s*true/m.test(fm) && !text.includes('<ExpertNote')) noExpertNote.push(rel);
 }
 
 const section = (title, items) => {
@@ -58,5 +61,6 @@ console.log('콘텐츠 점검 리포트');
 section('[확인 필요] 표시', verify);
 section(`확인일이 ${STALE_DAYS}일 넘게 지난 파일`, stale);
 section('출처(sources)가 없는 주제 페이지', noSources);
+section('needsExpert인데 <ExpertNote />가 없는 주제 페이지', noExpertNote);
 section('굵게가 깨지는 곳 (<strong>…</strong>으로 바꾸세요)', brokenBold);
 console.log('\n※ 할 일(tasks) 파일의 출처 누락·형식 오류는 npm run build 단계에서 오류로 잡힙니다.');

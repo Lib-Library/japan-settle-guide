@@ -202,9 +202,8 @@ site-search button {
 
 /* 출처 */
 .sources {
-	margin-top: 2.5rem;
-	padding-top: 1rem;
-	border-top: 1px solid var(--sl-color-hairline);
+	/* 구분선 없이 위쪽 여백으로만 나눈다 */
+	margin-top: 3rem;
 	font-size: var(--sl-text-sm);
 }
 .sources-heading {
@@ -1217,15 +1216,18 @@ site-search button {
 }
 /* 할 일 페이지 머리: 주제 이모지만 크게 (주제 이름·원어 두 줄 높이에 맞춘다) */
 .task-page-head .topic-icon {
-	font-size: 2.5rem;
-	line-height: 1;
+	/* 주제 이름(sm)·원어(xl) 두 줄 높이와 같은 정사각형. 두 줄의 line-height(1.3)와 맞춰 둘 것 */
+	width: calc((var(--sl-text-sm) + var(--sl-text-xl)) * 1.3);
+	height: calc((var(--sl-text-sm) + var(--sl-text-xl)) * 1.3);
 }
 .task-page-topic {
 	font-size: var(--sl-text-sm);
 	font-weight: 600;
+	line-height: 1.3;
 	color: var(--sl-color-text-accent);
 }
 .task-page-term {
+	line-height: 1.3;
 	color: var(--sl-color-gray-3);
 }
 .task-page-term [lang='ja'] {
@@ -1363,7 +1365,7 @@ site-search button {
 	margin-top: 0;
 }
 .task-page .sources {
-	margin: 0;
+	margin: 1rem 0 0;
 	padding: 0 0.25rem;
 }
 /* 할 일 페이지: 완료 뒤 다음 할 일 */
@@ -1371,6 +1373,11 @@ site-search button {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem 1.25rem;
+}
+.task-page-links .is-primary {
+	border-color: var(--jsg-indigo);
+	background: var(--jsg-indigo);
+	color: var(--jsg-on-indigo);
 }
 .task-page-links a {
 	display: inline-flex;
@@ -1496,6 +1503,10 @@ site-search button {
 .sl-steps > li::after {
 	background: var(--sl-color-hairline);
 }
+/* 한 줄짜리 단계도 번호 사이가 답답하지 않게 (제목+설명이 있는 단계는 이미 이보다 높다) */
+.sl-steps > li:not(:last-child) {
+	min-height: 3.25rem;
+}
 /* 마지막 단계 아래로는 선을 잇지 않는다 */
 .sl-steps > li:last-child::after {
 	display: none;
@@ -1503,6 +1514,26 @@ site-search button {
 /* 느슨한 목록(단계 사이 빈 줄)의 첫 문단 = 단계 제목 */
 .sl-steps > li > p:first-child {
 	font-weight: 600;
+}
+
+/* 단계 제목과 설명 사이는 좁게 */
+.sl-markdown-content .sl-steps > li > p + p {
+	margin-top: 0.25rem;
+}
+
+/* 주제 페이지의 할 일 목록은 테두리 상자 하나로 감싼다 */
+.task-list-box {
+	margin-top: 0.5rem;
+}
+.task-list-box .task-row .topic-icon {
+	width: 1.75rem;
+	height: 1.75rem;
+}
+.task-list-box .schedule-list {
+	padding-inline: 1rem;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: var(--sl-color-bg-nav);
 }
 
 /* 주제 페이지의 읽기 전용 할 일 줄: 완료한 일에만 '완료' 표시 */
@@ -1582,13 +1613,6 @@ body {
 
 /* 용어집 카드 (GlossaryCards.astro): 원어 하나만 크게, 나머지는 조용하게 */
 /* 카테고리 페이지 위 링크 두 개 */
-.glossary-nav {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 0.5rem 1rem;
-	font-size: var(--sl-text-sm);
-}
 /* 용어집 첫 페이지의 카테고리 카드 */
 .glossary-topic-card {
 	display: flex;
@@ -2097,6 +2121,7 @@ body {
 	color: var(--sl-color-text-accent);
 }
 .rally-top {
+	padding-top: 1.5rem;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -2107,6 +2132,7 @@ body {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
+	font-size: var(--sl-text-xl);
 }
 .rally-count-total {
 	font-weight: 500;
@@ -2377,6 +2403,24 @@ body {
 	line-height: 1.3;
 	text-align: center;
 	color: var(--jsg-muted);
+}
+.rally-goal-text {
+	margin: 0.5rem 0 0;
+	max-width: 20rem;
+	font-size: var(--sl-text-sm);
+	line-height: 1.5;
+	text-align: center;
+	text-wrap: balance;
+	color: var(--jsg-muted);
+}
+.rally-goal-done,
+.rally-goal[data-complete='true'] .rally-goal-todo {
+	display: none;
+}
+.rally-goal[data-complete='true'] .rally-goal-done {
+	display: block;
+	color: var(--sl-color-text);
+	font-weight: 600;
 }
 .rally-goal .stamp,
 .rally-goal[data-complete='true'] .rally-goal-empty {
@@ -3394,4 +3438,16 @@ body {
 /* 소제목에 마우스를 올리면 나오는 링크 아이콘(앵커 링크)은 쓰지 않는다 */
 .sl-anchor-link {
 	display: none;
+}
+
+/* 제목 영역과 본문 사이 구분선은 쓰지 않고, 제목·확인일·안내 바로 아래에 본문이 이어지게 한다 */
+.content-panel + .content-panel {
+	border-top: 0;
+	padding-top: 0;
+}
+.content-panel:first-of-type {
+	padding-bottom: 0.5rem;
+}
+:root:has(.task-page) .content-panel + .content-panel {
+	padding-top: 0.75rem;
 }
