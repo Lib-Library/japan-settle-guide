@@ -104,8 +104,7 @@ export function initChecklist() {
 		} else if (target.closest('[data-reset-yes]')) {
 			resetProgress();
 			dialog.close();
-			// 초기화는 페이지 아래쪽에서 누르므로, 처음 모습(배너 포함)이 보이도록 맨 위로 올린다
-			document.querySelector('[data-home-hero]')?.removeAttribute('data-compact');
+			// 초기화는 페이지 아래쪽에서 누르므로, 처음 모습이 보이도록 맨 위로 올린다
 			window.scrollTo({ top: 0, behavior: 'instant' });
 		} else if (target.closest('[data-reset-cancel]')) {
 			dialog.close();

@@ -3329,7 +3329,7 @@ body {
 	}
 }
 
-/* 홈 히어로: 중립색 판 + 짧은 포인트 선 + 카피 제목 + 서비스 소개. 도장을 찍은 뒤에는 data-compact로 소개만 남긴다 */
+/* 홈 히어로: 중립색 판 + 짧은 포인트 선 + 카피 제목 + 서비스 소개. */
 .home-hero {
 	margin-block: var(--space-4) var(--space-6);
 	padding: var(--space-6) var(--space-5);
@@ -3360,23 +3360,6 @@ body {
 	font-size: var(--sl-text-sm);
 	line-height: 1.7;
 }
-.home-hero[data-compact] {
-	padding: 0;
-	border: 0;
-	background: none;
-}
-.home-hero[data-compact]::before {
-	display: none;
-}
-.home-hero[data-compact] .home-hero-title {
-	display: none;
-}
-.home-hero[data-compact] .home-hero-lead {
-	margin: 0;
-	color: var(--sl-color-gray-2);
-	font-size: inherit;
-	line-height: 1.6;
-}
 @media (min-width: 50rem) {
 	.home-hero {
 		margin-top: var(--space-6);
@@ -3389,12 +3372,6 @@ body {
 		max-width: 40rem;
 		margin-top: var(--space-4);
 		font-size: var(--sl-text-base);
-	}
-	.home-hero[data-compact] {
-		padding: 0;
-	}
-	.home-hero[data-compact] .home-hero-lead {
-		max-width: none;
 	}
 }
 

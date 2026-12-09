@@ -1,17 +1,8 @@
 ---
 // 홈 맨 위 히어로: 남색 판 위에 카피 제목 + 서비스 소개. 사용 방법은 아래 안내 아코디언(index.mdx)에 있다.
-// 도장을 찍은 사람에게는 소개 한 줄로 줄인다 (아래 스크립트가 data-compact를 붙인다).
 ---
 
-<section class="home-hero not-content" data-home-hero>
+<section class="home-hero not-content">
 	<h2 class="home-hero-title">입국 전부터 귀국까지, 할 일을 순서대로</h2>
 	<p class="home-hero-lead">입사 때문에 처음 일본에 오는 분을 위한 시기별 체크리스트예요. 제도와 기한마다 공식 출처 링크를 달았고, 끝낸 일에는 도장을 찍어요.</p>
 </section>
-
-<script is:inline>
-	// 도장을 한 번이라도 찍은 사람에게는 히어로를 소개 한 줄로 줄여 보여 준다
-	try {
-		const p = JSON.parse(localStorage.getItem('jsg:progress:v1') || '{}');
-		if (Object.values(p).some(Boolean)) document.querySelector('[data-home-hero]')?.setAttribute('data-compact', '');
-	} catch {}
-</script>
