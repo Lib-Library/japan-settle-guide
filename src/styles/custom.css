@@ -155,17 +155,30 @@ site-search button {
 	font-size: 0.92em;
 }
 
+/* 작은 태그(확인 필요·선택·필수·중요·완료·지금·기한 칩)는 크기·모서리를 이 한 규칙으로 맞춘다 (높이 24px, 글자 14px, 둥근 사각형).
+   각 태그는 색과 바깥 간격만 따로 정한다. 새 태그도 여기에 선택자를 더한다 */
+.verify-badge,
+.task-tag,
+.row-tag,
+.task-row-done,
+.task-step-now,
+.task-step-done,
+.my-due-d,
+.home-chip:not(.is-window),
+.rally-node[data-state='now'] .rally-node-title::after {
+	padding: 0 var(--space-3);
+	border-radius: var(--radius-sm);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	line-height: 1.5rem;
+	white-space: nowrap;
+}
 /* [확인 필요]: 형광펜으로 표시한 것처럼 */
 .verify-badge {
-	display: inline;
+	display: inline-block;
 	margin-inline: 0.2em 0.4em;
-	padding: 0.15em 0.7em;
-	border-radius: 999px;
 	background: var(--c-mark-bg);
 	color: var(--c-mark-fg);
-	font-size: 1em;
-	font-weight: 600;
-	white-space: nowrap;
 }
 
 /* 마지막 확인일 */
@@ -321,14 +334,18 @@ site-search button {
 	outline-offset: 3px;
 }
 .task-tag {
+	display: inline-block;
 	margin-inline-start: var(--space-2);
-	padding: 0 0.4em;
-	border: 1px solid var(--sl-color-gray-4);
-	border-radius: var(--radius);
-	font-size: var(--sl-text-xs);
-	font-weight: 500;
-	color: var(--sl-color-gray-3);
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-gray-2);
 	vertical-align: 0.15em;
+}
+/* 목록에서는 제목 쪽에 간격을 둬서, 태그가 다음 줄로 내려가도 왼쪽이 맞는다 */
+.schedule-item-body .schedule-title {
+	margin-inline-end: var(--space-2);
+}
+.schedule-item-body .task-tag {
+	margin-inline-start: 0;
 }
 .task-phase {
 	color: var(--sl-color-gray-3);
@@ -488,12 +505,9 @@ site-search button {
 	font-size: var(--sl-text-base);
 }
 .my-due-d {
-	padding: 0 var(--space-2);
-	border-radius: 999px;
+	display: inline-block;
 	background: var(--sl-color-accent);
 	color: var(--c-on-accent);
-	font-size: var(--sl-text-sm);
-	font-weight: 600;
 }
 .my-due-d.is-late {
 	background: var(--c-overdue);
@@ -927,8 +941,6 @@ site-search button {
 
 .home-chip {
 	flex-shrink: 0;
-	padding: 0.15rem var(--space-2);
-	border-radius: var(--radius-sm);
 	font-variant-numeric: tabular-nums;
 	font-size: var(--sl-text-sm);
 	font-weight: 600;
@@ -1187,10 +1199,6 @@ site-search button {
 .task-step-now,
 .task-step-done {
 	display: none;
-	padding: 0.1rem var(--space-2);
-	border-radius: 999px;
-	font-size: var(--sl-text-xs);
-	font-weight: 600;
 }
 /* 다 끝낸 단계: 초록 번호 + 완료 */
 .task-step.is-complete .task-step-num {
@@ -1242,14 +1250,6 @@ site-search button {
 	font-weight: 600;
 	line-height: 1.3;
 	color: var(--sl-color-text-accent);
-}
-.task-page-topic .task-tag {
-	padding: 0.1em 0.6em;
-	border-color: var(--jsg-indigo);
-	background: var(--jsg-indigo);
-	font-size: var(--sl-text-sm);
-	font-weight: 600;
-	color: var(--jsg-on-indigo);
 }
 .task-page-term {
 	line-height: 1.3;
@@ -1511,12 +1511,21 @@ a.reset-btn {
 }
 .row-tag {
 	flex-shrink: 0;
-	padding: 0 var(--space-2);
-	border-radius: var(--radius-sm);
 	background: var(--sl-color-gray-6);
-	font-size: var(--sl-text-xs);
-	font-weight: 600;
 	color: var(--sl-color-gray-2);
+}
+/* 태그 단어별 색: 필수·처벌 빨강, 중요 파랑, 주의 노랑, 나머지는 회색 */
+.row-tag[data-tone='danger'] {
+	background: var(--c-danger-bg);
+	color: var(--c-danger-fg);
+}
+.row-tag[data-tone='info'] {
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+}
+.row-tag[data-tone='warn'] {
+	background: var(--c-mark-bg);
+	color: var(--c-mark-fg);
 }
 
 /* 콜아웃: 왼쪽 굵은 선 + 옅은 배경. tip은 Starlight 기본 보라 대신 포인트 색 */
@@ -1577,11 +1586,7 @@ a.reset-btn {
 .task-row-done {
 	display: none;
 	flex-shrink: 0;
-	padding: 0 var(--space-2);
-	border-radius: var(--radius-sm);
 	background: var(--c-ok-bg);
-	font-size: var(--sl-text-xs);
-	font-weight: 600;
 	color: var(--c-ok-fg);
 }
 .task-row.is-done .task-row-done {
@@ -2659,13 +2664,10 @@ body {
 }
 .rally-node[data-state='now'] .rally-node-title::after {
 	content: '지금';
+	display: inline-block;
 	margin-left: var(--space-2);
-	padding: 0 var(--space-2);
-	border-radius: 999px;
 	background: var(--jsg-indigo);
 	color: var(--jsg-on-indigo);
-	font-size: var(--sl-text-xs);
-	font-weight: 600;
 }
 .rally-node[data-state='done'] .rally-node-title {
 	text-decoration: line-through;

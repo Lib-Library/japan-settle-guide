@@ -12,6 +12,8 @@ interface Props {
 	tag?: string;
 }
 const { t, ja, r, value, tag } = Astro.props;
+// 태그 단어별 색 (custom.css의 .row-tag[data-tone]). 목록에 없는 단어는 회색
+const TONES: Record<string, string> = { 필수: 'danger', 처벌: 'danger', 중요: 'info', 주의: 'warn' };
 ---
 
 <li class="row">
@@ -20,5 +22,5 @@ const { t, ja, r, value, tag } = Astro.props;
 		{Astro.slots.has('default') && <div class="row-d"><slot /></div>}
 	</div>
 	{value && <span class="row-v">{value}</span>}
-	{!value && tag && <span class="row-tag">{tag}</span>}
+	{!value && tag && <span class="row-tag" data-tone={TONES[tag]}>{tag}</span>}
 </li>
