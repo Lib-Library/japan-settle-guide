@@ -3327,6 +3327,75 @@ body {
 	}
 }
 
+/* 홈 히어로: 중립색 판 + 짧은 포인트 선 + 카피 제목 + 서비스 소개. 도장을 찍은 뒤에는 data-compact로 소개만 남긴다 */
+.home-hero {
+	margin-block: var(--space-4) var(--space-6);
+	padding: var(--space-6) var(--space-5);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: color-mix(in srgb, var(--jsg-indigo) 6%, var(--c-card-bg));
+}
+.home-hero::before {
+	content: '';
+	display: block;
+	width: 2.5rem;
+	height: 4px;
+	margin-bottom: var(--space-4);
+	border-radius: 2px;
+	background: var(--jsg-indigo);
+}
+.home-hero .home-hero-title {
+	margin: 0;
+	font-size: var(--sl-text-2xl);
+	color: var(--sl-color-white);
+	font-weight: 600;
+	line-height: 1.35;
+	text-wrap: balance;
+}
+.home-hero-lead {
+	margin: var(--space-3) 0 0;
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-sm);
+	line-height: 1.7;
+}
+.home-hero[data-compact] {
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.home-hero[data-compact]::before {
+	display: none;
+}
+.home-hero[data-compact] .home-hero-title {
+	display: none;
+}
+.home-hero[data-compact] .home-hero-lead {
+	margin: 0;
+	color: var(--sl-color-gray-2);
+	font-size: inherit;
+	line-height: 1.6;
+}
+@media (min-width: 50rem) {
+	.home-hero {
+		margin-top: var(--space-6);
+		padding: var(--space-8);
+	}
+	.home-hero .home-hero-title {
+		font-size: var(--sl-text-4xl);
+	}
+	.home-hero-lead {
+		max-width: 40rem;
+		margin-top: var(--space-4);
+		font-size: var(--sl-text-base);
+	}
+	.home-hero[data-compact] {
+		padding: 0;
+	}
+	.home-hero[data-compact] .home-hero-lead {
+		max-width: none;
+	}
+}
+
 /* ── KRDS 아코디언·모달 규격에 맞춘 정리 ── */
 /* 아코디언(이 시기 안내·이 가이드를 쓰는 방법): 자세히 보기와 같은 박스 — 제목 왼쪽, 화살표 오른쪽, 안쪽 글은 제목과 같은 왼쪽 선 */
 .rally-guide,
