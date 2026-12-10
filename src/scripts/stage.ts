@@ -2,7 +2,7 @@
 import { daysBetween, planItem, todayYmd, toDots } from '../lib/due';
 import { buildRally, nextInMap, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
-import { getProgress, markDone, PROGRESS_EVENT } from './checklist';
+import { doneDate, getProgress, markDone, PROGRESS_EVENT } from './checklist';
 
 export function initStage(id: string, tasks: RallyTask[]) {
 	const phases = buildRally(tasks);
@@ -28,7 +28,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const counts = stampCounts(phases, done);
 		const complete = fresh && phaseComplete(phase, done);
 		$('[data-stamp-sub]').textContent = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
-		$('[data-stamp-date]').textContent = toDots(todayYmd());
+		$('[data-stamp-date]').textContent = toDots(doneDate(id) ?? todayYmd()); // 날짜 기록 전에 찍은 도장은 오늘로 보인다
 		$('[data-sd-title]').textContent = complete ? `${phase.label} 할 일을 모두 마쳤습니다` : `${me.short} 완료`;
 		const item = dueItem();
 		const left = item?.date && item.kind !== 'window' ? daysBetween(todayYmd(), item.date) : 0;

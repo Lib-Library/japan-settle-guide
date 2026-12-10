@@ -1,11 +1,13 @@
 // 체크리스트 진행 상황을 localStorage에 저장/복원하고 진행률 막대를 갱신한다.
-// 저장 형식: { "<task id>": true, ... }  — 키는 tasks 폴더의 파일 이름.
+// 저장 형식: { "<task id>": "2026-12-10" | true, ... }  — 키는 tasks 폴더의 파일 이름. 값은 완료한 날(없으면 true: 날짜 기록 전에 찍은 도장).
+// 값이 참인지만 보는 코드가 대부분이라 true와 날짜 문자열을 같은 '완료'로 다룬다.
+import { todayYmd } from '../lib/due.ts';
 
 const STORAGE_KEY = 'jsg:progress:v1';
 /** 진행 상황이 바뀌면 document에 보내는 이벤트 (마감 일정 등이 다시 그린다) */
 export const PROGRESS_EVENT = 'jsg:progress';
 
-type Progress = Record<string, boolean>;
+type Progress = Record<string, boolean | string>;
 
 /** 저장된 문자열을 읽는다. 깨진 값('null', 배열 등)은 빈 진행 상황으로 본다. */
 export function parseProgress(raw: string | null): Progress {
@@ -64,9 +66,15 @@ function render() {
 /** 새로 그린 체크칸(사이드 패널 등)을 저장된 진행 상황에 맞춘다. initChecklist 뒤에 부른다. */
 export const syncChecklist = render;
 
+/** 완료한 날(YYYY-MM-DD). 날짜 기록 전에 찍은 도장은 알 수 없어 undefined */
+export function doneDate(id: string): string | undefined {
+	const v = progress[id];
+	return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined;
+}
+
 /** 체크박스가 아닌 곳(도장 받기 버튼 등)에서 완료를 표시하거나 취소한다. 저장·다시 그리기는 체크박스와 같다. */
 export function markDone(id: string, on: boolean) {
-	if (on) progress[id] = true;
+	if (on) progress[id] = todayYmd();
 	else delete progress[id];
 	save(progress);
 	render();

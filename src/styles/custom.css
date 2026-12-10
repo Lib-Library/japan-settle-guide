@@ -2224,6 +2224,20 @@ body {
 .rally-node-when[data-overdue='true'] {
 	color: var(--c-overdue);
 }
+/* 완료한 날: 완료한 줄에서 기한 문구 대신 보인다 */
+.rally-node-doneon {
+	display: block;
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	color: var(--jsg-muted);
+	font-variant-numeric: tabular-nums;
+}
+.rally-node-doneon[hidden] {
+	display: none;
+}
+.rally-node[data-doneon] .rally-node-deadline {
+	display: none;
+}
 .rally-body {
 	display: grid;
 	gap: var(--space-6);
@@ -2866,6 +2880,11 @@ body {
 .rally-guide p:last-child {
 	margin-bottom: 0;
 }
+/* 시기 안내 안의 소제목 문단('이어서 할 일'): 아래 내용에는 붙이고(4), 앞 문단과는 띄운다(24) */
+.rally-guide p.guide-label {
+	margin-block: var(--space-6) var(--space-1);
+	font-weight: 600;
+}
 
 /* ── 다듬기: 파랑 하나, 굵기 줄이기, 알약 조용하게, 중복 제목 줄이기 ── */
 :root[data-theme='light'] {
@@ -3185,9 +3204,6 @@ body {
 	border-radius: var(--radius-xl);
 	background: var(--c-card-bg);
 }
-.stamp-panel.is-done {
-	border-color: color-mix(in srgb, var(--jsg-hanko) 35%, transparent);
-}
 .stamp-panel-todo {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
@@ -3254,7 +3270,7 @@ body {
 	font-size: var(--sl-text-sm);
 	color: var(--jsg-muted);
 }
-.stamp-panel-body .rally-btn {
+.stamp-panel-body :is(.rally-btn, .rally-btn-ghost) {
 	width: 100%;
 	margin-top: var(--space-1);
 }
@@ -3341,7 +3357,7 @@ body {
 	.stamp-panel-done .stamp-lg {
 		--s: 4.5rem;
 	}
-	.stamp-panel-done:not(.is-fresh) :is(.stamp-stats, .stamp-result-note, .rally-btn) {
+	.stamp-panel-done:not(.is-fresh) :is(.stamp-stats, .stamp-result-note, .rally-btn, .rally-btn-ghost) {
 		display: none;
 	}
 	.stamp-panel-done.is-fresh {

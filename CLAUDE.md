@@ -22,7 +22,7 @@
 - `src/lib/taxonomy.ts` — PHASES/TOPICS 단일 출처. 새 시기·주제는 여기에 추가 (`work`, `family` 주제는 정의만 있고 항목 없음)
 - `src/components/` — RallyMap(홈 `/`·시기별 할 일: 시기 탭 + 고른 시기의 할 일 목록, 탭은 주소 `#시기id`·`#t-할일id`와 연동, 계산은 `src/lib/rally.ts`)/StampMark(도장)/TopicGuide(`/topics/`)/BottomNav(모바일 하단 탭바, `overrides/SkipLink.astro`로 body에 붙임)/TaskRow(체크리스트 한 줄, 내 일정과 같은 마크업. 주제 페이지는 `readonly` 링크 목록)/TaskList/Rows·Row·Stat(주제 페이지 구성 요소, CONTRIBUTING.md 참고)/ProgressBar/Sources/Ja/ExpertNote/VerifyText, `overrides/`는 Starlight 컴포넌트 교체. 검색은 쓰지 않는다(`astro.config.mjs`의 `pagefind: false`)
 - `src/plugins/remark-verify.mjs` — 본문 `[확인 필요]` → 배지 (`astro.config.mjs`에서 unified 처리기로 등록)
-- `src/scripts/checklist.ts` — 진행 상황을 localStorage(`jsg:progress:v1`)에 저장. 서버·계정 없음
+- `src/scripts/checklist.ts` — 진행 상황을 localStorage(`jsg:progress:v1`)에 저장. 값은 완료한 날(`YYYY-MM-DD`), 날짜 기록 전에 찍은 도장은 `true`. 서버·계정 없음
 - 왼쪽 사이드바는 쓰지 않는다(`src/routeData.ts`가 끔). 주요 메뉴 3개(체크리스트·가이드·용어 사전)는 `src/lib/nav.ts` 하나를 헤더(`overrides/SocialIcons.astro`)와 하단 탭(`BottomNav.astro`)이 같이 쓴다. 소개는 모든 페이지 맨 아래 푸터(`overrides/Footer.astro`)에서 들어간다
 - 디자인: KRDS(`krds-uiux`) 토큰(`krds_tokens.css`)을 `customCss`로 불러오고 `src/styles/custom.css`에서 Starlight 변수에 연결. KRDS 토큰은 라이트 전용이라 다크는 같은 팔레트의 어두운 단계로 직접 지정
 - 디자인 규칙(`custom.css` 맨 위 변수): 모서리는 `--radius-sm`~`--radius-2xl`(알약 999px·원 50%만 예외), 간격은 4px 격자 `--space-*`(gap·padding·margin; 같은 정보는 8~12로 붙이고 다른 묶음 사이는 24 이상으로 띄운다), 글씨 굵기는 400·500·600만(도장 글자 `.stamp-char`·`.stamp-date`만 700). 새 스타일은 이 값만 쓴다

@@ -3,7 +3,7 @@ import { daysBetween, dLabel, isPastPreArrival, isShown, planItem, todayYmd, toD
 import { activePhase, buildRally, currentTask, lateLabel, phaseComplete, stampCounts, type RallyTask } from '../lib/rally';
 import { getArrival, onArrivalChange } from './arrival';
 import { BADGE, downloadScheduleIcs } from './calendar';
-import { getProgress, PROGRESS_EVENT } from './checklist';
+import { doneDate, getProgress, PROGRESS_EVENT } from './checklist';
 
 const STATE_TEXT = { done: '완료', now: '지금 할 일', todo: '미완료' } as const;
 const LATE_TEXT = { 지남: '기한 지남', 확인: '날짜 확인' } as const;
@@ -98,6 +98,12 @@ export function initRally() {
 			const state = done.has(t.id) ? 'done' : now?.id === t.id ? 'now' : 'todo';
 			li.dataset.state = state;
 			li.querySelector('[data-rally-state]')!.textContent = STATE_TEXT[state];
+			// 완료한 날: 날짜가 있으면 기한 문구 자리에 '12.10 완료'를 보인다
+			const doneOn = state === 'done' ? doneDate(t.id) : undefined;
+			const doneEl = li.querySelector<HTMLElement>('[data-rally-doneon]')!;
+			doneEl.hidden = !doneOn;
+			doneEl.textContent = doneOn ? `${toDots(doneOn).slice(5)} 완료` : '';
+			li.toggleAttribute('data-doneon', Boolean(doneOn));
 			const late = li.querySelector<HTMLElement>('[data-rally-late]')!;
 			const label = lateLabel(t, done, arrival, today);
 			// 입국일이 있으면 줄에 'D-8 · 12.12까지'. 지난 기한은 날짜 문장이 '○일 지남'을 말하므로 '지남' 칩은 겹쳐서 뺀다
