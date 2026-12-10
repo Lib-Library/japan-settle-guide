@@ -4,6 +4,18 @@ import { buildRally, nextInMap, phaseComplete, stampCounts, type RallyTask } fro
 import { getArrival, onArrivalChange } from './arrival';
 import { doneDate, getProgress, markDone, PROGRESS_EVENT } from './checklist';
 
+/** 도장 안 글자가 6자를 넘으면 두 줄로 나눈다: ・이나 띄어쓰기 뒤 중 가운데에 가까운 곳, 없으면 가운데 */
+export function splitStampSub(s: string): string {
+	if (s.length <= 6) return s;
+	const mid = s.length / 2;
+	let cut = Math.floor(mid); // 홀수면 위 줄을 짧게: 在留資格/認定証明書
+	let best = Infinity;
+	for (let i = 1; i < s.length; i++) {
+		if ((s[i - 1] === '・' || s[i - 1] === ' ') && Math.abs(i - mid) < best) (best = Math.abs(i - mid)), (cut = i);
+	}
+	return `${s.slice(0, cut).trim()}\n${s.slice(cut).trim()}`;
+}
+
 export function initStage(id: string, tasks: RallyTask[]) {
 	const phases = buildRally(tasks);
 	const me = tasks.find((t) => t.id === id)!;
@@ -27,7 +39,9 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const done = doneSet();
 		const counts = stampCounts(phases, done);
 		const complete = fresh && phaseComplete(phase, done);
-		$('[data-stamp-sub]').textContent = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
+		const sub = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
+		$('[data-stamp-sub]').textContent = splitStampSub(sub);
+		$('[data-stamp-sub]').closest('.stamp')?.toggleAttribute('data-long', sub.length > 6);
 		$('[data-stamp-date]').textContent = toDots(doneDate(id) ?? todayYmd()); // 날짜 기록 전에 찍은 도장은 오늘로 보인다
 		$('[data-sd-title]').textContent = complete ? `${phase.label} 할 일을 모두 마쳤습니다` : `${me.short} 완료`;
 		const item = dueItem();
