@@ -7,6 +7,7 @@ export type Flow = { id: string; title: string; phase: string; phaseLabel: strin
 
 export function initTaskNext(root: ParentNode & Node, flow: Flow[], id: string) {
 	const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+	if (!root.querySelector('[data-next-link]')) return; // 마지막 할 일: 다음 할 일 카드가 없다
 
 	function render() {
 		// 사이드 패널이 다른 할 일로 바뀌면 이 듣기는 스스로 거둔다

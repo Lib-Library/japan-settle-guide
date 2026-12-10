@@ -8,6 +8,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 	const phases = buildRally(tasks);
 	const me = tasks.find((t) => t.id === id)!;
 	const phase = phases.find((p) => p.id === me.phase)!;
+	const isLast = phases.flatMap((p) => p.tasks).at(-1)?.id === id;
 	const doneSet = () => {
 		const p = getProgress();
 		return new Set(Object.keys(p).filter((k) => p[k]));
@@ -28,7 +29,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const complete = fresh && phaseComplete(phase, done);
 		$('[data-stamp-sub]').textContent = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
 		$('[data-stamp-date]').textContent = toDots(todayYmd());
-		$('[data-sd-title]').textContent = complete ? `${phase.label} 할 일을 모두 마쳤습니다` : `${me.short} 도장을 찍었습니다`;
+		$('[data-sd-title]').textContent = complete ? `${phase.label} 할 일을 모두 마쳤습니다` : `${me.short} 완료`;
 		const item = dueItem();
 		const left = item?.date && item.kind !== 'window' ? daysBetween(todayYmd(), item.date) : 0;
 		$('[data-sd-note]').hidden = left <= 0;
@@ -44,6 +45,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		// 이어서 할 일이 없으면 버튼은 시기별 할 일 목록으로
 		const nx = nextInMap(phases, id, done);
 		const go = $<HTMLAnchorElement>('[data-sd-continue]');
+		if (isLast) return go.setAttribute('hidden', ''); // 마지막 할 일: 이어지는 일이 없어 버튼을 두지 않는다
 		go.href = nx ? `/tasks/${nx.id}/` : '/';
 		go.textContent = nx ? '다음 할 일 보기' : '체크리스트 보기';
 		go.title = nx ? nx.title : '';

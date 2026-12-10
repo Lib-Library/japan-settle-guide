@@ -61,6 +61,8 @@
 	--space-8: 2rem; /* 32 */
 	--space-10: 2.5rem; /* 40 */
 	--space-12: 3rem; /* 48 */
+	--space-14: 3.5rem; /* 56 */
+	--space-16: 4rem; /* 64 */
 }
 
 /* KRDS 초점 표시: 키보드로 이동할 때 주색 2px 테두리 */
@@ -3381,6 +3383,7 @@ body {
 	font-weight: 600;
 	line-height: 1.35;
 	text-wrap: balance;
+	word-break: keep-all; /* 어절 중간에서 끊지 않는다 */
 }
 .home-hero-lead {
 	margin: var(--space-3) 0 0;
@@ -3648,6 +3651,41 @@ main:has(> .content-panel .site-footer) {
 .site-footer-link:hover {
 	color: var(--sl-color-text-accent);
 }
+.header-theme label {
+	--sl-select-width: 9em !important; /* 인라인 6.25em은 '라이트 테마'가 잘린다 */
+}
+@media (min-width: 50rem) {
+	.header-theme {
+		display: none;
+	}
+}
 .site-footer-copy {
 	margin-top: var(--space-4);
+}
+
+/* 글 사이 간격의 위계 (맨 끝에 두어 위의 일반 규칙을 이긴다).
+   가까울수록 한 묶음: 제목과 바로 아래 내용 8~12 / 같은 묶음의 문단·목록 16 / 소제목 앞(묶음이 바뀌는 곳) 32~64 */
+.sl-markdown-content:not(.task-body) .sl-heading-wrapper.level-h2 {
+	margin-top: var(--space-16);
+}
+.sl-markdown-content:not(.task-body) .sl-heading-wrapper.level-h3 {
+	margin-top: var(--space-8);
+}
+.sl-markdown-content .sl-heading-wrapper > :is(h2, h3) {
+	margin-top: 0;
+}
+/* 소제목 바로 아래 첫 내용은 붙여서 그 제목의 내용임을 보인다 (표·상자 24, 문단 16보다 가깝게) */
+.sl-markdown-content > .sl-heading-wrapper + * {
+	margin-top: var(--space-3);
+}
+/* 할 일 본문(자세히 보기): 문단은 16, 소제목 앞은 32, 소제목과 아래 내용은 8 */
+.task-body > * + * {
+	margin-top: var(--space-4);
+}
+/* Starlight 소제목 여백(1.5em)보다 앞서도록 선택자를 한 단계 높였다 */
+.sl-markdown-content.task-body > :is(h2, h3) {
+	margin-top: var(--space-8);
+}
+.task-body > :is(h2, h3) + * {
+	margin-top: var(--space-2);
 }

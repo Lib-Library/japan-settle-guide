@@ -78,6 +78,7 @@ export default defineConfig({
 				SkipLink: './src/components/overrides/SkipLink.astro',
 				SocialIcons: './src/components/overrides/SocialIcons.astro',
 				Footer: './src/components/overrides/Footer.astro',
+				Search: './src/components/overrides/Search.astro',
 			},
 			// 사이드바는 쓰지 않는다 (src/routeData.ts). 메뉴는 src/lib/nav.ts
 			routeMiddleware: './src/routeData.ts',

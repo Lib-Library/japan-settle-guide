@@ -128,6 +128,11 @@ export function initRally() {
 			const opt = finish.querySelector<HTMLElement>('[data-rally-finish-opt]')!;
 			opt.hidden = left === 0;
 			opt.textContent = `선택 항목 ${left}개가 남아 있습니다. 해당될 때만 하면 됩니다.`;
+			// 남은 선택 항목 중 지도 순서의 첫 줄로 (#t-할일id 는 시기 탭을 바꾸고 그 줄로 간다)
+			const rest = phases.flatMap((p) => p.tasks).find((t) => t.optional && !done.has(t.id));
+			const link = finish.querySelector<HTMLAnchorElement>('[data-rally-finish-link]')!;
+			link.hidden = !rest;
+			if (rest) link.href = `#t-${rest.id}`;
 		}
 		const ics = root.querySelector<HTMLElement>('[data-rally-ics]');
 		if (ics) ics.hidden = !arrival;
