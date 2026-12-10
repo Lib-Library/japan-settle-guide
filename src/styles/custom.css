@@ -3472,7 +3472,7 @@ body {
 .confirm-dialog {
 	position: relative;
 	width: min(26rem, calc(100vw - 2rem));
-	padding: var(--space-8) var(--space-6) var(--space-6);
+	padding: var(--space-4) var(--space-6) var(--space-6); /* 맨 위 줄은 닫기 버튼 자리 */
 	border-radius: var(--radius-2xl);
 	box-shadow: 0 0 0.125rem rgb(0 0 0 / 0.12), 0 1rem 1.5rem rgb(0 0 0 / 0.16);
 }
@@ -3481,8 +3481,8 @@ body {
 }
 .confirm-close {
 	position: absolute;
-	top: 0.75rem;
-	right: 0.75rem;
+	top: var(--space-4);
+	right: var(--space-3);
 	display: grid;
 	place-items: center;
 	width: 2.75rem;
@@ -3500,9 +3500,10 @@ body {
 	width: 1.5rem;
 	height: 1.5rem;
 }
-.confirm-title {
-	margin: 0 var(--space-8) var(--space-3) 0;
-	font-size: var(--sl-text-xl);
+/* .sl-markdown-content h2(위 여백 48, 글자 1.6rem)보다 앞서도록 선택자를 한 단계 높였다 */
+.confirm-dialog .confirm-title {
+	margin: calc(2.75rem + var(--space-3)) 0 var(--space-2); /* 닫기 버튼 줄(44) 아래 12 띄워 시작 */
+	font-size: var(--sl-text-lg); /* 본문(14px)의 약 1.3배 */
 	font-weight: 600;
 	line-height: 1.4;
 	text-wrap: balance;
@@ -3528,15 +3529,17 @@ body {
 		min-width: 7.5rem;
 	}
 }
+/* 지우기(확인) 버튼: 사이트의 다른 주 버튼과 같은 포인트 색 채움. 되돌릴 수 없다는 경고는 제목·본문이 맡는다 */
 .confirm-actions .reset-btn.is-danger {
-	border-color: var(--c-danger-fg);
-	background: var(--c-danger-fg);
-	color: var(--c-danger-bg);
+	border-color: var(--jsg-indigo);
+	background: var(--jsg-indigo);
+	color: var(--jsg-on-indigo);
 }
 .confirm-actions .reset-btn.is-danger:hover {
-	filter: brightness(1.1);
-	background: var(--c-danger-fg);
-	color: var(--c-danger-bg);
+	filter: brightness(1.15);
+	border-color: var(--jsg-indigo);
+	background: var(--jsg-indigo);
+	color: var(--jsg-on-indigo);
 }
 
 /* 사용 방법 페이지: 기능 하나에 짧은 글, 그 아래 화면 한 판 (모든 폭에서 세로 배치).
