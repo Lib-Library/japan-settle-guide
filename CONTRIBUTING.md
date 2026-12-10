@@ -74,6 +74,7 @@ needsExpert: false           # 세무·법률 판단이 필요하면 true
 - **요약 숫자** → `<Stat value="집세 4~7개월분">보조 설명</Stat>`
 - **번호 절차** → `import { Steps } from '@astrojs/starlight/components'` 후 번호 목록을 `<Steps>` … `</Steps>`로 감쌉니다. 각 단계는 `**제목**` 다음 빈 줄, 들여쓴 보조 설명.
 - **강조·경고** → `:::tip[제목]` / `:::caution[제목]` … `:::` (한 섹션에 하나 이하)
+- **주석** → `import Note from '../../../components/Note.astro'` 후 `<Note>입력값은 서버로 보내지 않습니다.</Note>`. ※ 표시가 붙는 14px 흐린 글씨 한 줄입니다. 본문을 보충하는 한두 문장(예시 값이라는 안내, 개인정보 처리 등)만 쓰고, 지켜야 할 규칙이나 경고는 위 강조·경고를 씁니다. 스타일은 `custom.css`의 `.note` 하나입니다.
 
 ## 일본어 표기 규칙
 
