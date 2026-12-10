@@ -1101,20 +1101,6 @@ site-search button {
 	border-color: var(--sl-color-accent);
 }
 
-.home-howto {
-	margin-bottom: var(--space-5);
-	padding: 0 var(--space-4);
-	border: 1px solid var(--sl-color-hairline);
-	border-radius: var(--radius-xl);
-}
-.home-howto > summary {
-	min-height: 52px;
-	display: flex;
-	align-items: center;
-	font-weight: 600;
-	cursor: pointer;
-}
-
 /* 할 일 줄의 마감 칩 (입국일이 있을 때) */
 .task-due-chip {
 	display: inline-block;
@@ -1815,8 +1801,7 @@ body {
 }
 .task-page-fact,
 .task-page-card,
-.task-page .my-due,
-.home-howto {
+.task-page .my-due {
 	background: var(--c-card-bg);
 }
 
@@ -2492,6 +2477,14 @@ body {
 .rally-goal[data-complete='true'] .stamp {
 	display: inline-flex;
 }
+/* 찍힌 도장(예전 3rem)과 빈 도장 자리를 같은 5rem으로 맞춘다 */
+.rally-goal .stamp-sm {
+	--s: 5rem;
+}
+.rally-goal-empty {
+	width: 5rem;
+	height: 5rem;
+}
 .rally-list > summary {
 	cursor: pointer;
 	font-weight: 600;
@@ -2811,8 +2804,11 @@ body {
 		border-radius: var(--radius-lg);
 		text-align: center;
 	}
+	/* 제목이 한 줄이든 두 줄이든 두 줄 높이를 잡고 가운데에 둬서 아래 숫자가 같은 선에 놓이게 한다 */
 	.rally-tab-label {
-		min-height: 0;
+		display: grid;
+		align-content: center;
+		min-height: 2.5em;
 		font-size: var(--sl-text-xs);
 		line-height: 1.25;
 		word-break: keep-all;
@@ -3026,6 +3022,10 @@ body {
 .rally-now[hidden] {
 	display: none;
 }
+/* 넓은 화면: 버튼이 제목 아래에 놓이므로 제목과 16px 띄운다 */
+.rally-now > .rally-btn {
+	margin-top: var(--space-4);
+}
 .rally-card[data-rally-card] .arrival {
 	margin: 0;
 	padding: 0;
@@ -3069,6 +3069,7 @@ body {
 		grid-column: 2;
 		grid-row: 1 / span 2;
 		align-self: center;
+		margin-top: 0;
 		padding-inline: var(--space-4);
 	}
 	.rally-bubble-title {
@@ -3387,6 +3388,14 @@ body {
 	font-size: var(--sl-text-sm);
 	line-height: 1.7;
 }
+.home-hero-link {
+	display: inline-block;
+	margin-top: var(--space-3);
+	color: inherit;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	text-underline-offset: 0.2em;
+}
 @media (min-width: 50rem) {
 	.home-hero {
 		margin-top: var(--space-6);
@@ -3403,20 +3412,17 @@ body {
 }
 
 /* ── KRDS 아코디언·모달 규격에 맞춘 정리 ── */
-/* 아코디언(이 시기 안내·이 가이드를 쓰는 방법): 자세히 보기와 같은 박스 — 제목 왼쪽, 화살표 오른쪽, 안쪽 글은 제목과 같은 왼쪽 선 */
-.rally-guide,
-.home-howto {
+/* 아코디언(이 시기 안내): 자세히 보기와 같은 박스 — 제목 왼쪽, 화살표 오른쪽, 안쪽 글은 제목과 같은 왼쪽 선 */
+.rally-guide {
 	padding: 0 var(--space-5);
 	border: 1px solid var(--sl-color-hairline);
 	border-radius: var(--radius-xl);
 	background: var(--c-card-bg);
 }
-.rally-guide[open],
-.home-howto[open] {
+.rally-guide[open] {
 	padding-bottom: var(--space-5);
 }
-.rally-guide > summary,
-.home-howto > summary {
+.rally-guide > summary {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
@@ -3425,51 +3431,11 @@ body {
 	list-style: none;
 	cursor: pointer;
 }
-.home-howto > summary::-webkit-details-marker,
-.home-howto > summary::before {
-	display: none;
-}
-.home-howto > summary::after {
-	content: '';
-	width: 0.5rem;
-	height: 0.5rem;
-	border: solid currentColor;
-	border-width: 0 2px 2px 0;
-	transform: rotate(45deg);
-	transition: transform 0.15s;
-}
-.home-howto[open] > summary::after {
-	transform: rotate(-135deg);
-}
-.rally-guide[open] > summary,
-.home-howto[open] > summary {
+.rally-guide[open] > summary {
 	margin-bottom: var(--space-2);
 }
 .rally-guide .sl-markdown-content {
 	padding-bottom: 0;
-}
-.home-howto > :is(ol, ul, p) {
-	margin: 0;
-	font-size: var(--sl-text-sm);
-	line-height: 1.7;
-}
-.home-howto > :is(ol, ul) {
-	padding-inline-start: 1.0625rem;
-}
-.home-howto > :is(p, ul, ol) + :is(p, ul) {
-	margin-top: var(--space-3);
-}
-.home-howto > p:last-child {
-	margin-top: var(--space-4);
-	padding-top: var(--space-4);
-	border-top: 1px solid var(--sl-color-hairline);
-}
-.home-howto > ol > li {
-	margin-top: 0;
-	padding-inline-start: 0;
-}
-.home-howto > ol > li + li {
-	margin-top: var(--space-2);
 }
 
 /* 확인 창(진행 상황 초기화): KRDS 모달 — 오른쪽 위 닫기, 제목·본문, 아래 오른쪽 버튼(취소는 테두리, 위험 동작은 채움) */
@@ -3543,10 +3509,91 @@ body {
 	color: var(--c-danger-bg);
 }
 
-/* 넓은 화면: 이 가이드를 쓰는 방법은 목록(왼쪽 칸)과 같은 폭. 오른쪽 칸 20rem + 간격 1.5rem을 뺀다 */
-@media (min-width: 72rem) {
-	.home-howto {
-		max-width: calc(100% - 21.5rem);
+/* 사용 방법 페이지: 기능 하나에 짧은 글, 그 아래 화면 한 판 (모든 폭에서 세로 배치).
+   바뀌는 기능은 전 → 후 두 캡처로 보여 준다. PC·모바일 캡처는 <picture>로 나눈다 */
+.howto-feature {
+	display: grid;
+	gap: var(--space-5);
+	margin-block: var(--space-10);
+}
+/* 섹션은 not-content라 본문 스타일이 빠진다. 간격은 gap으로만 준다 */
+.howto-feature * {
+	margin: 0;
+}
+.howto-copy {
+	display: grid;
+	gap: var(--space-2);
+}
+.howto-step {
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--jsg-muted);
+}
+/* 본문 h2의 margin-top(.sl-markdown-content h2)을 이긴다 */
+.howto-copy h2 {
+	margin: 0;
+	font-size: var(--sl-text-2xl);
+	font-weight: 600;
+	line-height: 1.35;
+}
+.howto-copy p:not(.howto-step) {
+	line-height: 1.7;
+	color: var(--sl-color-gray-2);
+}
+.howto-visual {
+	display: grid;
+	place-items: center;
+	padding: var(--space-6) var(--space-4);
+	border-radius: var(--radius-2xl);
+	background: var(--sl-color-gray-6);
+}
+.howto-visual img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-lg);
+	background: #fff;
+	box-shadow: 0 4px 16px color-mix(in srgb, var(--sl-color-black) 8%, transparent);
+}
+/* 전 → 후: 기본은 위아래, .is-row는 넓은 화면에서 좌우 */
+.howto-change {
+	gap: var(--space-3);
+}
+.howto-change figure {
+	display: grid;
+	gap: var(--space-2);
+	justify-items: center;
+}
+.howto-change figcaption {
+	font-size: var(--sl-text-xs);
+	font-weight: 500;
+	color: var(--jsg-muted);
+}
+.howto-arrow {
+	width: 0.75rem;
+	height: 0.75rem;
+	border-right: 2px solid var(--jsg-muted);
+	border-bottom: 2px solid var(--jsg-muted);
+	transform: rotate(45deg);
+}
+@media (min-width: 50rem) {
+	.howto-feature {
+		gap: var(--space-6);
+	}
+	.howto-visual {
+		padding: var(--space-8);
+	}
+	/* 좌우 배치에서는 '누르기 전/누른 뒤' 글자를 같은 줄에 맞춘다 */
+	.howto-change.is-row {
+		grid-auto-flow: column;
+		align-items: start;
+		gap: var(--space-5);
+	}
+	.howto-change.is-row .howto-arrow {
+		align-self: center;
+		transform: rotate(-45deg);
 	}
 }
 

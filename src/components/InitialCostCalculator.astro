@@ -3,18 +3,18 @@
 import Ja from './Ja.astro';
 import { EXTRAS, PRESETS } from '../lib/initial-cost';
 
-const FX_EXAMPLE_NOTE = '예시 환율입니다. 송금 당일 환율로 고쳐 넣으세요.';
+const FX_EXAMPLE_NOTE = '예시 환율입니다. 송금하는 날 환율로 바꿔 입력해 주세요.';
 
-const STEPS = ['매달 내는 돈', '계약 조건', '입주일과 선불 집세', '그 밖의 비용', '원화 환산'];
+const STEPS = ['매달 내는 돈', '계약 조건', '입주일과 첫 달 집세', '그 밖의 비용', '원화 환산'];
 
 const SEGMENTS = [
 	{
-		name: 'shiki', label: '시키킨 (보증금)', ja: '敷金', reading: '시키킨', checked: '1',
+		name: 'shiki', label: '보증금', ja: '敷金', reading: '시키킨', checked: '1',
 		options: [['0', '0개월'], ['1', '1개월'], ['2', '2개월']],
 		help: '퇴거 때 정산하고 남은 돈을 돌려받습니다.',
 	},
 	{
-		name: 'rei', label: '레이킨 (사례금)', ja: '礼金', reading: '레이킨', checked: '1',
+		name: 'rei', label: '사례금', ja: '礼金', reading: '레이킨', checked: '1',
 		options: [['0', '0개월'], ['1', '1개월'], ['2', '2개월']],
 		help: '돌려받지 못합니다.',
 	},
@@ -24,7 +24,7 @@ const SEGMENTS = [
 		help: '세입자 한쪽에서 받는 상한은 원칙적으로 0.55개월분입니다. 세입자가 미리 승낙하면 최대 1.1개월분까지 받을 수 있습니다.',
 	},
 	{
-		name: 'guar', label: '보증회사 초회 보증료', ja: '保証料', reading: '호쇼료', checked: '0.5',
+		name: 'guar', label: '보증회사 이용료(초회)', ja: '保証料', reading: '호쇼료', checked: '0.5',
 		options: [['0', '없음'], ['0.35', '35%'], ['0.5', '50%'], ['1', '100%']],
 		help: '집세+관리비 기준입니다. 연대보증인을 세우면 "없음"을 고르세요.',
 	},
@@ -93,18 +93,18 @@ const SEGMENTS = [
 			</fieldset>
 
 			<fieldset id="cost-s3">
-				<legend>입주일과 선불 집세</legend>
+				<legend>입주일과 첫 달 집세</legend>
 				<div class="cost-stack">
 					<div class="cost-field">
-						<label for="cost-date">입주(계약 시작)일</label>
+						<label for="cost-date">입주일</label>
 						<input type="date" id="cost-date" />
-						<small>달 중간에 들어가면 그달 남은 날짜만큼 일할 계산합니다.</small>
+						<small>달 중간에 입주하면 남은 날짜만큼만 계산합니다.</small>
 					</div>
 					<div class="cost-field">
 						<span>다음 달 집세</span>
 						<label class="cost-toggle">
 							<input type="checkbox" id="cost-next" checked />
-							<span>계약할 때 같이 낸다<small>일본은 집세를 전달 말까지 미리 냅니다.</small></span>
+							<span>계약할 때 함께 냅니다<small>일본은 집세를 전달 말까지 미리 냅니다.</small></span>
 						</label>
 					</div>
 				</div>
@@ -148,16 +148,16 @@ const SEGMENTS = [
 		</form>
 
 		<section class="cost-card" id="cost-sheet" aria-labelledby="cost-sheet-title">
-			<div class="cost-card-head"><h2 id="cost-sheet-title">상세 견적</h2><span>예상</span></div>
-			<div class="cost-items-head" aria-hidden="true"><span>항목</span><span>조건</span><span>금액</span><span>구분</span></div>
+			<div class="cost-card-head"><h2 id="cost-sheet-title">상세 내역</h2><span>예상</span></div>
+			<div class="cost-items-head" aria-hidden="true"><span>항목</span><span>조건</span><span>금액</span><span>반환 여부</span></div>
 			<dl id="cost-items"></dl>
 			<p class="cost-card-foot" id="cost-items-foot"></p>
 		</section>
 		</div>
 
-		<aside class="cost-side" aria-label="입력 진행과 합계">
-			<nav class="cost-steps" aria-label="입력 진행">
-				<p>입력 진행</p>
+		<aside class="cost-side" aria-label="진행 상황과 합계">
+			<nav class="cost-steps" aria-label="진행 상황">
+				<p>진행 상황</p>
 				<ol>
 					{
 						STEPS.map((title, i) => (
@@ -180,12 +180,12 @@ const SEGMENTS = [
 				</div>
 				<div class="cost-split" aria-hidden="true"><div class="is-keep" id="cost-bar-keep"></div><div class="is-gone" id="cost-bar-gone"></div></div>
 				<div class="cost-legend">
-					<span><i class="is-keep"></i>나중에 돌려받을 수 있음 <b id="cost-keep">0엔</b></span>
-					<span><i class="is-gone"></i>돌려받지 못함 <b id="cost-gone">0엔</b></span>
+					<span><i class="is-keep"></i>돌려받는 돈 <b id="cost-keep">0엔</b></span>
+					<span><i class="is-gone"></i>돌려받지 못하는 돈 <b id="cost-gone">0엔</b></span>
 				</div>
 				<div class="cost-actions">
-					<button type="button" id="cost-share">견적 공유하기</button>
-					<button type="button" id="cost-reset" class="is-ghost">초기화하기</button>
+					<button type="button" id="cost-share">공유</button>
+					<button type="button" id="cost-reset" class="is-ghost">초기화</button>
 				</div>
 			</div>
 		</aside>
@@ -200,7 +200,7 @@ const SEGMENTS = [
 		<div class="cost-actions">
 			<button type="button" id="cost-img-share" hidden>이미지 공유</button>
 			<button type="button" id="cost-img-save" class="is-ghost">이미지 저장</button>
-			<button type="button" id="cost-copy" class="is-ghost">글로 복사</button>
+			<button type="button" id="cost-copy" class="is-ghost">텍스트 복사</button>
 		</div>
 		<div class="cost-status" id="cost-status" role="status"></div>
 	</dialog>
@@ -316,12 +316,12 @@ const SEGMENTS = [
 				if (!firstRender && prevAmounts.get(it.label) !== it.amount) row.classList.add('is-changed');
 				row.append(el('dt', 'cost-item-label', it.label), el('dd', 'cost-item-note', it.note), el('dd', 'cost-item-amount', yen(it.amount)));
 				const tag = el('dd', 'cost-item-tag', '');
-				if (it.amount) tag.append(el('span', `cost-tag ${it.keep ? 'is-keep' : 'is-gone'}`, it.keep ? '반환' : '미반환'));
+				if (it.amount) tag.append(el('span', `cost-tag ${it.keep ? 'is-keep' : 'is-gone'}`, it.keep ? '반환' : '반환 안 됨'));
 				row.append(tag);
 				return row;
 			}),
 		);
-		$('items-foot').textContent = `총 ${shownItems.length}개 항목 · 돌려받을 수 있는 돈 ${yen(r.keep)}`;
+		$('items-foot').textContent = `총 ${shownItems.length}개 항목 · 돌려받는 돈 ${yen(r.keep)}`;
 		prevAmounts = new Map(r.items.map((it) => [it.label, it.amount]));
 		return { s, r, fx, sub: $('sub').textContent ?? '' };
 	}
@@ -369,7 +369,7 @@ const SEGMENTS = [
 	};
 	$('fx').addEventListener('input', () => {
 		fxEdited = true;
-		$('fx-note').textContent = '직접 입력한 환율로 계산합니다. 「초기화하기」를 누르면 최신 환율로 돌아갑니다.';
+		$('fx-note').textContent = '직접 입력한 환율로 계산합니다. 「초기화」를 누르면 최신 환율로 돌아갑니다.';
 	});
 	fetch('https://api.frankfurter.dev/v1/latest?base=JPY&symbols=KRW', { signal: AbortSignal.timeout(5000) })
 		.then((res) => res.json())
@@ -379,7 +379,7 @@ const SEGMENTS = [
 			const [, m, d] = data.date.split('-').map(Number);
 			liveFx = {
 				value: rate.toFixed(1),
-				note: `${m}월 ${d}일 유럽중앙은행 기준환율입니다. 은행 송금 환율과 다르니 송금할 때 환율로 고쳐 넣으세요.`,
+				note: `${m}월 ${d}일 유럽중앙은행 기준환율입니다. 은행 송금 환율과 다르니 송금하는 날 환율로 바꿔 입력해 주세요.`,
 			};
 			if (fxEdited) return;
 			showFx();
@@ -416,7 +416,7 @@ const SEGMENTS = [
 			gone: yen(r.gone),
 			keepRatio: r.total ? r.keep / r.total : 0,
 			items: r.items.filter((it) => it.amount).map((it) => ({ label: it.label, amount: yen(it.amount) })),
-			footer: ['일본 정착 기초 가이드', location.host],
+			footer: ['일본 정착 가이드', location.host],
 		});
 		const file = new File([png], FILE_NAME, { type: 'image/png' });
 		URL.revokeObjectURL(image.src);
@@ -434,7 +434,7 @@ const SEGMENTS = [
 	$('img-share').addEventListener('click', () => {
 		const file = new File([png!], FILE_NAME, { type: 'image/png' });
 		navigator.share({ files: [file], text: pageUrl() }).catch((e) => {
-			if (e.name !== 'AbortError') status.textContent = '공유하지 못했습니다. 이미지 저장을 이용하세요.';
+			if (e.name !== 'AbortError') status.textContent = '공유하지 못했습니다. 이미지로 저장해 주세요.';
 		});
 	});
 
@@ -455,7 +455,7 @@ const SEGMENTS = [
 			'',
 			`합계: ${yen(r.total)} (집세의 ${r.months.toFixed(1)}개월분)`,
 			...(fx ? [`원화 ${man((r.total * fx) / 100)}`] : []),
-			`그중 돌려받을 수 있는 돈(시키킨): ${yen(r.keep)}`,
+			`그중 돌려받는 돈(보증금): ${yen(r.keep)}`,
 			'',
 			`계산해 보기: ${pageUrl()}`,
 		].join('\n');
@@ -465,13 +465,13 @@ const SEGMENTS = [
 			ta.className = 'cost-fallback';
 			ta.value = text;
 			ta.readOnly = true;
-			status.textContent = '자동 복사를 쓸 수 없습니다. 아래 내용을 길게 눌러 복사하세요.';
+			status.textContent = '자동 복사를 쓸 수 없습니다. 아래 내용을 길게 눌러 복사해 주세요.';
 			status.after(ta);
 			ta.select();
 		};
 		if (!navigator.clipboard) return fallback();
 		navigator.clipboard.writeText(text).then(() => {
-			status.textContent = '복사했습니다. 카카오톡이나 메모에 붙여 넣으세요.';
+			status.textContent = '복사했습니다. 카카오톡이나 메모에 붙여 넣어 주세요.';
 		}, fallback);
 	});
 
@@ -1152,10 +1152,10 @@ const SEGMENTS = [
 			color: var(--sl-color-gray-3);
 			font-size: var(--sl-text-xs);
 		}
-		/* 마지막 칸(구분)은 칩 폭 3rem + 금액과 띄우는 간격 */
+		/* 마지막 칸(구분)은 칩 폭 4rem + 금액과 띄우는 간격 */
 		.cost-items-head,
 		.cost-calc dl > div {
-			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) 6rem calc(3.75rem + var(--space-4));
+			grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.2fr) 6rem calc(4.75rem + var(--space-4));
 			grid-template-areas: 'label note amount tag';
 			gap: 0 var(--space-3);
 			align-items: center;

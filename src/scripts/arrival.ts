@@ -106,7 +106,7 @@ export function initArrival() {
 		const root = target.closest<HTMLElement>('[data-arrival]')!;
 		root.dataset.editing = 'false';
 		setArrival(null);
-		root.querySelector('[data-arrival-done]')!.textContent = '입국일을 지웠어요.';
+		root.querySelector('[data-arrival-done]')!.textContent = '입국일을 지웠습니다.';
 		const input = root.querySelector<HTMLInputElement>('[data-arrival-input]')!;
 		input.value = '';
 		input.focus();

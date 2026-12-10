@@ -7,10 +7,9 @@ import { formatDate, isStale } from '../../lib/taxonomy';
 
 // 아이콘은 BottomNav.astro와 같은 것. 할 일(/tasks/)은 시기별 할 일 소속
 const SECTIONS = [
-	{ prefix: '/tasks/', label: '시기별 할 일', href: '/', icon: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' },
-	{ prefix: '/topics/', label: '주제별 가이드', href: '/topics/', icon: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11' },
-	{ prefix: '/about/', label: '주제별 가이드', href: '/topics/', icon: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11' },
-	{ prefix: '/glossary/', label: '일본어 용어집', href: '/glossary/', icon: 'M5 5h14v10H9l-4 4z' },
+	{ prefix: '/tasks/', label: '체크리스트', href: '/', icon: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14' },
+	{ prefix: '/topics/', label: '가이드', href: '/topics/', icon: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11' },
+	{ prefix: '/glossary/', label: '용어 사전', href: '/glossary/', icon: 'M5 5h14v10H9l-4 4z' },
 ];
 const path = Astro.url.pathname;
 const section = SECTIONS.find((x) => path.startsWith(x.prefix) || (x.also && path.startsWith(x.also)));
@@ -35,9 +34,9 @@ const stale = lastVerified ? isStale(lastVerified) : false;
 	// 홈은 맨 아래(RallyMap)에 둔다
 	lastVerified && path !== '/' && (
 		<p class:list={['page-verified', { 'is-stale': stale }]}>
-			마지막 확인일:{" "}
+			최종 확인일:{" "}
 			<time datetime={lastVerified.toISOString().slice(0, 10)}>{formatDate(lastVerified)}</time>
-			{stale && <span> · 확인한 지 6개월이 넘어 바뀐 내용이 있을 수 있습니다.</span>}
+			{stale && <span> · 확인한 지 6개월이 지났습니다. 바뀐 내용이 있을 수 있습니다.</span>}
 		</p>
 	)
 }

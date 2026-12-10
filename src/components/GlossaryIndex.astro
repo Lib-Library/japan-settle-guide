@@ -10,8 +10,8 @@ const data = sections.flatMap(({ topic, terms }) =>
 ---
 
 <div class="glossary-filter not-content">
-	<label class="sr-only" for="glossary-q">용어 찾기</label>
-	<input id="glossary-q" class="glossary-q" type="search" placeholder="일본어·한글로 찾기" autocomplete="off" data-glossary-q />
+	<label class="sr-only" for="glossary-q">용어 검색</label>
+	<input id="glossary-q" class="glossary-q" type="search" placeholder="용어 검색" autocomplete="off" data-glossary-q />
 	<p class="glossary-hint" data-glossary-hint role="status" aria-live="polite" hidden></p>
 	<ul class="glossary-grid" data-glossary-results hidden></ul>
 </div>
@@ -58,7 +58,7 @@ const data = sections.flatMap(({ topic, terms }) =>
 			topics.hidden = Boolean(k);
 			if (!k) return;
 			const hit = index.filter((x) => x.key.includes(k)).map((x) => x.d);
-			hint.textContent = hit.length ? `${hit.length}개` : '찾는 용어가 없어요. 다른 말로 찾아 보세요.';
+			hint.textContent = hit.length ? `${hit.length}개` : '검색 결과가 없습니다. 다른 단어로 검색해 보세요.';
 			results.replaceChildren(
 				...hit.map((d) => {
 					const li = el('li', 'home-card glossary-card', '');

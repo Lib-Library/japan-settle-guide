@@ -183,7 +183,7 @@ assert.equal(parseLooseYmd('2026.2.30'), null);
 assert.equal(parseLooseYmd('2026.11'), null);
 assert.equal(parseLooseYmd(''), null);
 
-// 지금 시기: 입국 전날은 입국 전, 입국일·13일 뒤는 2주 이내, 14일 뒤는 첫 3개월, 1년 넘으면 첫 1년
+// 지금 시기: 입국 전날은 입국 전, 입국일·13일 뒤는 입국 후 2주, 14일 뒤는 입국 후 3개월, 1년 넘으면 입국 후 1년
 assert.equal(currentPhase('2026-12-01', '2026-11-30'), 'pre-arrival');
 assert.equal(currentPhase('2026-12-01', '2026-12-01'), 'arrival-2w');
 assert.equal(currentPhase('2026-12-01', '2026-12-14'), 'arrival-2w');

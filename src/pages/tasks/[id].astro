@@ -83,13 +83,13 @@ const rallyJson = toJson(rallyTasks);
 						<button type="button" class="stamp-slot" data-stamp-btn aria-label="완료하고 도장 찍기">여기에<br />도장 찍기</button>
 						<p class="stamp-panel-text">
 							<strong>완료했나요?{data.optional && <span class="task-tag">선택</span>}</strong>
-							<span>{data.optional ? '해당되는 사람만 하면 돼요. 완료한 일 개수에는 들어가지 않아요.' : '완료한 일에는 도장을 찍어 주세요.'}</span>
+							<span>{data.optional ? '해당하는 분만 하면 됩니다. 완료한 일 개수에는 포함되지 않습니다.' : '완료한 일에는 도장을 찍어 주세요.'}</span>
 						</p>
 					</div>
 					<div class="stamp-panel-done" data-stamp-done data-stamp-result hidden>
 						<span class="stamp-result-mark"><StampMark size="lg" sub="" date="" label="도장" tilt={-10} /></span>
 						<div class="stamp-panel-body">
-							<h3 class="stamp-result-title" tabindex="-1" data-sd-title>도장을 찍었어요</h3>
+							<h3 class="stamp-result-title" tabindex="-1" data-sd-title>도장을 찍었습니다</h3>
 							<p class="stamp-result-note" data-sd-note hidden></p>
 							<dl class="stamp-stats">
 								<div>
@@ -104,7 +104,7 @@ const rallyJson = toJson(rallyTasks);
 								</div>
 							</dl>
 							<a class="rally-btn" data-sd-continue href="/">다음 할 일 보기</a>
-							<button type="button" class="arrival-link" data-stamp-undo>완료 취소하기</button>
+							<button type="button" class="arrival-link" data-stamp-undo>완료 취소</button>
 						</div>
 					</div>
 				</div>
@@ -136,7 +136,7 @@ const rallyJson = toJson(rallyTasks);
 						<section class="stage-section task-page-card" id="stage-bring" aria-labelledby="bring-title">
 							<div class="task-page-card-head">
 								<h2 id="bring-title">준비물</h2>
-								<ProgressBar ids={bringIds} label="챙김" />
+								<ProgressBar ids={bringIds} label="챙긴 준비물" />
 							</div>
 							<ul class="task-bring">
 								{data.bring.map((b, i) => (
@@ -194,13 +194,13 @@ const rallyJson = toJson(rallyTasks);
 						<a class="task-pager-link is-next" data-next-link href={upNext ? `/tasks/${upNext.id}/` : '/'}>
 							<span class="task-pager-text">
 								<span class="task-pager-label">다음 할 일</span>
-								<span class="task-pager-title" data-next-title>{upNext?.title ?? '시기별 할 일 보기'}</span>
-								<span class="task-pager-phase" data-next-phase>{upNext?.phaseLabel ?? '모든 할 일을 마쳤어요'}</span>
+								<span class="task-pager-title" data-next-title>{upNext?.title ?? '체크리스트 보기'}</span>
+								<span class="task-pager-phase" data-next-phase>{upNext?.phaseLabel ?? '모든 할 일을 마쳤습니다'}</span>
 							</span>
 						</a>
 					</nav>
 					<p class="task-page-links">
-						<a class="reset-btn" href={`/#t-${task.id}`}>목록으로 돌아가기</a>
+						<a class="reset-btn" href={`/#t-${task.id}`}>목록으로</a>
 					</p>
 				</section>
 

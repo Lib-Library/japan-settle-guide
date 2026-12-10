@@ -1,11 +1,11 @@
 // 시기(phase)와 주제(topic)의 목록. 새 주제를 추가하려면 여기에 한 줄 추가한다.
 
 export const PHASES = [
-	{ id: 'pre-arrival', label: '입국 전', href: '/#pre-arrival', tagline: '입국 전' },
-	{ id: 'arrival-2w', label: '입국 후 2주 이내', href: '/#arrival-2w', tagline: '입국 후 2주 이내' },
-	{ id: 'first-3m', label: '첫 3개월', href: '/#first-3m', tagline: '첫 3개월' },
-	{ id: 'first-1y', label: '첫 1년', href: '/#first-1y', tagline: '첫 1년' },
-	{ id: 'leaving', label: '귀국할 때', href: '/#leaving', tagline: '귀국할 때' },
+	{ id: 'pre-arrival', label: '입국 전', href: '/#pre-arrival', tagline: '입국 전에 할 일' },
+	{ id: 'arrival-2w', label: '입국 후 2주', href: '/#arrival-2w', tagline: '입국 후 2주 안에 할 일' },
+	{ id: 'first-3m', label: '입국 후 3개월', href: '/#first-3m', tagline: '입국 후 3개월 안에 할 일' },
+	{ id: 'first-1y', label: '입국 후 1년', href: '/#first-1y', tagline: '입국 후 1년 안에 할 일' },
+	{ id: 'leaving', label: '귀국 준비', href: '/#leaving', tagline: '귀국 전후에 할 일' },
 ] as const;
 
 export const TOPICS = [
@@ -13,12 +13,12 @@ export const TOPICS = [
 	{ id: 'registration', label: '주민등록·마이넘버·재류카드' },
 	{ id: 'housing', label: '주거' },
 	{ id: 'finance', label: '금융' },
-	{ id: 'living', label: '통신·생활 인프라' },
+	{ id: 'living', label: '통신·생활' },
 	{ id: 'insurance-tax', label: '사회보험·세금' },
 	{ id: 'work', label: '회사 생활' },
 	{ id: 'health-safety', label: '의료·재난 대비' },
-	{ id: 'korea', label: '한국과의 연결' },
-	{ id: 'transport', label: '이동·교통' },
+	{ id: 'korea', label: '한국 관련 절차' },
+	{ id: 'transport', label: '교통' },
 	{ id: 'family', label: '가족 동반' },
 ] as const;
 
@@ -29,25 +29,25 @@ export const TOPICS = [
 export const PHASE_STEPS: Record<(typeof PHASES)[number]['id'], { label: string; maxOrder: number }[]> = {
 	'pre-arrival': [
 		{ label: '병역·비자', maxOrder: 10 },
-		{ label: '한국 쪽 정리 (주민등록·연금·건강보험·세금)', maxOrder: 35 },
+		{ label: '한국에서 할 일 (주민등록·연금·건강보험·세금)', maxOrder: 35 },
 		{ label: '사택 확인·집 구하기', maxOrder: 45 },
 		{ label: '이삿짐·입국', maxOrder: Infinity },
 	],
 	'arrival-2w': [
-		{ label: '입주한 날', maxOrder: 9 },
+		{ label: '입주 당일', maxOrder: 9 },
 		{ label: '전입신고', maxOrder: 10 },
 		{ label: '회사 서류·사회보험', maxOrder: 35 },
-		{ label: '휴대폰 → 은행 계좌', maxOrder: 40 },
-		{ label: '동네 규칙·긴급 연락처', maxOrder: Infinity },
+		{ label: '휴대폰·은행 계좌', maxOrder: 40 },
+		{ label: '생활 규칙·긴급 연락처', maxOrder: Infinity },
 	],
 	'first-3m': [
-		{ label: '한국 쪽 등록', maxOrder: 6 },
+		{ label: '한국에 신고하기', maxOrder: 6 },
 		{ label: '마이넘버·인터넷·송금', maxOrder: 30 },
-		{ label: '병원·재난·교통 대비', maxOrder: Infinity },
+		{ label: '병원·재난·교통 준비', maxOrder: Infinity },
 	],
 	'first-1y': [
 		{ label: '세금', maxOrder: 30 },
-		{ label: '바뀐 정보 알리기·면허', maxOrder: Infinity },
+		{ label: '변경 신고·운전면허', maxOrder: Infinity },
 	],
 	leaving: [
 		{ label: '출국 전 (일본에서)', maxOrder: 20 },

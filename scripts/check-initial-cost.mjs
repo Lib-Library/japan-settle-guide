@@ -20,17 +20,17 @@ const std = calcCost(input(PRESETS.std));
 assert.equal(std.total, 478000);
 assert.equal(std.keep, 85000);
 assert.equal(std.gone, 393000);
-assert.equal(amount(std, '4월 일할 집세'), 45000);
+assert.equal(amount(std, '4월 집세 (입주일부터)'), 45000);
 assert.equal(amount(std, '5월 집세'), 90000);
 
-// UR: 시키킨 + 일할 집세만
+// UR: 보증금 + 입주 달 집세만
 const ur = calcCost(input(PRESETS.ur));
 assert.equal(ur.total, 170000 + 45000);
 
 // 12월 입주의 다음 달은 1월
 assert.ok(amount(calcCost(input(PRESETS.std, { date: '2026-12-01' })), '1월 집세'));
 // 윤년 2월
-assert.equal(amount(calcCost(input(PRESETS.std, { date: '2028-02-29' })), '2월 일할 집세'), Math.floor(90000 / 29));
+assert.equal(amount(calcCost(input(PRESETS.std, { date: '2028-02-29' })), '2월 집세 (입주일부터)'), Math.floor(90000 / 29));
 // 소수 곱셈 오차로 1엔 모자라면 안 된다
 for (let rent = 10000; rent <= 300000; rent += 100) {
 	const r = calcCost(input(PRESETS.std, { rent, mgmt: 0, fee: 0.55 }));

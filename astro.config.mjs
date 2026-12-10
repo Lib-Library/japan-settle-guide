@@ -28,8 +28,8 @@ export default defineConfig({
 	},
 	integrations: [
 		starlight({
-			title: '일본 정착 기초 가이드',
-			description: '일본 기업에 입사한 한국인을 위한 입국 전부터 첫 1년까지의 정착 체크리스트',
+			title: '일본 정착 가이드',
+			description: '일본 기업에 입사한 한국인을 위한 입국 전부터 입국 후 1년까지의 정착 체크리스트',
 			// 한국어가 기본(루트 경로). 일본어 버전은 src/content/docs/ja/ 에 파일을 추가하고
 			// 아래 ja 항목의 주석을 풀면 된다. 번역이 없는 페이지는 한국어로 표시된다.
 			defaultLocale: 'root',

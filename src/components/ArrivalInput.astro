@@ -11,7 +11,7 @@ const { id, showCta = true } = Astro.props;
 
 <div class="arrival not-content" data-arrival>
 	<form class="arrival-form" data-arrival-form novalidate>
-		<label class="arrival-label" for={id}>내 입국일 (예정일도 괜찮아요)</label>
+		<label class="arrival-label" for={id}>내 입국일 (예정일도 괜찮습니다)</label>
 		<div class="arrival-row">
 			<div class="datepicker" data-datepicker>
 				<input
@@ -41,15 +41,15 @@ const { id, showCta = true } = Astro.props;
 			</div>
 			<button type="submit" class="arrival-submit">마감일 보기</button>
 		</div>
-		<p class="arrival-error" data-arrival-error role="alert" hidden>입국일을 2026.12.01처럼 넣거나 달력에서 골라 주세요.</p>
-		<p class="arrival-hint" id={`${id}-hint`}>예: 2026.12.01 · 입력한 날짜는 이 브라우저에만 저장돼요.</p>
+		<p class="arrival-error" data-arrival-error role="alert" hidden>입국일을 2026.12.01 형식으로 입력하거나 달력에서 선택해 주세요.</p>
+		<p class="arrival-hint" id={`${id}-hint`}>예: 2026.12.01 · 입력한 날짜는 이 브라우저에만 저장됩니다.</p>
 		<button type="button" class="arrival-link" data-arrival-clear hidden>입국일 지우기</button>
 		<p class="arrival-done" data-arrival-done role="status"></p>
 	</form>
 	<div class="arrival-set" data-arrival-set hidden>
 		<p class="arrival-summary" data-arrival-summary tabindex="-1"></p>
 		<div class="arrival-actions">
-			{showCta && <a class="arrival-cta" href="/">시기별 할 일 보기 →</a>}
+			{showCta && <a class="arrival-cta" href="/">체크리스트 보기 →</a>}
 			<button type="button" class="arrival-link" data-arrival-edit>바꾸기</button>
 		</div>
 	</div>

@@ -5,7 +5,8 @@ import { getArrival, onArrivalChange } from './arrival';
 import { BADGE, downloadScheduleIcs } from './calendar';
 import { getProgress, PROGRESS_EVENT } from './checklist';
 
-const STATE_TEXT = { done: '도장 찍음', now: '지금 할 일', todo: '남음' } as const;
+const STATE_TEXT = { done: '완료', now: '지금 할 일', todo: '미완료' } as const;
+const LATE_TEXT = { 지남: '기한 지남', 확인: '날짜 확인' } as const;
 
 /** 지금 할 일 카드의 [data-b-*] 칸을 할 일로 채운다 */
 function fillTask(el: Element, t: RallyTask, arrival: string | null, today: string) {
@@ -107,7 +108,7 @@ export function initRally() {
 			when.dataset.overdue = String(show && item!.date! < today);
 			when.textContent = show ? [`${dLabel(daysBetween(today, item!.date!))} · ${toDots(item!.date!).slice(5)}까지`, BADGE[item!.kind]].filter(Boolean).join(' · ') : '';
 			late.hidden = !label || (label === '지남' && show);
-			late.textContent = label ?? '';
+			late.textContent = label ? LATE_TEXT[label] : '';
 		});
 
 		root.querySelectorAll<HTMLElement>('[data-rally-tab]').forEach((tab) => {
@@ -126,7 +127,7 @@ export function initRally() {
 			const left = counts.optionalTotal - counts.optionalDone;
 			const opt = finish.querySelector<HTMLElement>('[data-rally-finish-opt]')!;
 			opt.hidden = left === 0;
-			opt.textContent = `선택 항목 ${left}개가 남아 있어요. 해당될 때만 하면 돼요.`;
+			opt.textContent = `선택 항목 ${left}개가 남아 있습니다. 해당될 때만 하면 됩니다.`;
 		}
 		const ics = root.querySelector<HTMLElement>('[data-rally-ics]');
 		if (ics) ics.hidden = !arrival;

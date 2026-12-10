@@ -161,7 +161,7 @@ export function arrivalSummary(arrival: string, today: string): string {
 	return `입국 후 ${d + 1}일째`;
 }
 
-/** 입국일 기준 지금 시기: 권장 시기(PHASE_WINDOW_DAYS)를 아직 안 넘긴 첫 시기. 1년이 지나도 '첫 1년'에 둔다. */
+/** 입국일 기준 지금 시기: 권장 시기(PHASE_WINDOW_DAYS)를 아직 안 넘긴 첫 시기. 1년이 지나도 '입국 후 1년'에 둔다. */
 export function currentPhase(arrival: string, today: string): string {
 	const d = daysBetween(arrival, today);
 	for (const [phase, days] of Object.entries(PHASE_WINDOW_DAYS)) {

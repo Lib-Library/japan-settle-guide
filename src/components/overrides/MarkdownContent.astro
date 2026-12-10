@@ -17,7 +17,7 @@ const guide = topicOf(path.match(/^\/glossary\/([^/]+)\/$/)?.[1] ?? '');
 {
 	backHref && (
 		<p class="task-page-links not-content">
-			<a class="reset-btn" href={backHref}>목록으로 돌아가기</a>
+			<a class="reset-btn" href={backHref}>목록으로</a>
 			{guide && (
 				<a class="reset-btn is-primary" href={`/topics/${guide.id}/`}>
 					{guide.label} 가이드 보기

@@ -32,8 +32,8 @@ const byId = (id) => TASKS.find((x) => x.id === id);
 // 묶기: 구간 5개와 번호, 구간 안은 order 순, 할 일이 없는 단계는 뺀다
 assert.deepEqual(phases.map((p) => p.no), [1, 2, 3, 4, 5]);
 assert.deepEqual(phases[0].tasks.map((x) => x.id), ['army', 'coe']);
-assert.deepEqual(phases[1].steps.map((s) => s.label), ['입주한 날', '전입신고', '휴대폰 → 은행 계좌']);
-assert.equal(phases[1].tagline, '입국 후 2주 이내');
+assert.deepEqual(phases[1].steps.map((s) => s.label), ['입주 당일', '전입신고', '휴대폰·은행 계좌']);
+assert.equal(phases[1].tagline, '입국 후 2주 안에 할 일');
 assert.deepEqual(phases[3].tasks, []);
 
 // 지그재그 가로 위치 (반복)
@@ -49,7 +49,7 @@ assert.equal(phaseComplete(phases[0], done('coe')), true);
 assert.equal(phaseComplete(phases[0], done('army')), false);
 assert.equal(phaseComplete(phases[3], done()), false);
 
-// 지금 구간: 입국일이 있으면 입국일 기준 (미래 입국일 → 입국 전, 1년 넘음 → 첫 1년)
+// 지금 구간: 입국일이 있으면 입국일 기준 (미래 입국일 → 입국 전, 1년 넘음 → 입국 후 1년)
 assert.equal(activePhase(phases, done(), '2026-11-24', '2026-11-29'), 'arrival-2w');
 assert.equal(activePhase(phases, done(), '2026-12-24', '2026-11-29'), 'pre-arrival');
 assert.equal(activePhase(phases, done(), '2025-01-01', '2026-11-29'), 'first-1y');

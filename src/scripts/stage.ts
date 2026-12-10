@@ -28,11 +28,11 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const complete = fresh && phaseComplete(phase, done);
 		$('[data-stamp-sub]').textContent = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
 		$('[data-stamp-date]').textContent = toDots(todayYmd());
-		$('[data-sd-title]').textContent = complete ? `${phase.label}을 모두 마쳤어요` : `${me.short} 도장을 찍었어요`;
+		$('[data-sd-title]').textContent = complete ? `${phase.label} 할 일을 모두 마쳤습니다` : `${me.short} 도장을 찍었습니다`;
 		const item = dueItem();
 		const left = item?.date && item.kind !== 'window' ? daysBetween(todayYmd(), item.date) : 0;
 		$('[data-sd-note]').hidden = left <= 0;
-		$('[data-sd-note]').textContent = left > 0 ? `기한 ${left}일을 남기고 끝냈어요.` : '';
+		$('[data-sd-note]').textContent = left > 0 ? `기한보다 ${left}일 먼저 끝냈습니다.` : '';
 		const mine = counts.byPhase[phase.id];
 		const show = (key: string, d: number, t: number) => {
 			$(`[data-sd-${key}]`).textContent = `${d} / ${t}`;
@@ -45,7 +45,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const nx = nextInMap(phases, id, done);
 		const go = $<HTMLAnchorElement>('[data-sd-continue]');
 		go.href = nx ? `/tasks/${nx.id}/` : '/';
-		go.textContent = nx ? '다음 할 일 보기' : '시기별 할 일 보기';
+		go.textContent = nx ? '다음 할 일 보기' : '체크리스트 보기';
 		go.title = nx ? nx.title : '';
 	}
 

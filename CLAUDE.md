@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# 일본 정착 기초 가이드
+# 일본 정착 가이드
 
 일본 기업에 입사해 처음 일본에 오는 한국인을 위한 시기별 정착 체크리스트. Astro 7 + Starlight 정적 사이트, 한국어 단일 로케일. 콘텐츠 작성 규칙의 원본은 `CONTRIBUTING.md`이며, 아래는 그 요약과 코드 구조다.
 
@@ -23,7 +23,7 @@
 - `src/components/` — RallyMap(홈 `/`·시기별 할 일: 시기 탭 + 고른 시기의 할 일 목록, 탭은 주소 `#시기id`·`#t-할일id`와 연동, 계산은 `src/lib/rally.ts`)/StampMark(도장)/TopicGuide(`/topics/`)/BottomNav(모바일 하단 탭바, `overrides/SkipLink.astro`로 body에 붙임)/TaskRow(체크리스트 한 줄, 내 일정과 같은 마크업. 주제 페이지는 `readonly` 링크 목록)/TaskList/Rows·Row·Stat(주제 페이지 구성 요소, CONTRIBUTING.md 참고)/ProgressBar/Sources/Ja/ExpertNote/VerifyText, `overrides/`는 Starlight 컴포넌트 교체. 검색은 쓰지 않는다(`astro.config.mjs`의 `pagefind: false`)
 - `src/plugins/remark-verify.mjs` — 본문 `[확인 필요]` → 배지 (`astro.config.mjs`에서 unified 처리기로 등록)
 - `src/scripts/checklist.ts` — 진행 상황을 localStorage(`jsg:progress:v1`)에 저장. 서버·계정 없음
-- 왼쪽 사이드바는 쓰지 않는다(`src/routeData.ts`가 끔). 주요 메뉴 3개(시기별 할 일·주제별 가이드·용어집)는 `src/lib/nav.ts` 하나를 헤더(`overrides/SocialIcons.astro`)와 하단 탭(`BottomNav.astro`)이 같이 쓴다. 소개는 모든 페이지 맨 아래 푸터(`overrides/Footer.astro`)에서 들어간다
+- 왼쪽 사이드바는 쓰지 않는다(`src/routeData.ts`가 끔). 주요 메뉴 3개(체크리스트·가이드·용어 사전)는 `src/lib/nav.ts` 하나를 헤더(`overrides/SocialIcons.astro`)와 하단 탭(`BottomNav.astro`)이 같이 쓴다. 소개는 모든 페이지 맨 아래 푸터(`overrides/Footer.astro`)에서 들어간다
 - 디자인: KRDS(`krds-uiux`) 토큰(`krds_tokens.css`)을 `customCss`로 불러오고 `src/styles/custom.css`에서 Starlight 변수에 연결. KRDS 토큰은 라이트 전용이라 다크는 같은 팔레트의 어두운 단계로 직접 지정
 - 디자인 규칙(`custom.css` 맨 위 변수): 모서리는 `--radius-sm`~`--radius-2xl`(알약 999px·원 50%만 예외), 간격은 4px 격자 `--space-*`(gap·padding·margin; 같은 정보는 8~12로 붙이고 다른 묶음 사이는 24 이상으로 띄운다), 글씨 굵기는 400·500·600만(도장 글자 `.stamp-char`·`.stamp-date`만 700). 새 스타일은 이 값만 쓴다
 - `src/pages/tasks/[id].astro` — 할 일 개별 페이지 (URL = tasks 파일명). `src/scripts/stage.ts` — 할 일 페이지의 도장 받기
@@ -38,7 +38,7 @@
 1. **tasks 파일명은 변경 금지.** 파일명이 체크 상태 저장 키다. 영어 소문자·숫자·하이픈만.
 2. **제도·금액·기한은 공식 출처(정부·지자체·대사관 등) 링크 필수**, 블로그·커뮤니티 불가. 불확실하면 `[확인 필요]`.
 3. 공식 출처와 재대조하면 `lastVerified`를 갱신. 세무·연금·법률 판단이 필요하면 `needsExpert: true`.
-4. 서비스·회사 추천은 `**이 사이트의 추천입니다.**`로 명시하고 등록·인가 여부를 적되, 수수료 같은 변동 수치는 쓰지 않는다.
+4. 서비스·회사 추천은 `**이 서비스의 추천입니다.**`로 명시하고 등록·인가 여부를 적되, 수수료 같은 변동 수치는 쓰지 않는다.
 5. 모바일 기준: 3열 이상 표 금지(2열 표·목록 사용), 절차는 번호 목록.
 6. 일본어는 `原語(한글 독음)` 형식, 국립국어원 표기법(장음 생략, 어두 か·た행 예사소리, つ→쓰). MDX에서는 `<Ja t="" r="" />`. 새 용어는 `src/content/glossary.yaml`에도 추가.
 7. `STALE_AFTER_DAYS`(taxonomy.ts)와 `STALE_DAYS`(check-content.mjs)는 같은 값(183)으로 유지.
