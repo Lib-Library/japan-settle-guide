@@ -25,3 +25,4 @@ pnpm-debug.log*
 !.omc/specs/
 .superpowers/
 .playwright-mcp/
+.agents/
