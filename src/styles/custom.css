@@ -2921,10 +2921,17 @@ body {
 
 /* ── 다듬기: 파랑 하나, 굵기 줄이기, 알약 조용하게, 중복 제목 줄이기 ── */
 :root[data-theme='light'] {
+	text-wrap: pretty; /* 오른쪽 좁은 칸에서 마지막 줄에 한두 어절만 남는 것을 막는다 */
 	--sl-color-text-accent: var(--jsg-indigo);
 	--sl-color-accent: var(--jsg-indigo);
 }
 .site-title {
+.rally-guide ol {
+	margin: 0 0 var(--space-3);
+}
+.rally-guide p a {
+	white-space: nowrap; /* 짧은 링크 문구('입국 후 3개월')가 두 줄로 끊겨 밑줄이 갈라지지 않게 */
+}
 	color: var(--sl-color-white);
 	font-weight: 600;
 }
