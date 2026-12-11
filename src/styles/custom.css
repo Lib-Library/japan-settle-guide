@@ -3633,59 +3633,20 @@ body {
 	line-height: var(--leading-body);
 	color: var(--sl-color-gray-2);
 }
+/* 이미지는 '페이지 일부 + 떠 있는 카드' 합성본(배경 투명, 그림자·둥근 모서리 포함). 회색 상자는 여기서 그리고 넘치는 곳을 자른다 */
 .howto-visual {
-	display: grid;
-	place-items: center;
-	padding: var(--space-6) var(--space-4);
+	overflow: hidden;
 	border-radius: var(--radius-2xl);
 	background: var(--sl-color-gray-6);
 }
 .howto-visual img {
 	display: block;
-	max-width: 100%;
+	width: 100%;
 	height: auto;
-	border: 1px solid var(--sl-color-hairline);
-	border-radius: var(--radius-lg);
-	background: var(--krds-color-light-gray-0); /* 스크린샷은 다크 모드에서도 흰 바탕 */
-	box-shadow: 0 4px 16px color-mix(in srgb, var(--sl-color-black) 8%, transparent);
-}
-/* 전 → 후: 기본은 위아래, .is-row는 넓은 화면에서 좌우 */
-.howto-change {
-	gap: var(--space-3);
-}
-.howto-change figure {
-	display: grid;
-	gap: var(--space-2);
-	justify-items: center;
-}
-.howto-change figcaption {
-	font-size: var(--sl-text-xs);
-	font-weight: 500;
-	color: var(--jsg-muted);
-}
-.howto-arrow {
-	width: 0.75rem;
-	height: 0.75rem;
-	border-right: 2px solid var(--jsg-muted);
-	border-bottom: 2px solid var(--jsg-muted);
-	transform: rotate(45deg);
 }
 @media (min-width: 50rem) {
 	.howto-feature {
 		gap: var(--space-6);
-	}
-	.howto-visual {
-		padding: var(--space-8);
-	}
-	/* 좌우 배치에서는 '누르기 전/누른 뒤' 글자를 같은 줄에 맞춘다 */
-	.howto-change.is-row {
-		grid-auto-flow: column;
-		align-items: start;
-		gap: var(--space-5);
-	}
-	.howto-change.is-row .howto-arrow {
-		align-self: center;
-		transform: rotate(-45deg);
 	}
 }
 
@@ -3731,6 +3692,11 @@ main:has(> .content-panel .site-footer) {
 }
 .site-footer p {
 	margin: 0;
+}
+.site-footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-4);
 }
 .site-footer-link {
 	width: fit-content;

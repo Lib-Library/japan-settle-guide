@@ -31,8 +31,8 @@ const stale = lastVerified ? isStale(lastVerified) : false;
 }
 <Default />
 {
-	// 홈은 맨 아래(RallyMap)에 둔다
-	lastVerified && path !== '/' && (
+	// 홈은 맨 아래(RallyMap)에 둔다. 이용 방법은 제도·금액이 없는 화면 안내라 확인일을 보이지 않는다
+	lastVerified && path !== '/' && path !== '/how-to/' && (
 		<p class:list={['page-verified', { 'is-stale': stale }]}>
 			최종 확인일:{" "}
 			<time datetime={lastVerified.toISOString().slice(0, 10)}>{formatDate(lastVerified)}</time>
