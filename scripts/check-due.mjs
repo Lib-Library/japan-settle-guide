@@ -115,7 +115,7 @@ assert.deepEqual(
 	['tennyu', 'photo'],
 );
 
-// 할 일 페이지의 다음 할 일: 지금 할 일 바로 뒤의 남은 일 → 뒤에 없으면 앞에 남긴 일, 선택 항목도 포함
+// 할 일 페이지의 다음 할 일: 완료 여부와 상관없이 순서상 바로 다음, 선택 항목도 포함. 마지막은 없다
 const flow = [
 	{ id: 'a1', phase: 'pre-arrival' },
 	{ id: 'b1', phase: 'arrival-2w' },
@@ -123,12 +123,11 @@ const flow = [
 	{ id: 'c0', phase: 'first-3m', optional: true },
 	{ id: 'c1', phase: 'first-3m' },
 ];
-assert.equal(nextTask(flow, 'b1', new Set()).id, 'b2');
-assert.equal(nextTask(flow, 'b2', new Set()).id, 'c0');
-assert.equal(nextTask(flow, 'b2', new Set(['b1'])).id, 'c0');
-assert.equal(nextTask(flow, 'c0', new Set()).id, 'c1');
-assert.equal(nextTask(flow, 'c1', new Set(['b1', 'b2'])).id, 'a1');
-assert.equal(nextTask(flow, 'a1', new Set(['b1', 'b2', 'c0', 'c1'])), undefined);
+assert.equal(nextTask(flow, 'a1').id, 'b1');
+assert.equal(nextTask(flow, 'b1').id, 'b2');
+assert.equal(nextTask(flow, 'b2').id, 'c0');
+assert.equal(nextTask(flow, 'c0').id, 'c1');
+assert.equal(nextTask(flow, 'c1'), undefined);
 
 // 표시 문구
 assert.equal(relLabel(6), '6일 남음');

@@ -58,7 +58,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		show('phase', mine.done, mine.total);
 		show('all', counts.done, counts.total);
 		// 이어서 할 일이 없으면 버튼은 시기별 할 일 목록으로
-		const nx = nextInMap(phases, id, done);
+		const nx = nextInMap(phases, id);
 		const go = $<HTMLAnchorElement>('[data-sd-continue]');
 		if (isLast) return go.setAttribute('hidden', ''); // 마지막 할 일: 이어지는 일이 없어 버튼을 두지 않는다
 		go.href = nx ? `/tasks/${nx.id}/` : '/';

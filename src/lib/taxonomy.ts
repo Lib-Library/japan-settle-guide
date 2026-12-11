@@ -78,15 +78,9 @@ export const isStale = (d: Date, now = new Date()) =>
 	now.getTime() - d.getTime() > STALE_AFTER_DAYS * 24 * 60 * 60 * 1000;
 
 /**
- * 할 일 페이지의 "다음 할 일": 지금 할 일 바로 뒤 순서에서 아직 안 한 첫 일. 뒤에 없으면 앞에 남긴 일.
+ * 할 일 페이지의 "다음 할 일": 완료 여부와 상관없이 시기·순서상 바로 다음 일. 마지막이면 없다.
  * tasks는 시기·순서대로 정렬되어 있어야 한다. 선택 항목도 순서대로 포함한다.
  */
-export function nextTask<T extends { id: string; phase: string; optional?: boolean }>(
-	tasks: T[],
-	currentId: string,
-	done: ReadonlySet<string>,
-): T | undefined {
-	const here = tasks.findIndex((t) => t.id === currentId);
-	const left = tasks.filter((t) => t.id !== currentId && !done.has(t.id));
-	return left.find((t) => tasks.indexOf(t) > here) ?? left[0];
+export function nextTask<T extends { id: string }>(tasks: T[], currentId: string): T | undefined {
+	return tasks[tasks.findIndex((t) => t.id === currentId) + 1];
 }

@@ -144,5 +144,5 @@ export function lateLabel(t: RallyTask, done: Done, arrival: string | null, toda
 }
 
 /** 지도 순서(구간 → 단계 → order)로 본 다음 스테이지. tasks의 입력 순서에 기대지 않는다 */
-export const nextInMap = (phases: RallyPhase[], id: string, done: Done): RallyTask | undefined =>
-	nextTask(phases.flatMap((p) => p.tasks), id, done);
+export const nextInMap = (phases: RallyPhase[], id: string): RallyTask | undefined =>
+	nextTask(phases.flatMap((p) => p.tasks), id);
