@@ -24,6 +24,13 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 			<StampMark size="sm" label="" />
 			완료한 일 <b data-rally-done>0</b>
 			<span class="rally-count-total">/ {tasks.filter((t) => !t.optional).length}</span>
+			{
+				tasks.some((t) => t.optional) && (
+					<span class="rally-count-opt">
+						선택 <b data-rally-opt-done>0</b> / {tasks.filter((t) => t.optional).length}
+					</span>
+				)
+			}
 		</span>
 		<span class="rally-top-actions">
 			{ARRIVAL_ENABLED && <button type="button" class="rally-ics" data-rally-ics hidden>캘린더에 추가</button>}
@@ -129,7 +136,10 @@ const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true })
 											<br />
 											선택 항목은 제외합니다.
 									</p>
-									<p class="rally-goal-text rally-goal-done">{p.label} 할 일을 모두 마쳤습니다.</p>
+									<p class="rally-goal-text rally-goal-done">
+										{p.label} 할 일을 모두 마쳤습니다.
+										<span class="rally-goal-opt" data-rally-goal-opt hidden />
+									</p>
 								</div>
 							</section>
 						);

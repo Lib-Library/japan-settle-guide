@@ -2211,6 +2211,20 @@ body {
 	font-weight: 500;
 	color: var(--jsg-muted);
 }
+.rally-count-opt {
+	margin-left: var(--space-2);
+	font-size: var(--sl-text-sm);
+	font-weight: 500;
+	color: var(--jsg-muted);
+}
+.rally-goal-opt {
+	display: block;
+	font-weight: 400;
+	color: var(--jsg-muted);
+}
+.rally-goal-opt[hidden] {
+	display: none;
+}
 .rally-foot {
 	display: grid;
 	justify-items: start;
@@ -3291,6 +3305,11 @@ body {
 	font-size: var(--sl-text-sm);
 	color: var(--jsg-muted);
 }
+.stamp-panel-text .arrival-link {
+	justify-self: start;
+	padding-inline: 0;
+	font-size: var(--sl-text-sm);
+}
 .stamp-panel-done {
 	display: grid;
 	grid-template-columns: auto minmax(0, 1fr);
@@ -3330,6 +3349,9 @@ body {
 		grid-template-columns: minmax(0, 1fr);
 		justify-items: center;
 		text-align: center;
+	}
+	.stamp-panel-text .arrival-link {
+		justify-self: center;
 	}
 	.stamp-slot {
 		width: 9rem;

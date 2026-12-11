@@ -85,6 +85,9 @@ const rallyJson = toJson(rallyTasks);
 						<p class="stamp-panel-text">
 							<strong>완료했나요?{data.optional && <span class="task-tag">선택</span>}</strong>
 							<span>{data.optional ? '해당하는 분만 하면 됩니다. 완료한 일 개수에는 포함되지 않습니다.' : '완료한 일에는 도장을 찍어 주세요.'}</span>
+							{data.optional && !isLast && (
+								<a class="arrival-link" href={upNext ? `/tasks/${upNext.id}/` : '/'}>해당하지 않으면 다음 할 일 보기</a>
+							)}
 						</p>
 					</div>
 					<div class="stamp-panel-done" data-stamp-done data-stamp-result hidden>

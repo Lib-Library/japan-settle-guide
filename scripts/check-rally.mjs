@@ -86,9 +86,9 @@ assert.equal(c.done, 1);
 assert.equal(c.total, 7);
 assert.equal(c.optionalDone, 1);
 assert.equal(c.optionalTotal, 1);
-assert.deepEqual(c.byPhase['arrival-2w'], { done: 1, total: 4 });
-assert.deepEqual(c.byPhase['pre-arrival'], { done: 0, total: 1 });
-assert.deepEqual(c.byPhase['first-1y'], { done: 0, total: 0 });
+assert.deepEqual(c.byPhase['arrival-2w'], { done: 1, total: 4, optionalDone: 0, optionalTotal: 0 });
+assert.deepEqual(c.byPhase['pre-arrival'], { done: 0, total: 1, optionalDone: 1, optionalTotal: 1 });
+assert.deepEqual(c.byPhase['first-1y'], { done: 0, total: 0, optionalDone: 0, optionalTotal: 0 });
 
 // 위치: 전입신고는 2구간 3번째
 const pos = positionOf(phases, 'tennyu');

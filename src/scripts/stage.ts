@@ -38,7 +38,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 	function fill() {
 		const done = doneSet();
 		const counts = stampCounts(phases, done);
-		const complete = fresh && phaseComplete(phase, done);
+		const complete = fresh && !me.optional && phaseComplete(phase, done); // 선택 항목 도장은 시기 완주가 아니다
 		const sub = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
 		result.toggleAttribute('data-phase-complete', complete);
 		$('[data-stamp-sub]').textContent = splitStampSub(sub);
@@ -47,9 +47,14 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		$('[data-sd-title]').textContent = complete ? `${phase.label} 할 일을 모두 마쳤습니다` : `${me.short} 완료`;
 		const item = dueItem();
 		const left = item?.date && item.kind !== 'window' ? daysBetween(todayYmd(), item.date) : 0;
-		$('[data-sd-note]').hidden = left <= 0;
-		$('[data-sd-note]').textContent = left > 0 ? `기한보다 ${left}일 먼저 끝냈습니다.` : '';
 		const mine = counts.byPhase[phase.id];
+		const optLeft = mine.optionalTotal - mine.optionalDone;
+		const notes = [
+			me.optional ? '선택 항목은 완료한 일 개수에 포함되지 않습니다.' : left > 0 ? `기한보다 ${left}일 먼저 끝냈습니다.` : '',
+			complete && optLeft > 0 ? `선택 항목 ${optLeft}개가 남아 있습니다.` : '',
+		].filter(Boolean);
+		$('[data-sd-note]').hidden = notes.length === 0;
+		$('[data-sd-note]').textContent = notes.join(' ');
 		const show = (key: string, d: number, t: number) => {
 			$(`[data-sd-${key}]`).textContent = `${d} / ${t}`;
 			$(`[data-sd-${key}-fill]`).style.width = `${t ? Math.round((d / t) * 100) : 0}%`;

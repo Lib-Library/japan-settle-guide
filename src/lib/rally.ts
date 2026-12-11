@@ -119,10 +119,12 @@ export function stampCounts(phases: RallyPhase[], done: Done) {
 		total: req.length,
 		optionalDone: count(opt),
 		optionalTotal: opt.length,
-		byPhase: Object.fromEntries(phases.map((p) => [p.id, { done: count(required(p)), total: required(p).length }])) as Record<
-			PhaseId,
-			{ done: number; total: number }
-		>,
+		byPhase: Object.fromEntries(
+			phases.map((p) => {
+				const o = p.tasks.filter((t) => t.optional);
+				return [p.id, { done: count(required(p)), total: required(p).length, optionalDone: count(o), optionalTotal: o.length }];
+			}),
+		) as Record<PhaseId, { done: number; total: number; optionalDone: number; optionalTotal: number }>,
 	};
 }
 

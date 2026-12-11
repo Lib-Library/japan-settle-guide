@@ -127,6 +127,14 @@ export function initRally() {
 			g.dataset.complete = String(phaseComplete(phases.find((p) => p.id === g.dataset.rallyGoal)!, done));
 		});
 		root.querySelectorAll('[data-rally-done]').forEach((el) => (el.textContent = String(counts.done)));
+		root.querySelectorAll('[data-rally-opt-done]').forEach((el) => (el.textContent = String(counts.optionalDone)));
+		root.querySelectorAll<HTMLElement>('[data-rally-goal]').forEach((g) => {
+			const c = counts.byPhase[g.dataset.rallyGoal as keyof typeof counts.byPhase];
+			const left = c.optionalTotal - c.optionalDone;
+			const el = g.querySelector<HTMLElement>('[data-rally-goal-opt]')!;
+			el.hidden = left === 0;
+			el.textContent = `선택 항목 ${left}개가 남아 있습니다.`;
+		});
 		const finish = root.querySelector<HTMLElement>('[data-rally-finish]');
 		if (finish) {
 			finish.hidden = Boolean(now);
