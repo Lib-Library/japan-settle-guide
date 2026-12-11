@@ -511,7 +511,7 @@ const SEGMENTS = [
 		--c-gone: var(--krds-color-light-danger-30);
 		--c-gone-soft: var(--krds-color-light-danger-90);
 		margin-block: 1.5rem;
-		font-size: 0.9375rem;
+		font-size: var(--sl-text-base);
 		overflow-wrap: anywhere;
 	}
 	:root[data-theme='light'] .cost-calc {
@@ -531,14 +531,14 @@ const SEGMENTS = [
 		display: block;
 		color: var(--sl-color-gray-3);
 		font-size: var(--sl-text-xs);
-		line-height: 1.55;
+		line-height: var(--leading-snug);
 	}
 	/* 한국어 이름과 일본어 원어를 한 줄에 몰아넣지 않고 원어는 아랫줄에 둔다 */
 	.cost-calc .ja-term {
 		display: block;
 		font-size: var(--sl-text-xs);
 		font-weight: 400;
-		line-height: 1.5;
+		line-height: var(--leading-snug);
 	}
 	.cost-calc .ja-word {
 		color: var(--sl-color-gray-2);
@@ -618,8 +618,8 @@ const SEGMENTS = [
 		border-bottom: 1px solid var(--sl-color-hairline);
 		color: var(--sl-color-white);
 		font-size: var(--sl-text-lg);
-		font-weight: 700;
-		line-height: 1.4;
+		font-weight: 600;
+		line-height: var(--leading-tight);
 	}
 	.cost-calc legend::before {
 		counter-increment: cost-section;
@@ -651,7 +651,7 @@ const SEGMENTS = [
 		margin: 0;
 		color: var(--sl-color-white);
 		font-size: var(--sl-text-lg);
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.cost-card-foot {
 		margin: 0.75rem 0 0;
@@ -706,7 +706,7 @@ const SEGMENTS = [
 	}
 	.cost-money input {
 		padding-right: 2.25rem;
-		font-size: 1rem; /* 16px 미만이면 iOS가 입력할 때 화면을 확대한다 */
+		font-size: var(--sl-text-base); /* 16px 미만이면 iOS가 입력할 때 화면을 확대한다 */
 		font-weight: 600;
 		font-variant-numeric: tabular-nums;
 	}
@@ -749,7 +749,7 @@ const SEGMENTS = [
 	.cost-seg input:checked + span {
 		background: var(--sl-color-accent-low);
 		color: var(--sl-color-text-accent);
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.cost-seg input:focus-visible + span {
 		outline: 2px solid var(--sl-color-accent);
@@ -819,7 +819,7 @@ const SEGMENTS = [
 	}
 	.cost-steps .is-current a {
 		color: var(--sl-color-white);
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.cost-steps .is-current .cost-step-n {
 		border-color: var(--sl-color-accent);
@@ -871,7 +871,7 @@ const SEGMENTS = [
 		color: var(--sl-color-text-accent);
 		font-size: var(--sl-text-3xl);
 		font-weight: 700;
-		line-height: 1.2;
+		line-height: var(--leading-tight);
 		letter-spacing: -0.01em;
 		font-variant-numeric: tabular-nums;
 	}
@@ -1027,7 +1027,7 @@ const SEGMENTS = [
 		flex: none;
 	}
 	.cost-dialog::backdrop {
-		background: rgb(0 0 0 / 0.6);
+		background: var(--c-scrim);
 	}
 	.cost-dialog-head {
 		display: flex;
@@ -1039,7 +1039,7 @@ const SEGMENTS = [
 		margin: 0;
 		color: var(--sl-color-white);
 		font-size: var(--sl-text-lg);
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.cost-dialog-head button {
 		min-height: 2.75rem;
