@@ -40,6 +40,7 @@ export function initStage(id: string, tasks: RallyTask[]) {
 		const counts = stampCounts(phases, done);
 		const complete = fresh && phaseComplete(phase, done);
 		const sub = complete ? `${phase.label} 완주` : (me.term?.ja ?? phase.label);
+		result.toggleAttribute('data-phase-complete', complete);
 		$('[data-stamp-sub]').textContent = splitStampSub(sub);
 		$('[data-stamp-sub]').closest('.stamp')?.toggleAttribute('data-long', sub.length > 6);
 		$('[data-stamp-date]').textContent = toDots(doneDate(id) ?? todayYmd()); // 날짜 기록 전에 찍은 도장은 오늘로 보인다

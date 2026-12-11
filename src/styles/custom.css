@@ -2618,7 +2618,8 @@ body {
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.stamp-panel-done.is-fresh .stamp {
+	.stamp-panel-done.is-fresh .stamp,
+	.stamp-panel-done[data-phase-complete].is-fresh .stamp-result-mark {
 		animation: none;
 	}
 }
@@ -2629,6 +2630,27 @@ body {
 .phase-done > summary {
 	min-height: 44px;
 	display: flex;
+/* 시기의 마지막 필수 할 일을 끝낸 직후: 도장을 더 크게, 제목은 도장색, 도장 둘레에 퍼지는 고리 */
+.stamp-panel-done[data-phase-complete].is-fresh .stamp-lg {
+	--s: 9rem;
+}
+.stamp-panel-done[data-phase-complete] .stamp-result-title {
+	color: var(--jsg-hanko);
+	font-weight: 600;
+}
+.stamp-panel-done[data-phase-complete].is-fresh .stamp-result-mark {
+	display: grid;
+	border-radius: 50%;
+	animation: stamp-ring 0.9s ease-out 0.25s;
+}
+@keyframes stamp-ring {
+	from {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--jsg-hanko) 45%, transparent);
+	}
+	to {
+		box-shadow: 0 0 0 var(--space-6) transparent;
+	}
+}
 	align-items: center;
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-gray-3);
