@@ -1,0 +1,32 @@
+---
+// 용어집 카테고리 페이지. URL = /glossary/<주제 id>/, 용어가 있는 주제만 만든다. 이전/다음은 TOPICS 순서.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { getEntry } from 'astro:content';
+import GlossaryCards from '../../components/GlossaryCards.astro';
+import { glossaryTopics } from '../../lib/glossary';
+
+export async function getStaticPaths() {
+	const sections = await glossaryTopics();
+	const pager = (s?: (typeof sections)[number]) => (s ? { link: `/glossary/${s.topic.id}/`, label: `${s.topic.label} 용어` } : false);
+	return sections.map((s, i) => ({
+		params: { topic: s.topic.id },
+		props: { ...s, prev: pager(sections[i - 1]), next: pager(sections[i + 1]) },
+	}));
+}
+
+const { topic, terms, prev, next } = Astro.props;
+// 확인일은 용어집 첫 페이지(glossary.mdx) 하나로 관리한다
+const { lastVerified } = (await getEntry('docs', 'glossary'))!.data;
+---
+
+<StarlightPage
+	frontmatter={{
+		title: `${topic.label} 용어`,
+		description: `${topic.label} 관련 일본어 용어 ${terms.length}개를 원어, 한글 독음, 뜻으로 정리했습니다.`,
+		lastVerified,
+		prev,
+		next,
+	}}
+>
+	<GlossaryCards terms={terms} />
+</StarlightPage>

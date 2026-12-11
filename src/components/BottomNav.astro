@@ -1,0 +1,21 @@
+---
+// 모바일 하단 탭바 (메뉴 목록은 src/lib/nav.ts). 데스크톱(50rem 이상, 헤더 메뉴가 보이는 폭)에서는 숨긴다.
+import { NAV as TABS } from '../lib/nav';
+const path = Astro.url.pathname;
+---
+
+<nav class="bottom-nav" aria-label="주요 메뉴" data-pagefind-ignore>
+	{
+		TABS.map((t) => {
+			const here = t.match(path);
+			return (
+				<a class="bottom-nav-tab" href={t.href} aria-current={here ? 'page' : undefined}>
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+						<path d={t.icon} />
+					</svg>
+					<span>{t.label}</span>
+				</a>
+			);
+		})
+	}
+</nav>

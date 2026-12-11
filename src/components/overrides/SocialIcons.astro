@@ -1,0 +1,10 @@
+---
+// 데스크톱 헤더의 주요 메뉴. 사이드바가 없어 이것이 데스크톱의 유일한 메뉴다 (src/lib/nav.ts).
+// 모바일에서는 헤더 오른쪽 묶음이 숨겨지고 하단 탭(BottomNav)이 같은 역할을 한다.
+import { NAV } from '../../lib/nav';
+const path = Astro.url.pathname;
+---
+
+<nav class="site-nav" aria-label="주요 메뉴" data-pagefind-ignore>
+	{NAV.map((n) => <a href={n.href} aria-current={n.match(path) ? 'page' : undefined}>{n.label}</a>)}
+</nav>

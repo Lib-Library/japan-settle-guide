@@ -10,6 +10,12 @@
 	--sl-font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo',
 		'Noto Sans KR', sans-serif;
 	--font-ja: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+	/* 글자 굵기: 400 본문 · 500 보조 · 600 제목·버튼·탭·칩 · 700 본문 속 강조(strong)·소제목 라벨·금액·도장. 그 밖의 값은 쓰지 않는다 */
+	/* 줄 간격: 제목·짧은 라벨 tight · 카드·목록의 화면 글 snug · 읽는 글(body) body. 아이콘·도장 안 글자만 1 안팎을 직접 쓴다 */
+	--leading-tight: 1.3;
+	--leading-snug: 1.5;
+	--leading-body: 1.75;
+	--c-scrim: rgb(0 0 0 / 0.6); /* 대화상자 뒤 어둡게 */
 
 	/* 다크 */
 	--sl-color-black: var(--krds-color-light-gray-95);
@@ -21,7 +27,7 @@
 	--sl-color-gray-1: var(--krds-color-light-gray-10);
 	--sl-color-white: var(--krds-color-light-gray-0);
 	--sl-color-bg: var(--sl-color-black);
-	--sl-color-bg-nav: var(--sl-color-black);
+	--sl-color-bg-nav: var(--c-page-bg);
 	--sl-color-bg-sidebar: var(--sl-color-black);
 	--sl-color-hairline: var(--sl-color-gray-5);
 
@@ -33,8 +39,42 @@
 
 	--c-mark-bg: var(--krds-color-light-warning-70);
 	--c-mark-fg: var(--krds-color-light-warning-10);
+	--c-ok-bg: var(--krds-color-light-success-80);
+	--c-ok-fg: var(--krds-color-light-success-10);
+	--c-danger-bg: var(--krds-color-light-danger-80);
+	--c-danger-fg: var(--krds-color-light-danger-10);
+	--c-overdue: var(--krds-color-light-danger-30); /* 기한 지남 글자: 배경 위에서 빨강으로 읽히는 단계 */
+	--c-soon: var(--krds-color-light-warning-30); /* 마감 일정의 [예상] 체크칸 테 */
+	--c-page-bg: var(--jsg-paper); /* 모든 페이지 바탕 (한지색). 다크·라이트 값은 --jsg-paper */
+	--c-card-bg: var(--krds-color-light-gray-90); /* 그 위의 카드 */
 	--c-ja: var(--sl-color-white);
 	--radius: 6px;
+	/* KRDS 모서리 단계. krds_tokens.css의 rem은 루트 10px 기준이라 Starlight(16px)에서는 px로 옮겨 쓴다 */
+	--radius-sm: 4px; /* small */
+	--radius-md: 8px; /* medium3 */
+	--radius-lg: 10px; /* large */
+	--radius-xl: 12px; /* xlarge */
+	--radius-2xl: 16px; /* dialog */
+	/* 간격: 4px 격자. 새 간격은 아래 단계만 쓴다 (gap·padding·margin). 2px·6px는 아이콘 틈 같은 아주 작은 곳에만 */
+	--space-0h: 0.125rem; /* 2 */
+	--space-1: 0.25rem; /* 4 */
+	--space-1h: 0.375rem; /* 6 */
+	--space-2: 0.5rem; /* 8 */
+	--space-3: 0.75rem; /* 12 */
+	--space-4: 1rem; /* 16 */
+	--space-5: 1.25rem; /* 20 */
+	--space-6: 1.5rem; /* 24 */
+	--space-8: 2rem; /* 32 */
+	--space-10: 2.5rem; /* 40 */
+	--space-12: 3rem; /* 48 */
+	--space-14: 3.5rem; /* 56 */
+	--space-16: 4rem; /* 64 */
+}
+
+/* KRDS 초점 표시: 키보드로 이동할 때 주색 2px 테두리 */
+:focus-visible {
+	outline: 2px solid var(--sl-color-accent);
+	outline-offset: 2px;
 }
 
 :root[data-theme='light'] {
@@ -55,44 +95,55 @@
 
 	--c-mark-bg: var(--krds-color-light-warning-5);
 	--c-mark-fg: var(--krds-color-light-warning-70);
+	--c-ok-bg: var(--krds-color-light-success-5);
+	--c-ok-fg: var(--krds-color-light-success-70);
+	--c-danger-bg: var(--krds-color-light-danger-5);
+	--c-danger-fg: var(--krds-color-light-danger-70);
+	--c-overdue: var(--krds-color-light-danger-60);
+	--c-soon: var(--krds-color-light-warning-50);
+	--c-card-bg: var(--krds-color-light-gray-0);
 }
 
+strong,
+b {
+	font-weight: 700; /* 본문 속 강조는 어디서나 같은 두께 */
+}
 body {
 	word-break: keep-all;
-	line-height: 1.75;
+	line-height: var(--leading-body);
 }
 a {
 	text-underline-offset: 0.2em;
+}
+/* not-content 안 링크도 브라우저 기본 파랑·보라 대신 사이트 강조색 하나로 (명시도 0이라 클래스 규칙이 이긴다) */
+:where(a) {
+	color: var(--sl-color-text-accent);
 }
 
 /* 제목은 Pretendard 굵은 산세리프 */
 h1,
 .sl-markdown-content :is(h2, h3),
-.site-title,
-.phase-question {
+.site-title {
 	font-family: var(--sl-font);
 	letter-spacing: -0.01em;
 }
 h1 {
-	font-weight: 700;
+	font-weight: 600;
 }
 /* 소제목은 선 없이 여백으로 구분 (페이지 제목 아래 Starlight 기본선만 남긴다) */
 .sl-markdown-content h2 {
-	margin-top: 3rem;
-	font-size: 1.6rem;
+	margin-top: var(--space-12);
+	font-size: var(--sl-text-2xl);
 }
 
-/* 넓은 화면: 목차를 고정 너비로 줄이고, 본문은 사이드바와 목차 사이 가운데에 둔다 */
-@media (min-width: 72rem) {
+/* 사이드바가 없으면 Starlight가 본문 폭을 67.5rem으로 넓힌다: 읽기 좋은 폭으로 되돌린다 (할 일·마감 일정은 아래에서 64rem) */
+:root:not([data-has-sidebar]) {
+	--sl-content-width: 47rem;
+}
+/* 모바일: 화면 좌우 여백을 16px에서 20px로 (아래 시기 탭의 모바일 규칙과 같은 경계) */
+@media (max-width: 49.9375rem) {
 	:root {
-		--sl-content-width: 47rem;
-	}
-	.right-sidebar-container {
-		width: 17rem;
-	}
-	[data-has-sidebar][data-has-toc] .main-pane {
-		--sl-content-margin-inline: auto;
-		width: calc(100% - 17rem);
+		--sl-content-pad-x: var(--space-5);
 	}
 }
 /* 모서리를 둥글게 하지 않는다 */
@@ -101,38 +152,10 @@ h1 {
 	border-radius: var(--radius);
 }
 
-/* 사이드바: 채워진 알약 대신 왼쪽 주색 선 */
-.sidebar-content a[aria-current='page'] {
-	border-radius: 0;
-	background: transparent;
-	color: var(--sl-color-text-accent);
-	font-weight: 700;
-	box-shadow: inset 3px 0 0 var(--sl-color-accent);
-}
-.sidebar-content a {
-	border-radius: 0;
-}
 .sl-badge,
 .search-btn,
 site-search button {
 	border-radius: var(--radius);
-}
-
-/* 홈 첫 화면: 가운데 정렬 대신 왼쪽 정렬 */
-.hero {
-	text-align: start;
-}
-.hero :is(.copy, .stack) {
-	align-items: flex-start;
-	text-align: start;
-}
-.hero h1 {
-	font-size: clamp(2rem, 1.2rem + 3.5vw, 3.4rem);
-	line-height: 1.2;
-}
-.hero .tagline {
-	max-width: 34rem;
-	color: var(--sl-color-gray-2);
 }
 
 /* 일본어 원어 + 독음 */
@@ -147,99 +170,147 @@ site-search button {
 }
 .ja-reading {
 	color: var(--sl-color-gray-3);
-	font-size: 0.92em;
+	font-size: 0.92em; /* 둘러싼 글자 크기에 비례하는 유일한 예외: 제목 안에서도 원어보다 작게 */
 }
 
+/* 작은 태그(확인 필요·선택·필수·중요·완료·지금·기한 칩)는 크기·모서리를 이 한 규칙으로 맞춘다 (높이 24px, 글자 14px, 둥근 사각형).
+   각 태그는 색과 바깥 간격만 따로 정한다. 새 태그도 여기에 선택자를 더한다 */
+.verify-badge,
+.task-tag,
+.row-tag,
+.task-row-done,
+.task-step-now,
+.task-step-done,
+.my-due-d,
+.cost-tag,
+.home-chip:not(.is-window),
+.rally-node[data-state='now'] .rally-node-title::after {
+	padding: 0 var(--space-3);
+	border-radius: var(--radius-sm);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	line-height: 1.5rem;
+	white-space: nowrap;
+}
 /* [확인 필요]: 형광펜으로 표시한 것처럼 */
 .verify-badge {
-	display: inline;
-	margin-inline: 0.2em;
-	padding: 0.05em 0.4em;
-	border-radius: var(--radius);
+	display: inline-block;
+	margin-inline: 0.2em 0.4em;
 	background: var(--c-mark-bg);
 	color: var(--c-mark-fg);
-	font-size: 0.82em;
-	font-weight: 600;
-	white-space: nowrap;
+}
+
+/* 주석 (Note.astro): ※로 시작하는 작은 보조 설명. 상자·배경 없이 흐린 글자로, 줄이 길어져도 ※ 오른쪽에 맞춰 들여 쓴다.
+   본문 문단 사이에서는 Starlight 문단 간격을 그대로 따르고, 폼 안(.not-content)에서는 바깥 간격을 부모 gap이 정한다 */
+.note {
+	display: flex;
+	gap: var(--space-1h);
+	margin: 0;
+	color: var(--jsg-muted);
+	font-size: var(--sl-text-sm);
+	line-height: var(--leading-snug);
+}
+.note::before {
+	content: '※';
+	content: '※' / ''; /* 지원하는 브라우저에서는 읽어 주지 않는다 (장식) */
+	flex: none;
+}
+/* 본문 속에서는 앞 문단에서 한 칸(12px) 띄운다. Starlight 문단 간격은 레이어라 .note의 margin: 0에 밀린다 */
+.sl-markdown-content > .note {
+	margin-top: var(--space-3);
 }
 
 /* 마지막 확인일 */
 .page-verified {
-	margin-top: 0.5rem;
+	margin-top: var(--space-2);
 	color: var(--sl-color-gray-3);
 	font-size: var(--sl-text-sm);
 }
 .page-verified.is-stale {
-	padding-inline-start: 0.7rem;
+	padding-inline-start: var(--space-3);
 	border-inline-start: 3px solid var(--sl-color-accent);
 	color: var(--sl-color-text-accent);
 }
 
 /* 전문가 확인 안내 */
 .expert-note {
-	margin-block: 1.25rem;
-	padding: 0.2rem 0 0.2rem 1rem;
-	border-inline-start: 3px solid var(--sl-color-accent);
-	color: var(--sl-color-gray-1);
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: var(--space-1) var(--space-3);
+	align-items: start;
+	margin-block: var(--space-5);
+	padding: var(--space-4);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-gray-2);
 	font-size: var(--sl-text-sm);
 }
-.expert-note strong {
+.expert-note-icon {
+	grid-row: span 2;
+	width: 1.25rem;
+	height: 1.25rem;
+	margin-top: var(--space-0h);
 	color: var(--sl-color-text-accent);
 }
+.expert-note strong {
+	color: var(--sl-color-white);
+}
 .expert-note p {
-	margin: 0.3rem 0 0;
+	margin: 0;
+	line-height: var(--leading-snug);
+}
+.stage-section .expert-note {
+	margin-block: 0;
 }
 
 /* 출처 */
 .sources {
-	margin-top: 2.5rem;
-	padding-top: 1rem;
-	border-top: 1px solid var(--sl-color-hairline);
+	/* 구분선 없이 위쪽 여백으로만 나눈다 */
+	margin-top: var(--space-12);
 	font-size: var(--sl-text-sm);
 }
-.task-card .sources {
-	margin-top: 1rem;
-}
 .sources-heading {
-	margin: 0 0 0.3rem;
-	font-weight: 700;
+	margin: 0 0 var(--space-1h);
+	font-weight: 600;
 	color: var(--sl-color-white);
 }
 .sources ul {
 	margin: 0;
-	padding-inline-start: 1.2rem;
+	padding-inline-start: var(--space-5);
 }
 .sources li {
-	margin-block: 0.2rem;
+	margin-block: var(--space-1);
 	overflow-wrap: anywhere;
 }
 .sources-date {
-	margin: 0.5rem 0 0;
+	margin: var(--space-2) 0 0;
 	color: var(--sl-color-gray-3);
 }
 
 /* 진행률: 가는 선 */
 .progress {
-	margin-block: 0.5rem;
+	margin-block: var(--space-2);
 }
 .progress-text {
 	display: flex;
 	justify-content: space-between;
-	gap: 1rem;
+	gap: var(--space-4);
 	font-size: var(--sl-text-sm);
 	color: var(--sl-color-gray-3);
 	font-variant-numeric: tabular-nums;
 }
 .progress-track {
 	height: 3px;
-	margin-top: 0.35rem;
+	margin-top: var(--space-1h);
 	background: var(--sl-color-gray-5);
 	overflow: hidden;
 }
 .progress-fill {
 	height: 100%;
 	background: var(--sl-color-white);
-	transition: width 0.2s ease;
+	transform-origin: left;
+	transition: transform 0.2s ease-out;
 }
 .progress.is-complete .progress-fill {
 	background: var(--sl-color-accent);
@@ -247,7 +318,7 @@ site-search button {
 
 /* 체크리스트: 상자 대신 괘선으로 나눈 한 줄씩 */
 .task-list {
-	margin-top: 1.5rem;
+	margin-top: var(--space-6);
 }
 .task-hint,
 .task-empty {
@@ -258,17 +329,7 @@ site-search button {
 	margin-bottom: 0;
 }
 .task-list .task-hint {
-	margin-bottom: 0.5rem;
-}
-.task-card {
-	display: grid;
-	grid-template-columns: 3rem 1fr;
-	align-items: start;
-	margin: 0;
-	border-top: 1px solid var(--sl-color-hairline);
-}
-.task-card:last-of-type {
-	border-bottom: 1px solid var(--sl-color-hairline);
+	margin-bottom: var(--space-2);
 }
 .task-check-wrap {
 	/* 터치 영역 44px 이상 */
@@ -277,7 +338,7 @@ site-search button {
 	justify-content: center;
 	width: 3rem;
 	height: 3rem;
-	margin-top: 0.35rem;
+	margin-top: var(--space-1h);
 	cursor: pointer;
 }
 /* KRDS 체크박스: 2px 테두리, 체크하면 포인트 색으로 채우고 흰 체크 표시 */
@@ -289,7 +350,7 @@ site-search button {
 	height: 1.5rem;
 	margin: 0;
 	border: 2px solid var(--sl-color-gray-3);
-	border-radius: 4px;
+	border-radius: var(--radius-sm);
 	background: transparent;
 	cursor: pointer;
 }
@@ -302,7 +363,7 @@ site-search button {
 	width: 0.35rem;
 	height: 0.7rem;
 	margin-top: -0.1rem;
-	border: solid var(--c-on-accent, #fff);
+	border: solid var(--c-on-accent);
 	border-width: 0 2px 2px 0;
 	transform: rotate(45deg);
 }
@@ -310,165 +371,35 @@ site-search button {
 	outline: 2px solid var(--sl-color-accent);
 	outline-offset: 3px;
 }
-.task-details {
-	min-width: 0;
-}
-.task-details summary {
-	display: grid;
-	grid-template-columns: 1fr auto;
-	gap: 0.15rem 1rem;
-	min-height: 3rem;
-	padding: 0.85rem 0.25rem 0.85rem 0;
-	cursor: pointer;
-	list-style: none;
-}
-.task-details summary::-webkit-details-marker {
-	display: none;
-}
-.task-details summary > * {
-	grid-column: 1;
-}
-.task-details summary::after {
-	content: '+';
-	grid-column: 2;
-	grid-row: 1;
-	font: 400 1.5rem/1.2 var(--sl-font);
-	color: var(--sl-color-gray-3);
-}
-.task-details[open] summary::after {
-	content: '–';
-}
-.task-details summary:hover .task-title {
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.2em;
-}
-.task-title {
-	font-weight: 700;
-	font-size: var(--sl-text-lg);
-	color: var(--sl-color-white);
-	line-height: 1.4;
-}
 .task-tag {
-	margin-inline-start: 0.5rem;
-	padding: 0 0.4em;
-	border: 1px solid var(--sl-color-gray-4);
-	border-radius: var(--radius);
-	font-size: var(--sl-text-xs);
-	font-weight: 500;
-	color: var(--sl-color-gray-3);
+	display: inline-block;
+	margin-inline-start: var(--space-2);
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-gray-2);
 	vertical-align: 0.15em;
 }
-.task-deadline {
-	font-size: var(--sl-text-sm);
-	color: var(--sl-color-text-accent);
+/* 목록에서는 제목 쪽에 간격을 둬서, 태그가 다음 줄로 내려가도 왼쪽이 맞는다 */
+.schedule-item-body .schedule-title {
+	margin-inline-end: var(--space-2);
+}
+.schedule-item-body .task-tag {
+	margin-inline-start: 0;
 }
 .task-phase {
 	color: var(--sl-color-gray-3);
 }
-.task-card.is-done .task-title {
-	color: var(--sl-color-gray-3);
-	text-decoration: line-through;
-	text-decoration-thickness: 1px;
-}
-.task-facts {
-	display: grid;
-	grid-template-columns: 4.5rem 1fr;
-	gap: 0.6rem 0.75rem;
-	margin: 0 0 0.5rem;
-	padding: 0.9rem 0.25rem 0.9rem 0;
-	border-top: 1px dotted var(--sl-color-gray-4);
-	font-size: var(--sl-text-sm);
-}
-.task-facts dt {
-	font-weight: 700;
-	color: var(--sl-color-gray-3);
-}
-.task-facts dd {
-	margin: 0;
-}
-.task-facts ul {
-	margin: 0;
-	padding-inline-start: 1.1rem;
-}
-.task-body,
-.task-card .sources,
-.task-card .expert-note {
-	margin-inline: 0 0.5rem;
-}
 .task-body {
+	margin-inline: 0 var(--space-2);
 	font-size: var(--sl-text-sm);
 }
-.task-card .sources {
-	padding-bottom: 1.25rem;
+/* not-content 안이라 Starlight의 문단 간격이 없다. 서로 다른 문단·목록은 12로 띄운다 (소제목은 아래 규칙) */
+.task-body > * + * {
+	margin-top: var(--space-3);
 }
 
-/* 홈: 시기 선택. 카드 격자 대신 목차처럼 한 줄씩 */
-.phase-question {
-	margin: 0 0 0.5rem;
-	font-size: var(--sl-text-h3);
-	font-weight: 700;
-	color: var(--sl-color-white);
-}
-.phase-grid {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-	border-bottom: 1px solid var(--sl-color-hairline);
-}
-.phase-grid li {
-	margin: 0;
-	border-top: 1px solid var(--sl-color-hairline);
-}
-.phase-card {
-	display: grid;
-	grid-template-columns: 1fr minmax(9rem, 14rem);
-	align-items: center;
-	gap: 0.25rem 1rem;
-	padding: 1.1rem 0.25rem;
-	color: var(--sl-color-white);
-	text-decoration: none;
-}
-.phase-card:hover .phase-label,
-.phase-card:focus-visible .phase-label {
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 0.25em;
-}
-.phase-card:focus-visible {
-	outline: 2px solid var(--sl-color-accent);
-	outline-offset: -2px;
-}
-.phase-label {
-	font-family: var(--sl-font);
-	font-size: var(--sl-text-xl);
-	font-weight: 700;
-}
-.phase-soon {
-	font-size: var(--sl-text-sm);
-	color: var(--sl-color-gray-3);
-}
-.phase-card .progress {
-	margin: 0;
-}
-@media (max-width: 36rem) {
-	.phase-card {
-		grid-template-columns: 1fr;
-	}
-}
-.phase-total {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: end;
-	gap: 0.75rem 1.5rem;
-	margin-top: 1.5rem;
-}
-.phase-total .progress {
-	flex: 1 1 14rem;
-}
 .reset-btn {
 	min-height: 2.75rem;
-	padding: 0 1rem;
+	padding: 0 var(--space-4);
 	border: 1px solid var(--sl-color-gray-4);
 	border-radius: var(--radius);
 	background: transparent;
@@ -484,12 +415,12 @@ site-search button {
 
 /* 카드 안의 소제목은 페이지 제목보다 작게 */
 .task-body :is(h2, h3) {
-	margin-top: 1.25rem;
+	margin-top: var(--space-5);
 	padding-top: 0;
 	border-top: 0;
 	font-family: var(--sl-font);
 	font-size: var(--sl-text-base);
-	font-weight: 700;
+	font-weight: 600;
 }
 
 /* 좁은 화면에서 표 열이 한 글자씩 쪼개지지 않도록: 열 최소 너비 + 표만 가로 스크롤 */
@@ -506,4 +437,3310 @@ site-search button {
 	.progress-fill {
 		transition: none;
 	}
+}
+
+/* 입국일 입력칸 */
+.arrival {
+	margin-block: var(--space-6);
+	padding: var(--space-4);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius);
+	background: var(--c-card-bg);
+}
+.arrival-label {
+	display: block;
+	font-weight: 600;
+	margin-bottom: var(--space-2);
+}
+.arrival-row,
+.arrival-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2);
+	align-items: center;
+}
+.arrival-input {
+	flex: 1 1 10rem;
+	min-height: 44px;
+	padding: 0 var(--space-3);
+	font: inherit;
+	border: 1px solid var(--sl-color-gray-4);
+	border-radius: var(--radius);
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+}
+.arrival-submit,
+.arrival-cta {
+	min-height: 44px;
+	padding: 0 var(--space-4);
+	display: inline-flex;
+	align-items: center;
+	font: inherit;
+	font-weight: 600;
+	border: 0;
+	border-radius: var(--radius);
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+	text-decoration: none;
+	cursor: pointer;
+}
+.arrival-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 var(--space-2);
+	font: inherit;
+	border: 0;
+	background: none;
+	color: var(--sl-color-text-accent);
+	text-decoration: underline;
+	cursor: pointer;
+}
+/* display를 주면 hidden 속성이 무시되므로 다시 숨긴다 (입국일이 없을 때의 "입국일 지우기") */
+.arrival-link[hidden] {
+	display: none;
+}
+.arrival-error {
+	margin: var(--space-2) 0 0;
+	color: var(--c-mark-fg);
+	font-weight: 600;
+}
+.arrival-hint {
+	margin: var(--space-2) 0 0;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.arrival-summary {
+	display: grid;
+	gap: var(--space-0h);
+	margin: 0 0 var(--space-2);
+}
+/* 정보 위계: 지금 상태(입국까지 22일)가 먼저, 입국일은 보조 */
+.arrival-state {
+	font-size: var(--sl-text-base);
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.arrival-date {
+	font-size: var(--sl-text-sm);
+	color: var(--jsg-muted);
+}
+
+/* 내 마감일: 할 일 페이지 위쪽의 가는 띠 (D-day + 날짜 한 줄). 완료는 아래 도장 버튼이 맡는다 */
+.my-due {
+	margin-block: var(--space-2) var(--space-4);
+	padding: var(--space-3) var(--space-4);
+	border-left: 4px solid var(--sl-color-accent);
+	border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+	background: var(--c-card-bg);
+}
+.my-due-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0;
+	font-size: var(--sl-text-base);
+}
+.my-due-d {
+	display: inline-block;
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+}
+.my-due-d.is-late {
+	background: var(--c-overdue);
+}
+.my-due-basis {
+	margin: var(--space-1) 0 0;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.my-due-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-1) var(--space-4);
+	margin-top: var(--space-1);
+}
+.my-due .arrival {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+}
+.my-due .my-due-title {
+	margin: 0 0 var(--space-2);
+	font-size: var(--sl-text-base);
+}
+.due-badge {
+	display: inline-block;
+	margin-left: var(--space-1);
+	padding: 0 var(--space-2);
+	border-radius: var(--radius-sm);
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	vertical-align: middle;
+	background: var(--c-mark-bg);
+	color: var(--c-mark-fg);
+}
+
+/* 마감 일정: 구간별 할 일 목록 */
+.schedule-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.schedule-item {
+	display: flex;
+	gap: var(--space-2);
+	align-items: center;
+	margin: 0;
+	padding-block: var(--space-3);
+	border-bottom: 1px solid var(--sl-color-hairline);
+}
+.schedule-item:last-child {
+	border-bottom: 0;
+}
+.schedule-item .task-check-wrap {
+	width: 2.75rem;
+	height: 2.75rem;
+	margin: 0;
+	flex-shrink: 0;
+}
+.schedule-item-body {
+	flex: 1;
+	min-width: 0;
+	line-height: var(--leading-snug);
+}
+.schedule-item.is-done .schedule-title {
+	text-decoration: line-through;
+	color: var(--sl-color-gray-3);
+}
+.schedule-title {
+	font-weight: 600;
+	color: var(--sl-color-white);
+	text-decoration: none;
+}
+.schedule-title:hover {
+	text-decoration: underline;
+}
+.schedule-when {
+	margin: var(--space-0h) 0 0;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.schedule-sample {
+	opacity: 0.6;
+}
+.schedule-sample-title {
+	font-weight: 600;
+}
+.schedule-ics {
+	justify-content: center;
+	gap: var(--space-2);
+	min-height: 52px;
+	border-radius: var(--radius-xl);
+	font-size: var(--sl-text-base);
+}
+.schedule-ics svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+.due-badge[hidden] {
+	display: none;
+}
+.schedule-basis {
+	margin: var(--space-0h) 0 0;
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+}
+.schedule-when.is-overdue {
+	color: var(--c-danger-fg);
+	font-weight: 600;
+}
+
+/* 마감 일정 목록 (Todoist '다가오는 일' 방식). 주제 페이지 등 같은 줄 마크업을 쓰는 곳에는 걸리지 않게 .phase-tasks 안으로 한정 */
+.schedule .schedule-h {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0 0 var(--space-1);
+	font-size: var(--sl-text-lg);
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.schedule-empty {
+	margin: var(--space-2) 0 0;
+	color: var(--sl-color-gray-3);
+}
+.schedule-empty[hidden] {
+	display: none;
+}
+.schedule-day + .schedule-day {
+	margin-top: var(--space-5);
+}
+.schedule .day-head {
+	margin: var(--space-3) 0 0;
+	padding-bottom: var(--space-1h);
+	border-bottom: 1px solid var(--sl-color-hairline);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.day-head span {
+	font-weight: 400;
+	color: var(--sl-color-gray-3);
+}
+.day-head.is-today {
+	color: var(--sl-color-text-accent);
+}
+.phase-tasks .schedule-item {
+	align-items: flex-start;
+	gap: var(--space-1);
+	padding-block: var(--space-1h);
+}
+/* 결재란: 줄 오른쪽 네모 칸 하나. 테 색이 기한 종류(기한 빨강 · [예상] 주황 · [권장]·날짜 없음 회색), 체크하면 朱肉색 済 도장 */
+.phase-tasks .schedule-item-body {
+	order: -1;
+	padding-top: var(--space-2);
+}
+.phase-tasks .task-check {
+	width: 2rem;
+	height: 2rem;
+	border: 1.5px dashed var(--sl-color-gray-4);
+	border-radius: var(--radius-sm);
+	background: var(--c-card-bg);
+}
+.phase-tasks [data-kind='exact'] .task-check {
+	border: 1.5px solid var(--c-overdue);
+}
+.phase-tasks [data-kind='estimate'] .task-check {
+	border: 1.5px solid var(--c-soon);
+}
+.phase-tasks .task-check:checked {
+	border: 1.5px solid var(--sl-color-gray-4);
+	background: var(--c-card-bg);
+}
+.phase-tasks .task-check:checked::after {
+	content: '済';
+	display: grid;
+	place-items: center;
+	width: 1.5rem;
+	height: 1.5rem;
+	margin: 0;
+	border: 1.5px solid var(--jsg-hanko);
+	border-radius: 50%;
+	color: var(--jsg-hanko);
+	font-family: var(--font-ja);
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	line-height: 1;
+	transform: rotate(-12deg);
+}
+.phase-tasks .schedule-title {
+	font-weight: 500;
+}
+.schedule-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-0h) var(--space-3);
+	margin: var(--space-0h) 0 0;
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+}
+.schedule-date.is-overdue {
+	color: var(--c-overdue);
+	font-weight: 600;
+}
+.schedule-kind {
+	color: var(--c-mark-fg);
+}
+/* 체크한 줄: 줄 긋고 흐려진 뒤 완료로 옮겨 간다 */
+.schedule-item.is-leaving .schedule-title {
+	text-decoration: line-through;
+	color: var(--sl-color-gray-3);
+}
+.schedule-item.is-leaving {
+	opacity: 0.4;
+	transition: opacity 0.3s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+	.schedule-item.is-leaving {
+		transition: none;
+	}
+}
+
+/* 날짜 선택기 (KRDS calendar 모양) */
+.datepicker {
+	position: relative;
+	display: flex;
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+.datepicker .arrival-input {
+	flex: 1;
+	width: 100%; /* 입력칸 기본 폭(size=20)이 아이폰에서 더 넓어 칸을 밀어내지 않게 */
+	min-width: 0;
+	border-radius: var(--radius) 0 0 var(--radius);
+}
+.datepicker-open {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	min-height: 44px;
+	border: 1px solid var(--sl-color-gray-4);
+	border-left: 0;
+	border-radius: 0 var(--radius) var(--radius) 0;
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+	cursor: pointer;
+}
+.datepicker-open svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+.datepicker-pop {
+	position: absolute;
+	z-index: 20;
+	top: calc(100% + 0.5rem);
+	left: 0;
+	width: min(20rem, calc(100vw - 2rem));
+	padding: var(--space-3);
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: var(--radius-xl);
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+	box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+.datepicker-pop[hidden] {
+	display: none;
+}
+.datepicker-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.datepicker-title {
+	margin: 0;
+	font-weight: 600;
+}
+.datepicker-move {
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: var(--radius-lg);
+	background: none;
+	color: inherit;
+	font-size: var(--sl-text-2xl);
+	line-height: 1;
+	cursor: pointer;
+}
+.datepicker-move:hover,
+.datepicker-day:hover,
+.datepicker-text-btn:hover {
+	background: var(--sl-color-gray-6);
+}
+.datepicker-table {
+	width: 100%;
+	margin: var(--space-1) 0;
+	border-collapse: collapse;
+	table-layout: fixed;
+}
+.datepicker-table :is(th, td) {
+	min-width: 0;
+	padding: 0;
+	border: 0;
+	text-align: center;
+}
+.datepicker-table th {
+	padding-block: var(--space-1h);
+	font-size: var(--sl-text-xs);
+	font-weight: 500;
+	color: var(--sl-color-gray-3);
+}
+.datepicker-table th:first-child,
+.datepicker-day.is-sun {
+	color: var(--c-danger-fg);
+}
+.datepicker-day {
+	width: 100%;
+	aspect-ratio: 1;
+	max-height: 44px;
+	min-height: 40px;
+	border: 0;
+	border-radius: 999px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-size: var(--sl-text-sm);
+	cursor: pointer;
+}
+.datepicker-day.is-other {
+	color: var(--sl-color-gray-4);
+}
+.datepicker-day[aria-current='date'] {
+	box-shadow: inset 0 0 0 1px var(--sl-color-accent);
+	font-weight: 600;
+}
+.datepicker-day[aria-pressed='true'] {
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+	font-weight: 600;
+}
+.datepicker-foot {
+	display: flex;
+	justify-content: space-between;
+	border-top: 1px solid var(--sl-color-hairline);
+	padding-top: var(--space-1);
+}
+.datepicker-text-btn {
+	min-height: 44px;
+	padding: 0 var(--space-3);
+	border: 0;
+	border-radius: var(--radius-lg);
+	background: none;
+	color: var(--sl-color-text-accent);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+/* 주제 아이콘 (TopicIcon.astro): 선 아이콘, 글자 옆 보조색 */
+.topic-icon {
+	display: inline-flex;
+	flex-shrink: 0;
+	color: var(--sl-color-gray-3);
+}
+.topic-icon svg {
+	width: 100%;
+	height: 100%;
+}
+.topic-icon-sm {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+.topic-icon-md {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+
+/* 제목 위 현재 메뉴 표시: 화면이 비슷해 보여도 어느 메뉴 안인지 알 수 있게 (BottomNav와 같은 아이콘) */
+.page-eyebrow {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1h);
+	margin: 0 0 var(--space-2);
+	color: var(--sl-color-text-accent);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+}
+.page-eyebrow svg {
+	width: 1rem;
+	height: 1rem;
+	flex-shrink: 0;
+}
+.page-eyebrow a {
+	color: inherit;
+	text-decoration: none;
+}
+.page-eyebrow a:hover {
+	text-decoration: underline;
+}
+
+/* 카드 목록 페이지(찾아보기·구간 개요): 구역은 위아래로, 카드는 2열 */
+.home {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-6);
+}
+.home-tools {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-3);
+}
+.home-card {
+	padding: var(--space-5);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: var(--c-card-bg);
+}
+.home .home-card-title {
+	margin: 0 0 var(--space-3);
+	font-size: var(--sl-text-lg);
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+
+.home-chip {
+	flex-shrink: 0;
+	font-variant-numeric: tabular-nums;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+}
+/* 권장 시기는 거의 모든 행에 붙으므로 상자 없이 흐린 글자. 색 배지는 예상(due-badge)·기한에만 */
+.home-chip.is-window {
+	background: none;
+	color: var(--sl-color-gray-3);
+	font-weight: 400;
+}
+.home-chip.is-overdue {
+	background: var(--c-danger-bg);
+	color: var(--c-danger-fg);
+}
+
+/* 세로 시기 흐름: 점과 선. 다 끝낸 시기는 채운 점, 지금 시기는 강조 */
+.home-flow {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.home-phase {
+	position: relative;
+	display: flex;
+	gap: var(--space-3);
+	margin: 0;
+	padding-bottom: var(--space-3);
+}
+.home-phase:not(:last-child)::before {
+	content: '';
+	position: absolute;
+	top: 1.75rem;
+	bottom: 0;
+	left: calc(0.875rem - 1px);
+	width: 2px;
+	background: var(--sl-color-hairline);
+}
+.home-phase-dot {
+	position: relative;
+	flex-shrink: 0;
+	width: 1.75rem;
+	height: 1.75rem;
+	box-sizing: border-box;
+	border: 2px solid var(--sl-color-gray-4);
+	border-radius: 999px;
+	background: var(--sl-color-bg);
+}
+.home-phase.is-current .home-phase-dot {
+	border: 3px solid var(--sl-color-accent);
+}
+.home-phase:has(.progress.is-complete) .home-phase-dot {
+	border-color: var(--sl-color-accent);
+	background: var(--sl-color-accent);
+}
+.home-phase:has(.progress.is-complete) .home-phase-dot::after {
+	content: '';
+	position: absolute;
+	top: 0.25rem;
+	left: 0.5rem;
+	width: 0.35rem;
+	height: 0.7rem;
+	border: solid var(--c-on-accent);
+	border-width: 0 3px 3px 0;
+	transform: rotate(45deg);
+}
+.home-phase-link {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: var(--space-1);
+	min-height: 44px;
+	color: var(--sl-color-white);
+	text-decoration: none;
+}
+.home-phase.is-current .home-phase-link {
+	padding: var(--space-3);
+	border-radius: var(--radius-lg);
+	background: var(--sl-color-accent-low);
+}
+.home-phase-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+.home-phase-label {
+	font-weight: 600;
+}
+.home-phase-link:hover .home-phase-label {
+	text-decoration: underline;
+}
+.home-here {
+	padding: 0.1rem var(--space-2);
+	border-radius: var(--radius-sm);
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+}
+.home-here[hidden] {
+	display: none;
+}
+.home-phase .progress {
+	margin: 0;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.home-phase-when,
+.phase-soon {
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.home-phase-when:empty {
+	display: none;
+}
+
+.home-tool {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	min-height: 7rem;
+	box-sizing: border-box;
+	padding: var(--space-5);
+	font-weight: 600;
+	color: var(--sl-color-white);
+	text-decoration: none;
+}
+.home-tool:hover {
+	border-color: var(--sl-color-accent);
+}
+
+/* 할 일 줄의 마감 칩 (입국일이 있을 때) */
+.task-due-chip {
+	display: inline-block;
+	margin-top: var(--space-1h);
+	font-size: var(--sl-text-xs);
+}
+.task-due-chip[hidden],
+.is-done .task-due-chip {
+	display: none;
+}
+
+/* 시간순·주제별 체크리스트 줄: 줄 전체가 할 일 페이지 링크, 체크박스만 그 위에 */
+.task-row {
+	position: relative;
+}
+.task-row .schedule-title::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+.task-row .task-check-wrap {
+	position: relative;
+	z-index: 1;
+}
+.task-row:hover .schedule-title {
+	text-decoration: underline;
+}
+.task-row-arrow {
+	flex-shrink: 0;
+	padding-inline-end: var(--space-1);
+	color: var(--sl-color-gray-3);
+}
+
+/* 시기 페이지: 진행 원형 요약 + 단계 묶음 */
+.task-summary {
+	display: flex;
+	align-items: center;
+	gap: var(--space-4);
+	margin-block: var(--space-6);
+	padding: var(--space-4);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+}
+.task-ring {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 4.5rem;
+	height: 4.5rem;
+	border-radius: 999px;
+	background: conic-gradient(var(--sl-color-accent) var(--pct, 0%), var(--sl-color-hairline) 0);
+}
+.task-ring > span {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 3.5rem;
+	height: 3.5rem;
+	border-radius: 999px;
+	background: var(--sl-color-bg);
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.task-summary-text p {
+	margin: 0;
+}
+.task-summary-title {
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.task-summary-arrival {
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--sl-color-text-accent);
+}
+.task-summary .task-hint {
+	margin-top: var(--space-1);
+}
+.task-steps {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.task-step {
+	margin: 0 0 var(--space-6);
+}
+.task-step-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-2);
+	margin: 0 0 var(--space-1);
+	font-size: var(--sl-text-lg);
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.task-step-num {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	box-sizing: border-box;
+	border: 2px solid var(--sl-color-gray-4);
+	border-radius: 999px;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-2);
+}
+.task-step-now,
+.task-step-done {
+	display: none;
+}
+/* 다 끝낸 단계: 초록 번호 + 완료 */
+.task-step.is-complete .task-step-num {
+	border-color: var(--krds-color-light-success-50);
+	background: var(--krds-color-light-success-50);
+	color: var(--c-on-accent);
+}
+.task-step.is-complete .task-step-done {
+	display: inline-block;
+	background: var(--c-ok-bg);
+	color: var(--c-ok-fg);
+}
+/* 지금 할 단계: 앞에 안 끝난 단계가 없는 첫 미완료 단계 */
+.task-step:not(.is-complete):not(.task-step:not(.is-complete) ~ .task-step) .task-step-num {
+	border-color: var(--sl-color-accent);
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+}
+.task-step:not(.is-complete):not(.task-step:not(.is-complete) ~ .task-step) .task-step-now {
+	display: inline-block;
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+}
+
+/* 할 일 개별 페이지 */
+.task-page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-4);
+}
+.task-page > p,
+.task-page-head p,
+.task-page-fact p {
+	margin: 0;
+}
+.task-page-head {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+/* 할 일 페이지 머리: 주제 이모지만 크게 (주제 이름·원어 두 줄 높이에 맞춘다) */
+.task-page-head .topic-icon {
+	/* 주제 이름(sm)·원어(xl) 두 줄 높이와 같은 정사각형. 두 줄의 line-height(1.3)와 맞춰 둘 것 */
+	width: calc((var(--sl-text-sm) + var(--sl-text-xl)) * 1.3);
+	height: calc((var(--sl-text-sm) + var(--sl-text-xl)) * 1.3);
+}
+.task-page-topic {
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	line-height: var(--leading-tight);
+	color: var(--sl-color-text-accent);
+}
+.task-page-term {
+	line-height: var(--leading-tight);
+	color: var(--sl-color-gray-3);
+}
+.task-page-term [lang='ja'] {
+	font-size: var(--sl-text-xl);
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.task-page .my-due {
+	margin: 0;
+}
+/* 어디서/언제까지: 넓으면 2열, 좁으면 쌓는다 (문장이 길어 좁은 2열은 읽기 어렵다) */
+.task-page-facts {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+	gap: var(--space-2);
+}
+.task-page-fact,
+.task-page-card {
+	padding: var(--space-5);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+}
+.task-page-fact-label {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1h);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--sl-color-gray-3);
+}
+.task-page-fact-label svg {
+	width: 1rem;
+	height: 1rem;
+}
+.task-page-fact .task-page-fact-text {
+	margin-top: var(--space-1h);
+	font-weight: 600;
+	line-height: var(--leading-snug);
+	color: var(--sl-color-white);
+}
+.task-page-card-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+}
+.task-page-card-head h2 {
+	margin: 0;
+	font-size: var(--sl-text-lg);
+	font-weight: 600;
+}
+.task-page-card-head .progress {
+	flex: 0 1 9rem;
+	margin: 0;
+	font-size: var(--sl-text-sm);
+}
+.task-bring {
+	list-style: none;
+	margin: var(--space-1) 0 0;
+	padding: 0;
+}
+.task-bring li {
+	margin: 0;
+	border-bottom: 1px solid var(--sl-color-hairline);
+}
+.task-bring li:last-child {
+	border-bottom: 0;
+}
+.task-bring label {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: 48px;
+	padding-block: var(--space-2);
+	line-height: var(--leading-snug);
+	cursor: pointer;
+}
+.task-bring .task-check {
+	flex-shrink: 0;
+}
+.task-bring label:has(:checked) span {
+	color: var(--sl-color-gray-3);
+	text-decoration: line-through;
+}
+/* 정보 계층: 1 제목·한 줄 요약(가장 크게, 왼쪽 막대) → 2 내 마감일(주색 테두리 카드) → 3 어디서·언제까지·준비물(기본 카드) → 4 자세히 보기(같은 박스 카드, 접힘) → 5 출처·다음 할 일 */
+.task-page-summary {
+	padding-left: var(--space-4);
+	border-left: 4px solid var(--sl-color-accent);
+	font-size: var(--sl-text-xl);
+	font-weight: 600;
+	line-height: var(--leading-snug);
+	color: var(--sl-color-white);
+}
+.task-page .my-due {
+	border-color: var(--sl-color-accent);
+}
+.task-page-card.task-more {
+	/* 아래 준비물 등과 같은 박스 카드. 위아래 여백은 summary의 높이(52px)가 맡는다 */
+	padding: 0 var(--space-5);
+}
+.task-page-card.task-more[open] {
+	padding-bottom: var(--space-5);
+}
+.task-more > summary {
+	min-height: 52px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+.task-more > summary::-webkit-details-marker {
+	display: none;
+}
+.task-more > summary::after {
+	content: '';
+	width: 0.5rem;
+	height: 0.5rem;
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	transition: transform 0.15s;
+}
+.task-more[open] > summary::after {
+	transform: rotate(-135deg);
+}
+.task-more[open] > summary {
+	margin-bottom: var(--space-2);
+}
+.task-more > .task-body > :first-child {
+	margin-top: 0;
+}
+.task-page-card.task-body > :first-child {
+	margin-top: 0;
+}
+.task-page .sources {
+	margin: var(--space-4) 0 0;
+	padding: 0 var(--space-1);
+}
+/* 할 일 페이지: 완료 뒤 다음 할 일 */
+.task-page-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-5);
+}
+.reset-btn.is-primary {
+	border-color: var(--jsg-indigo);
+	background: var(--jsg-indigo);
+	color: var(--jsg-on-indigo);
+}
+/* 글 속에 넣는 링크 버튼 */
+a.reset-btn {
+	display: inline-flex;
+	align-items: center;
+	text-decoration: none;
+}
+/* 본문 사이에 놓은 버튼: 위아래를 넉넉히 띄운다 */
+.sl-markdown-content > a.reset-btn {
+	display: flex;
+	width: fit-content;
+	margin-block: var(--space-6);
+}
+.task-page-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	text-decoration: none;
+}
+
+/* 주제 페이지: 요약 숫자 · 묶음 행 · 콜아웃 · 단계 */
+.stat {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--space-1) var(--space-2);
+	margin-block: var(--space-4) var(--space-3);
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-xl);
+	background: var(--sl-color-accent-low);
+}
+.stat-v {
+	font-size: var(--sl-text-2xl);
+	font-weight: 600;
+	color: var(--sl-color-text-accent);
+}
+.stat-d {
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-2);
+}
+
+.rows {
+	margin-block: var(--space-6);
+	border: 1px solid var(--sl-color-gray-5);
+	border-radius: var(--radius-lg);
+	overflow: hidden;
+}
+.rows-title {
+	margin: 0;
+	padding: var(--space-2) var(--space-3);
+	background: var(--sl-color-gray-6);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.rows[data-tone='back'] .rows-title {
+	background: var(--c-ok-bg);
+	color: var(--c-ok-fg);
+}
+.rows[data-tone='lost'] .rows-title {
+	background: var(--c-danger-bg);
+	color: var(--c-danger-fg);
+}
+.rows[data-tone='info'] .rows-title {
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+}
+.rows-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.row {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: var(--space-3);
+	margin: 0;
+	padding: 0.625rem var(--space-3);
+	border-top: 1px solid var(--sl-color-hairline);
+}
+.row:first-child {
+	border-top: 0;
+}
+.row-main {
+	min-width: 0;
+}
+.row-t {
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+.row-d {
+	margin-top: var(--space-0h);
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-2);
+}
+.row-d > :is(p, ul) {
+	margin: 0;
+}
+.row-v {
+	flex-shrink: 0;
+	white-space: nowrap; /* 전화번호·금액이 하이픈·물결에서 쪼개지지 않게 */
+	font-weight: 600;
+	color: var(--sl-color-text-accent);
+	text-align: end;
+}
+.row-tag {
+	flex-shrink: 0;
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-gray-2);
+}
+/* 태그 단어별 색: 필수·처벌 빨강, 중요 파랑, 주의 노랑, 나머지는 회색 */
+.row-tag[data-tone='danger'] {
+	background: var(--c-danger-bg);
+	color: var(--c-danger-fg);
+}
+.row-tag[data-tone='info'] {
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+}
+.row-tag[data-tone='warn'] {
+	background: var(--c-mark-bg);
+	color: var(--c-mark-fg);
+}
+
+/* 콜아웃: 왼쪽 굵은 선 + 옅은 배경. tip은 Starlight 기본 보라 대신 포인트 색 */
+/* 안내 상자: 왼쪽 띠 없이 배경색과 아이콘으로 구분, 네 모서리 모두 둥글게 */
+.sl-markdown-content .starlight-aside {
+	border: 0;
+	border-radius: var(--radius-xl);
+}
+.starlight-aside--tip {
+	--sl-color-asides-text-accent: var(--sl-color-text-accent);
+	--sl-color-asides-border: var(--sl-color-accent);
+	background-color: var(--sl-color-accent-low);
+}
+
+/* 단계: 포인트 색 번호 원 + 가는 연결선 */
+.sl-steps > li::before {
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+	box-shadow: none;
+}
+.sl-steps > li::after {
+	background: var(--sl-color-hairline);
+}
+/* 설명이 없는 단계도 제목+한 줄 설명이 있는 단계와 같은 높이로 맞춘다 (연결선 길이 통일) */
+.sl-steps > li:not(:last-child) {
+	min-height: 6rem;
+}
+/* 마지막 단계 아래로는 선을 잇지 않는다 */
+.sl-steps > li:last-child::after {
+	display: none;
+}
+/* 느슨한 목록(단계 사이 빈 줄)의 첫 문단 = 단계 제목 */
+.sl-steps > li > p:first-child {
+	font-weight: 600;
+}
+
+/* 단계 제목과 설명 사이는 좁게 */
+.sl-markdown-content .sl-steps > li > p + p {
+	margin-top: var(--space-1);
+}
+
+/* 주제 페이지의 할 일 목록은 테두리 상자 하나로 감싼다 */
+.task-list-box {
+	margin-top: var(--space-2);
+}
+.task-list-box .task-row .topic-icon {
+	width: 1.75rem;
+	height: 1.75rem;
+}
+.task-list-box .schedule-list {
+	padding-inline: var(--space-4);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: var(--sl-color-bg-nav);
+}
+
+/* 주제 페이지의 읽기 전용 할 일 줄: 완료한 일에만 '완료' 표시 */
+.task-row-done {
+	display: none;
+	flex-shrink: 0;
+	background: var(--c-ok-bg);
+	color: var(--c-ok-fg);
+}
+.task-row.is-done .task-row-done {
+	display: inline-block;
+}
+
+/* 홈 주제별 가이드 카드 (도구 카드와 같은 2열, 높이만 낮게) */
+.home-topic {
+	gap: var(--space-1h);
+	min-height: 0;
+}
+.home-topic-count {
+	margin-top: auto;
+	font-size: var(--sl-text-sm);
+	font-weight: 500;
+	color: var(--sl-color-gray-3);
+}
+
+/* 모바일 하단 탭바. 50rem은 Starlight가 헤더 오른쪽 묶음(메뉴)을 보이는 폭 */
+.bottom-nav {
+	position: fixed;
+	inset: auto 0 0;
+	/* 본문 위. 모바일 메뉴는 popover(최상위 레이어)라 열리면 탭바를 덮는다 */
+	z-index: calc(var(--sl-z-index-menu) - 1);
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	padding-bottom: env(safe-area-inset-bottom);
+	border-top: 1px solid var(--sl-color-hairline);
+	background: var(--sl-color-bg-nav);
+}
+.bottom-nav-tab {
+	display: flex;
+	min-height: 56px;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-0h);
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+	text-decoration: none;
+}
+.bottom-nav-tab svg {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+.bottom-nav-tab[aria-current='page'] {
+	font-weight: 600;
+	color: var(--sl-color-text-accent);
+}
+.bottom-nav-tab:focus-visible {
+	outline: 2px solid var(--sl-color-text-accent);
+	outline-offset: -4px;
+}
+/* 탭바에 가리지 않게 하는 아래 여백은 푸터(.site-footer)가 맡는다 */
+@media (min-width: 50rem) {
+	.bottom-nav {
+		display: none;
+	}
+}
+
+/* 용어집 카드 (GlossaryCards.astro): 원어 하나만 크게, 나머지는 조용하게 */
+/* 카테고리 페이지 위 링크 두 개 */
+/* 용어집 첫 페이지의 카테고리 카드 */
+.glossary-topic-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-2);
+	height: 100%;
+	box-sizing: border-box;
+	color: var(--sl-color-white);
+	text-decoration: none;
+}
+.glossary-topic-card:hover {
+	border-color: var(--sl-color-gray-4);
+}
+.glossary-topic-name {
+	font-weight: 600;
+}
+.glossary-topic-sample {
+	font-size: var(--sl-text-lg);
+	color: var(--sl-color-gray-3);
+}
+.glossary-topic-term {
+	white-space: nowrap;
+}
+.glossary-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+	align-items: stretch; /* 한 줄의 카드 높이를 맞춘다 */
+	gap: var(--space-3);
+	margin: var(--space-4) 0 0;
+	padding: 0;
+	list-style: none;
+}
+.glossary-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-1);
+}
+.glossary-card p {
+	margin: 0;
+}
+.glossary-ja {
+	font-size: var(--sl-text-2xl);
+	font-weight: 600;
+	line-height: var(--leading-tight);
+	color: var(--sl-color-white);
+	/* body의 keep-all은 띄어쓰기 없는 일본어도 안 꺾으므로 원어는 글자 단위로 줄바꿈 */
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+.glossary-reading {
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.glossary-card .glossary-meaning {
+	margin: var(--space-1) 0 var(--space-2);
+}
+.glossary-tasks {
+	margin: auto 0 0; /* 할 일 링크는 카드 바닥에 붙여 구분선 높이를 맞춘다 */
+	padding: var(--space-2) 0 0;
+	border-top: 1px solid var(--sl-color-hairline);
+	list-style: none;
+	font-size: var(--sl-text-sm);
+}
+.glossary-tasks a {
+	display: inline-flex;
+	min-height: 32px;
+	align-items: center;
+	text-decoration: none;
+}
+
+/* 데스크톱: 모든 줄을 가장 큰 카드 높이에 맞춰 카드 크기를 하나로. 1열인 모바일은 빈칸만 늘어서 제외 */
+@media (min-width: 50rem) {
+	.glossary-grid {
+		grid-auto-rows: 1fr;
+	}
+}
+
+/* 확인 창 (진행 상황 초기화): 취소 · 지우기 */
+.confirm-dialog {
+	margin: auto;
+	width: min(24rem, calc(100vw - 2rem));
+	padding: var(--space-6) var(--space-5) var(--space-5);
+	border: 0;
+	border-radius: var(--radius-2xl);
+	background: var(--sl-color-bg);
+	color: var(--sl-color-white);
+}
+.confirm-title {
+	margin: 0 0 var(--space-2);
+	font-size: var(--sl-text-lg);
+}
+.confirm-text {
+	margin: 0 0 var(--space-4);
+	font-size: var(--sl-text-sm);
+	color: var(--jsg-muted);
+}
+/* 가로 배치: 취소 · 지우기 (되돌릴 수 없는 쪽이 오른쪽). 글자는 칸 안에서 줄바꿈 */
+.confirm-actions {
+	display: flex;
+	gap: var(--space-2);
+}
+.confirm-actions > * {
+	flex: 1 1 0;
+	min-width: 0;
+	min-height: 2.75rem;
+	padding-inline: var(--space-2);
+	font-size: var(--sl-text-sm);
+	line-height: var(--leading-tight);
+	text-wrap: balance;
+	word-break: keep-all;
+}
+/* 되돌릴 수 없는 쪽만 위험 색 */
+.reset-btn.is-danger {
+	border-color: var(--c-danger-fg);
+	color: var(--c-danger-fg);
+}
+.reset-btn.is-danger:hover {
+	background: var(--c-danger-bg);
+	color: var(--c-danger-fg);
+}
+.arrival-done:empty {
+	display: none;
+}
+.arrival-done {
+	margin: var(--space-2) 0 0;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-2);
+}
+
+/* ===== 웹(데스크톱) 화면 ===== */
+/* 모든 페이지는 한지색 바탕 위에 흰 카드로: 카드 경계와 정보 묶음이 한눈에 보인다 */
+body {
+	background: var(--c-page-bg);
+}
+.task-page-fact,
+.task-page-card,
+.task-page .my-due {
+	background: var(--c-card-bg);
+}
+
+/* 헤더 메뉴 (overrides/SocialIcons.astro). 모바일은 하단 탭이 대신한다 */
+.site-nav {
+	display: flex;
+	align-items: center;
+	gap: var(--space-1);
+}
+.site-nav a {
+	display: flex;
+	align-items: center;
+	height: 2.5rem;
+	padding-inline: var(--space-3);
+	border-radius: var(--radius-lg);
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.site-nav a:hover {
+	background: var(--sl-color-gray-6);
+	color: var(--sl-color-white);
+}
+.site-nav a[aria-current='page'] {
+	color: var(--sl-color-text-accent);
+	box-shadow: inset 0 -2px 0 var(--sl-color-accent);
+	border-radius: 0;
+}
+
+@media (min-width: 50rem) {
+	/* 찾아보기: 카드는 아이콘 옆에 글자 */
+	.home-tool {
+		flex-direction: row;
+		align-items: center;
+		gap: var(--space-4);
+		min-height: 0;
+	}
+}
+
+/* 넓은 화면의 할 일 페이지: 본문 왼쪽, 마감일·완료는 스크롤해도 따라오는 오른쪽 칸 */
+.task-layout {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-6);
+}
+.task-main {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-10);
+	min-width: 0;
+}
+.task-side {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-3);
+}
+@media (min-width: 72rem) {
+	:root:has(:is(.task-page, .schedule, .rally)) {
+		--sl-content-width: 64rem;
+	}
+	.task-layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 20rem;
+		align-items: start;
+		gap: var(--space-6);
+	}
+	.task-main {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	.task-side {
+		grid-column: 2;
+		grid-row: 1;
+		position: sticky;
+		top: calc(var(--sl-nav-height) + 1rem);
+	}
+}
+
+/* ===== 할 일 상세의 정보 UI (페이지와 사이드 패널 공통) ===== */
+/* 어디서/언제까지: 라벨(아이콘)과 값을 한 줄씩 나열한 속성 목록 한 장 */
+.task-page-facts {
+	display: block;
+	overflow: hidden;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: var(--c-card-bg);
+}
+.task-page-facts .task-page-fact {
+	padding: 0.875rem var(--space-5);
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+.task-page-facts .task-page-fact + .task-page-fact {
+	border-top: 1px solid var(--sl-color-hairline);
+}
+.task-page-facts .task-page-fact-text {
+	font-weight: 600;
+}
+@media (min-width: 36rem) {
+	.task-page-facts .task-page-fact {
+		display: grid;
+		grid-template-columns: 7.5rem minmax(0, 1fr);
+		gap: var(--space-4);
+		align-items: start;
+	}
+	.task-page-facts .task-page-fact .task-page-fact-text {
+		margin-top: 0;
+	}
+}
+
+/* 본문: 번호 목록은 단계 표시(연결선), "놓치기 쉬운 점"은 경고 카드, 인용은 안내 상자 */
+.task-body ol {
+	counter-reset: step;
+	margin: var(--space-3) 0;
+	padding: 0;
+	list-style: none;
+}
+.task-body ol > li {
+	position: relative;
+	margin: 0;
+	padding: 0 0 var(--space-4) 2.5rem;
+	counter-increment: step;
+}
+.task-body ol > li::before {
+	content: counter(step);
+	position: absolute;
+	left: 0;
+	top: 0;
+	display: grid;
+	place-items: center;
+	width: 1.625rem;
+	height: 1.625rem;
+	border-radius: 999px;
+	background: var(--sl-color-accent);
+	color: var(--c-on-accent);
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+}
+.task-body ol > li:not(:last-child)::after {
+	content: '';
+	position: absolute;
+	left: 0.78rem;
+	top: 1.875rem;
+	bottom: 0.25rem;
+	width: 2px;
+	background: var(--sl-color-hairline);
+}
+.task-body [id='놓치기-쉬운-점'] {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin-top: var(--space-6);
+}
+.task-body [id='놓치기-쉬운-점']::before {
+	content: '!';
+	display: grid;
+	place-items: center;
+	width: 1.375rem;
+	height: 1.375rem;
+	border-radius: 999px;
+	background: var(--c-mark-bg);
+	color: var(--c-mark-fg);
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+}
+.task-body [id='놓치기-쉬운-점'] + ul {
+	display: grid;
+	gap: var(--space-2);
+	margin: var(--space-2) 0 0;
+	padding: 0;
+	list-style: none;
+}
+.task-body [id='놓치기-쉬운-점'] + ul > li {
+	margin: 0;
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-lg);
+	background: var(--c-mark-bg);
+	color: var(--c-mark-fg);
+}
+.task-body blockquote {
+	margin-inline: 0;
+	padding: var(--space-3) var(--space-4);
+	border: 0;
+	border-left: 4px solid var(--sl-color-accent);
+	border-radius: var(--radius-lg);
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-text-accent);
+}
+
+/* 공식 출처: 링크 한 줄씩 카드 */
+.task-page .sources ul {
+	display: grid;
+	gap: var(--space-2);
+	margin: var(--space-2) 0 0;
+	padding: 0;
+	list-style: none;
+}
+.task-page .sources li {
+	margin: 0;
+}
+.task-page .sources a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	padding: var(--space-3) var(--space-4);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-lg);
+	background: var(--c-card-bg);
+	text-decoration: none;
+}
+.task-page .sources a::after {
+	content: '↗';
+	flex-shrink: 0;
+	color: var(--sl-color-gray-3);
+}
+.task-page .sources a:hover {
+	border-color: var(--sl-color-accent);
+}
+
+/* 히어로 버튼: 위의 :where(a)(레이어 밖)가 Starlight 레이어 규칙을 이겨 글자색이 배경색과 같아졌다 */
+.sl-link-button.primary {
+	color: var(--sl-color-text-invert);
+}
+
+/* ── 스탬프 랠리 (지도·도장·스테이지·스탬프북) ─────────────
+ * 설계: docs/superpowers/specs/2026-12-08-stamp-rally-redesign-design.md 8장
+ * :root가 다크, [data-theme='light']가 라이트 (파일 맨 위 설명 참고)
+ */
+:root {
+	--jsg-paper: var(--krds-color-light-gray-95);
+	--jsg-indigo: #8fb0e0;
+	--jsg-indigo-press: #5f7fae;
+	--jsg-on-indigo: #10213a;
+	--jsg-hanko: #e0675c;
+	--jsg-line: var(--sl-color-gray-5);
+	--jsg-muted: var(--sl-color-gray-3);
+	/* 포인트 색은 라이트·다크 모두 남색 하나 (링크·버튼·완료 표시). 글자색은 --jsg-on-indigo */
+	--sl-color-accent: var(--jsg-indigo);
+	--sl-color-text-accent: var(--jsg-indigo);
+	--c-on-accent: var(--jsg-on-indigo);
+}
+:root[data-theme='light'] {
+	--jsg-paper: var(--krds-color-light-gray-0);
+	--jsg-indigo: #213f6b;
+	--jsg-indigo-press: #142a4b;
+	--jsg-on-indigo: #ffffff;
+	--jsg-hanko: #c8372d;
+	--jsg-line: var(--krds-color-light-gray-10);
+	/* 위쪽 라이트 블록(KRDS 기본 파랑)보다 나중에 와야 하므로 여기서 다시 지정 */
+	--sl-color-accent: var(--jsg-indigo);
+	--sl-color-text-accent: var(--jsg-indigo);
+}
+.rally [hidden],
+.task-page [hidden] {
+	display: none !important;
+}
+
+.stamp {
+	--s: 4rem;
+	display: inline-flex;
+	flex: none;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	width: var(--s);
+	height: var(--s);
+	border: max(1.5px, calc(var(--s) * 0.05)) solid var(--jsg-hanko);
+	border-radius: 50%;
+	box-sizing: border-box;
+	box-shadow:
+		inset 0 0 0 calc(var(--s) * 0.04) var(--sl-color-bg),
+		inset 0 0 0 calc(var(--s) * 0.065) var(--jsg-hanko);
+	background: var(--sl-color-bg);
+	color: var(--jsg-hanko);
+	font-family: var(--font-ja);
+	line-height: 1.1;
+	transform: rotate(var(--tilt, -8deg));
+}
+.stamp-xs {
+	--s: 1.25rem;
+	box-shadow: none;
+}
+.stamp-sm {
+	--s: 3rem;
+}
+.stamp-md {
+	--s: 4rem;
+}
+.stamp-lg {
+	--s: 11rem;
+}
+.stamp-char {
+	font-size: calc(var(--s) * 0.42);
+	font-weight: 700;
+}
+.stamp-sub {
+	font-size: calc(var(--s) * 0.1);
+	letter-spacing: 0.06em;
+	line-height: 1.15;
+	text-align: center;
+	white-space: pre-line; /* 긴 글자는 stage.ts(splitStampSub)가 줄바꿈으로 두 줄로 나눈다 */
+}
+/* 6자 넘는 글자(在留資格認定証明書 등)는 두 줄이 되므로 가운데 큰 글자를 줄여 세로 칸을 만든다 */
+.stamp[data-long] .stamp-char {
+	font-size: calc(var(--s) * 0.34);
+}
+.stamp[data-long] .stamp-sub {
+	font-size: calc(var(--s) * 0.088); /* 두 줄 중 긴 줄이 안쪽 선에 닿지 않게 */
+	letter-spacing: 0.04em;
+}
+.stamp-date {
+	font-family: var(--sl-font);
+	font-size: calc(var(--s) * 0.07);
+	font-weight: 700;
+}
+
+.rally-btn,
+.rally-btn-ghost {
+	display: block;
+	min-height: 2.75rem;
+	padding: var(--space-3) var(--space-4);
+	border-radius: var(--radius-xl);
+	font: inherit;
+	font-weight: 600;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+.rally-btn {
+	border: 0;
+	background: var(--jsg-indigo);
+	color: var(--jsg-on-indigo);
+	box-shadow: 0 4px 0 var(--jsg-indigo-press);
+}
+.rally-btn:active {
+	transform: translateY(4px);
+	box-shadow: none;
+}
+.rally-btn-ghost {
+	border: 2px solid var(--jsg-line);
+	background: var(--sl-color-bg);
+	color: var(--sl-color-text-accent);
+}
+.rally-btn:focus-visible,
+.rally-btn-ghost:focus-visible {
+	outline: 2px solid var(--sl-color-text-accent);
+	outline-offset: 3px;
+}
+
+.rally {
+	display: grid;
+	/* 한 칸이 안쪽 내용(입력칸 등)의 최소 폭 때문에 화면보다 넓어지지 않게 */
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-4);
+}
+.rally-card {
+	display: grid;
+	gap: var(--space-3);
+	padding: var(--space-5);
+	border: 2px solid var(--jsg-line);
+	border-radius: var(--radius-xl);
+	background: var(--sl-color-bg);
+}
+.rally-card h2 {
+	margin: 0;
+	font-size: var(--sl-text-lg);
+}
+.rally-card p {
+	margin: 0;
+}
+.rally-card-link {
+	color: inherit;
+	text-decoration: none;
+}
+.rally-card-label {
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	color: var(--sl-color-text-accent);
+}
+.rally-top {
+	padding-top: var(--space-6);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-4);
+	font-weight: 600;
+}
+.rally-count {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-2);
+	font-size: var(--sl-text-xl);
+}
+.rally-count-total {
+	font-weight: 500;
+	color: var(--jsg-muted);
+}
+.rally-count-opt {
+	margin-left: var(--space-2);
+	font-size: var(--sl-text-sm);
+	font-weight: 500;
+	color: var(--jsg-muted);
+}
+.rally-goal-opt {
+	display: block;
+	font-weight: 400;
+	color: var(--jsg-muted);
+}
+.rally-goal-opt[hidden] {
+	display: none;
+}
+.rally-foot {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-2);
+	margin-top: var(--space-6);
+}
+.rally-top-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--space-3);
+}
+.rally-ics {
+	padding: var(--space-1) var(--space-3);
+	border: 1px solid var(--jsg-line);
+	border-radius: 999px;
+	background: none;
+	color: inherit;
+	font: inherit;
+	font-size: var(--sl-text-sm);
+	cursor: pointer;
+}
+.rally-ics[hidden] {
+	display: none;
+}
+.rally-node-when {
+	display: block;
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	color: var(--jsg-muted);
+}
+.rally-node-when[hidden] {
+	display: none;
+}
+.rally-node-when[data-overdue='true'] {
+	color: var(--c-overdue);
+}
+/* 완료한 날: 완료한 줄에서 기한 문구 대신 보인다 */
+.rally-node-doneon {
+	display: block;
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	color: var(--jsg-muted);
+	font-variant-numeric: tabular-nums;
+}
+.rally-node-doneon[hidden] {
+	display: none;
+}
+.rally-node[data-doneon] .rally-node-deadline {
+	display: none;
+}
+.rally-body {
+	display: grid;
+	gap: var(--space-6);
+	align-items: start;
+}
+.rally-side {
+	/* 좁은 화면: 지금 할 일 카드를 목록 위로 올린다 (진행 현황 링크 카드는 넓은 화면에서만) */
+	display: grid;
+	gap: var(--space-4);
+	order: -1;
+}
+.rally-side .rally-card-link {
+	display: none;
+}
+.rally-guide-side {
+	display: none;
+}
+@media (min-width: 72rem) {
+	.rally-side .rally-card-link {
+		display: grid;
+	}
+	.rally-guide-main {
+		display: none;
+	}
+	.rally-guide-side:not([hidden]) {
+		display: block;
+	}
+	.rally-body:has(.rally-side) {
+		grid-template-columns: minmax(0, 1fr) 20rem;
+	}
+	.rally-side {
+		position: sticky;
+		top: calc(var(--sl-nav-height) + 1rem);
+		order: 0;
+	}
+}
+
+.rally-map {
+	overflow-x: clip;
+}
+.rally-map,
+.rally-nodes {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.rally-phase {
+	display: grid;
+	gap: var(--space-3);
+	padding-bottom: var(--space-8);
+}
+.rally-step {
+	display: flex;
+	align-items: center;
+	gap: var(--space-2);
+	margin: var(--space-2) 0 0;
+	font-size: var(--sl-text-sm);
+	color: var(--jsg-muted);
+}
+.rally-step::before,
+.rally-step::after {
+	content: '';
+	flex: 1;
+	height: 1px;
+	background: var(--jsg-line);
+}
+.rally-nodes {
+	display: grid;
+	gap: var(--space-4);
+	justify-items: center;
+}
+.rally-node {
+	display: grid;
+	justify-items: center;
+	gap: var(--space-2);
+	transform: translateX(calc(var(--x) * 1px));
+}
+.rally-node-link {
+	display: grid;
+	justify-items: center;
+	gap: var(--space-1h);
+	min-width: 4rem;
+	color: inherit;
+	text-decoration: none;
+}
+.rally-node-text {
+	display: grid;
+	justify-items: center;
+	gap: var(--space-0h);
+}
+.rally-dot {
+	display: grid;
+	place-items: center;
+	width: 4rem;
+	height: 4rem;
+	border: 2px solid var(--jsg-line);
+	border-radius: 50%;
+	box-sizing: border-box;
+	box-shadow: 0 5px 0 var(--jsg-line);
+	background: var(--sl-color-bg);
+	font-weight: 600;
+	color: var(--jsg-muted);
+}
+.rally-dot > * {
+	grid-area: 1 / 1;
+}
+.rally-dot .stamp,
+.rally-dot-flag {
+	display: none;
+}
+.rally-node[data-optional] .rally-dot-num {
+	font-size: var(--sl-text-xs);
+}
+.rally-node[data-state='done'] .rally-dot {
+	border: 0;
+	box-shadow: none;
+	background: none;
+}
+.rally-node[data-state='done'] .rally-dot .stamp {
+	display: inline-flex;
+}
+.rally-node[data-state='done'] .rally-dot-num,
+.rally-node[data-state='now'] .rally-dot-num {
+	display: none;
+}
+.rally-node[data-state='now'] .rally-dot {
+	width: 4.75rem;
+	height: 4.75rem;
+	border: 0;
+	background: var(--jsg-indigo);
+	color: var(--jsg-on-indigo);
+	box-shadow:
+		0 6px 0 var(--jsg-indigo-press),
+		0 0 0 6px var(--sl-color-bg),
+		0 0 0 9px color-mix(in srgb, var(--jsg-indigo) 30%, transparent);
+}
+.rally-node[data-state='now'] .rally-dot-flag {
+	display: block;
+	width: 1.875rem;
+	height: 1.875rem;
+}
+.rally-node-link:focus-visible {
+	outline: none;
+}
+.rally-node-link:focus-visible .rally-dot {
+	outline: 2px solid var(--sl-color-text-accent);
+	outline-offset: 4px;
+}
+.rally-node-short {
+	font-size: var(--sl-text-xs);
+	color: var(--jsg-muted);
+}
+/* 좁은 화면: 전체 제목은 화면 낭독기에만 (.sr-only와 같은 방식) */
+.rally-node-title {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.rally-late {
+	font-size: var(--sl-text-xs);
+	font-weight: 600;
+	color: var(--c-overdue);
+}
+.rally-bubble {
+	position: relative;
+	order: -1;
+	display: grid;
+	gap: var(--space-1h);
+	width: min(17rem, calc(100vw - 3rem));
+	padding: var(--space-4);
+	border: 2px solid var(--jsg-line);
+	border-radius: var(--radius-xl);
+	background: var(--sl-color-bg);
+	/* 노드의 지그재그 이동을 되돌려 말풍선은 항상 가운데 (좁은 화면에서 밖으로 나가지 않게) */
+	transform: translateX(calc(var(--x) * -1px));
+}
+.rally-bubble::after {
+	content: '';
+	position: absolute;
+	bottom: -9px;
+	left: calc(50% + var(--x) * 1px);
+	width: 14px;
+	height: 14px;
+	border: solid var(--jsg-line);
+	border-width: 0 2px 2px 0;
+	background: var(--sl-color-bg);
+	transform: translateX(-50%) rotate(45deg);
+}
+.rally-bubble-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+	margin: 0;
+}
+.rally-bubble-d {
+	font-weight: 600;
+	color: var(--jsg-hanko);
+}
+.rally-bubble-title {
+	margin: 0;
+	font-size: var(--sl-text-lg);
+	font-weight: 600;
+}
+.rally-bubble-term {
+	margin: 0;
+	font-size: var(--sl-text-sm);
+	color: var(--jsg-muted);
+}
+.rally-goal {
+	display: grid;
+	justify-items: center;
+	padding-top: var(--space-2);
+}
+.rally-goal-empty {
+	display: grid;
+	place-items: center;
+	width: 4.5rem;
+	height: 4.5rem;
+	border: 2px dashed var(--jsg-line);
+	border-radius: 50%;
+	box-sizing: border-box;
+	font-size: var(--sl-text-xs);
+	line-height: var(--leading-tight);
+	text-align: center;
+	color: var(--jsg-muted);
+}
+.rally-goal-text {
+	margin: var(--space-2) 0 0;
+	max-width: 20rem;
+	font-size: var(--sl-text-sm);
+	line-height: var(--leading-snug);
+	text-align: center;
+	text-wrap: balance;
+	color: var(--jsg-muted);
+}
+.rally-goal-done,
+.rally-goal[data-complete='true'] .rally-goal-todo {
+	display: none;
+}
+.rally-goal[data-complete='true'] .rally-goal-done {
+	display: block;
+	color: var(--sl-color-text);
+	font-weight: 600;
+}
+.rally-goal .stamp,
+.rally-goal[data-complete='true'] .rally-goal-empty {
+	display: none;
+}
+.rally-goal[data-complete='true'] .stamp {
+	display: inline-flex;
+}
+/* 찍힌 도장(예전 3rem)과 빈 도장 자리를 같은 5rem으로 맞춘다 */
+.rally-goal .stamp-sm {
+	--s: 5rem;
+}
+.rally-goal-empty {
+	width: 5rem;
+	height: 5rem;
+}
+.rally-list > summary {
+	cursor: pointer;
+	font-weight: 600;
+}
+.rally-node-deadline {
+	display: none;
+	font-size: var(--sl-text-xs);
+	color: var(--jsg-muted);
+}
+.rally-phases {
+	display: none;
+}
+.rally-card .due-badge {
+	justify-self: start;
+}
+@media (min-width: 50rem) {
+	.rally-node-deadline {
+		display: block;
+	}
+	.rally-phases {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+		gap: var(--space-2);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.rally-phase-card {
+		display: grid;
+		gap: var(--space-1h);
+		padding: 0.625rem var(--space-3);
+		border: 2px solid var(--jsg-line);
+		border-radius: var(--radius-xl);
+		color: inherit;
+		text-decoration: none;
+		min-height: 2.75rem;
+	}
+	.rally-phase-card-no {
+		font-size: var(--sl-text-xs);
+		color: var(--jsg-muted);
+	}
+	.rally-phase-card-label {
+		font-size: var(--sl-text-sm);
+		font-weight: 600;
+	}
+	.rally-nodes {
+		justify-items: start;
+	}
+	.rally-node {
+		justify-items: start;
+		margin-left: calc((var(--x) + 96) * 0.4px);
+		transform: none;
+	}
+	.rally-node-link {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+	}
+	.rally-node-text {
+		justify-items: start;
+	}
+	.rally-node-short {
+		display: none;
+	}
+	.rally-node-title {
+		position: static;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		clip-path: none;
+		white-space: normal;
+		font-weight: 500;
+	}
+	.rally-node[data-state='now'] .rally-node-title {
+		font-weight: 600;
+	}
+	.rally-bubble {
+		transform: none;
+	}
+	.rally-bubble::after {
+		left: 2rem;
+	}
+}
+
+.stage-section {
+	display: grid;
+	gap: var(--space-4);
+	scroll-margin-top: calc(var(--sl-nav-height) + 4rem);
+}
+/* 도장 칸: 서류의 확인란처럼 [할 일 | 도장] 두 칸. 빈 칸을 누르거나 아래 버튼으로 도장을 찍는다 */
+
+/* 도장을 받은 뒤 그 자리에서 큰 도장과 진행 현황·다음 할 일을 보여 준다 (팝업 없음) */
+.stamp-panel-done.is-fresh .stamp {
+	animation: stamp-press 0.25s ease-out;
+}
+@keyframes stamp-press {
+	from {
+		opacity: 0;
+		transform: rotate(var(--tilt)) scale(1.35);
+	}
+	to {
+		opacity: 1;
+		transform: rotate(var(--tilt)) scale(1);
+	}
+}
+/* 시기의 마지막 필수 할 일을 끝낸 직후: 도장을 더 크게, 제목은 도장색, 도장 둘레에 퍼지는 고리 */
+.stamp-panel-done[data-phase-complete].is-fresh .stamp-lg {
+	--s: 9rem;
+}
+.stamp-panel-done[data-phase-complete] .stamp-result-title {
+	color: var(--jsg-hanko);
+	font-weight: 600;
+}
+.stamp-panel-done[data-phase-complete].is-fresh .stamp-result-mark {
+	display: grid;
+	border-radius: 50%;
+	animation: stamp-ring 0.9s ease-out 0.25s;
+}
+@keyframes stamp-ring {
+	from {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--jsg-hanko) 45%, transparent);
+	}
+	to {
+		box-shadow: 0 0 0 var(--space-6) transparent;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.stamp-panel-done.is-fresh .stamp,
+	.stamp-panel-done[data-phase-complete].is-fresh .stamp-result-mark {
+		animation: none;
+	}
+}
+
+.phase-tasks {
+	padding: var(--space-1) 0.875rem var(--space-3);
+}
+.phase-done > summary {
+	min-height: 44px;
+	display: flex;
+	align-items: center;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+	cursor: pointer;
+}
+.phase-link {
+	display: inline-block;
+	margin: 0 0.875rem var(--space-3);
+	font-size: var(--sl-text-sm);
+}
+.schedule-ics-wrap {
+	display: grid;
+	gap: var(--space-2);
+	margin-top: var(--space-5);
+}
+/* 칸과 도장을 한 줄 가운데에 맞춘다. 칸 안 도장은 기울이지 않는다 (작은 칸에서는 줄이 틀어져 보인다) */
+/* 입국일이 있으면 안 끝낸 칸에 기한 상태 (마감 일정의 지난 기한·이번 주와 같은 기준) */
+
+/* ── 시기별 할 일: 지그재그 길 대신 목록 (정적 페이지에서는 한 줄씩 훑고 누르는 쪽이 빠르다) ──
+ * 위의 지도 규칙을 덮어쓴다. 말풍선은 오른쪽·위의 "지금 할 일" 카드가 같은 일을 하므로 숨긴다. */
+.rally-nodes {
+	display: grid;
+	gap: var(--space-2);
+	justify-items: stretch;
+}
+.rally-node {
+	display: block;
+	justify-items: stretch;
+	margin: 0;
+	transform: none;
+	scroll-margin-top: calc(var(--sl-nav-height) + 1rem);
+	border: 2px solid var(--jsg-line);
+	border-radius: var(--radius-xl);
+	background: var(--c-card-bg);
+}
+.rally-node:target {
+	border-color: var(--sl-color-accent);
+}
+.rally-node-link {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-width: 0;
+	padding: var(--space-2) var(--space-3);
+}
+.rally-node-text {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-0h);
+	min-width: 0;
+}
+.rally-node-short {
+	display: none;
+}
+.rally-node-title {
+	position: static;
+	width: auto;
+	height: auto;
+	overflow: visible;
+	clip-path: none;
+	white-space: normal;
+	font-weight: 600;
+}
+.rally-node-deadline {
+	display: block;
+}
+.rally-dot {
+	flex: none;
+	width: 3.25rem;
+	height: 3.25rem;
+	box-shadow: none;
+}
+.rally-node[data-state='now'] {
+	border-color: var(--jsg-indigo);
+}
+.rally-node[data-state='now'] .rally-dot {
+	width: 3.25rem;
+	height: 3.25rem;
+	box-shadow: none;
+}
+.rally-node[data-state='now'] .rally-node-title::after {
+	content: '지금';
+	display: inline-block;
+	margin-left: var(--space-2);
+	background: var(--jsg-indigo);
+	color: var(--jsg-on-indigo);
+}
+.rally-node[data-state='done'] .rally-node-title {
+	text-decoration: line-through;
+	color: var(--jsg-muted);
+	font-weight: 500;
+}
+.rally-dot-num {
+	line-height: 1;
+	text-align: center;
+}
+/* 깃발 그림은 막대가 왼쪽에 있어 그림 자체의 가운데가 왼쪽으로 치우쳐 있다. 눈에 보이는 가운데를 칸 가운데로 */
+.rally-node[data-state='now'] .rally-dot-flag {
+	transform: translate(0.125rem, 0);
+}
+.rally-dot .stamp {
+	--s: 3.25rem; /* 도장 찍기 전 원(.rally-dot)과 같은 크기 */
+	justify-self: center;
+	align-self: center;
+}
+.rally-bubble {
+	display: none;
+}
+
+/* ── 시기 탭 (시기별 할 일): 한 번에 한 시기만 보여 화면이 길어지지 않게 ── */
+.rally-main {
+	display: grid;
+	gap: var(--space-4);
+	min-width: 0;
+}
+.rally-tabs {
+	display: flex;
+	gap: var(--space-2);
+	margin-inline: calc(var(--sl-content-pad-x, var(--space-4)) * -1);
+	padding: var(--space-1) var(--sl-content-pad-x, var(--space-4)) var(--space-2);
+	overflow-x: auto;
+	scroll-snap-type: x proximity;
+	scrollbar-width: none;
+}
+.rally-tabs::-webkit-scrollbar {
+	display: none;
+}
+/* 시기 카드: 누르면 그 시기의 목록이 열린다 (탭 역할) */
+.rally-tab {
+	flex: none;
+	display: grid;
+	gap: var(--space-1);
+	justify-items: start;
+	width: 8.5rem;
+	padding: 0.625rem var(--space-3);
+	border: 2px solid var(--jsg-line);
+	border-radius: var(--radius-xl);
+	background: var(--c-card-bg);
+	color: var(--sl-color-white);
+	font: inherit;
+	line-height: var(--leading-tight);
+	text-align: left;
+	cursor: pointer;
+	scroll-snap-align: start;
+}
+.rally-tab[aria-selected='true'] {
+	border-color: var(--jsg-indigo);
+	background: color-mix(in srgb, var(--jsg-indigo) 10%, var(--c-card-bg));
+	box-shadow: 0 0 0 2px var(--jsg-indigo);
+}
+.rally-tab-label {
+	min-height: 2.6em;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+}
+.rally-tab-bar {
+	display: block;
+	width: 100%;
+	height: 0.375rem;
+	border-radius: 999px;
+	background: var(--jsg-line);
+	overflow: hidden;
+}
+.rally-tab-fill {
+	display: block;
+	height: 100%;
+	background: var(--jsg-hanko);
+}
+.rally-tab-count {
+	font-size: var(--sl-text-xs);
+	font-variant-numeric: tabular-nums;
+	color: var(--jsg-muted);
+}
+@media (min-width: 50rem) {
+	.rally-tabs {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		margin-inline: 0;
+		padding-inline: var(--space-0h);
+		overflow: visible;
+	}
+	.rally-tab {
+		width: auto;
+	}
+}
+/* 모바일: 5칸을 한 줄에 나눠 담는다(스크롤 없음). 제목은 두 줄로 접고 막대 없이 숫자만 */
+@media (max-width: 49.9375rem) {
+	.rally-tabs {
+		display: grid;
+		grid-template-columns: repeat(5, minmax(0, 1fr));
+		gap: var(--space-2);
+		margin-inline: 0;
+		padding: var(--space-1h) 2px var(--space-2);
+		overflow: visible;
+	}
+	.rally-tab {
+		width: auto;
+		justify-items: center;
+		padding: var(--space-2) var(--space-1);
+		border-radius: var(--radius-lg);
+		text-align: center;
+	}
+	/* 제목이 한 줄이든 두 줄이든 두 줄 높이를 잡고 가운데에 둬서 아래 숫자가 같은 선에 놓이게 한다 */
+	.rally-tab-label {
+		display: grid;
+		align-content: center;
+		min-height: 2.5em;
+		font-size: var(--sl-text-xs);
+		line-height: var(--leading-tight);
+		word-break: keep-all;
+	}
+	.rally-tab-bar {
+		display: none;
+	}
+}
+.rally-guide {
+	padding: 0 var(--space-4);
+	border: 2px solid var(--jsg-line);
+	border-radius: var(--radius-xl);
+	background: var(--c-card-bg);
+}
+.rally-guide > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 2.75rem;
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+.rally-guide > summary::-webkit-details-marker {
+	display: none;
+}
+/* 화살표: 자세히 보기(.task-more)와 같은 모양 */
+.rally-guide > summary::after {
+	content: '';
+	width: 0.5rem;
+	height: 0.5rem;
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	transition: transform 0.15s;
+}
+.rally-guide[open] > summary::after {
+	transform: rotate(-135deg);
+}
+@media (prefers-reduced-motion: reduce) {
+	.rally-guide > summary::after,
+	.task-more > summary::after {
+		transition: none;
+	}
+}
+.rally-guide .sl-markdown-content {
+	padding-bottom: var(--space-3);
+	font-size: var(--sl-text-sm);
+}
+.rally-guide p {
+	margin: 0 0 var(--space-3);
+	text-wrap: pretty; /* 오른쪽 좁은 칸에서 마지막 줄에 한두 어절만 남는 것을 막는다 */
+}
+.rally-guide p:last-child {
+	margin-bottom: 0;
+}
+.rally-guide ol {
+	margin: 0 0 var(--space-3);
+}
+.rally-guide p a {
+	white-space: nowrap; /* 짧은 링크 문구('입국 후 3개월')가 두 줄로 끊겨 밑줄이 갈라지지 않게 */
+}
+/* 시기 안내 안의 소제목 문단('이어서 할 일'): 아래 내용에는 붙이고(4), 앞 문단과는 띄운다(24) */
+.rally-guide p.guide-label {
+	margin-block: var(--space-6) var(--space-1);
+	font-weight: 700;
+}
+
+/* ── 다듬기: 파랑 하나, 굵기 줄이기, 알약 조용하게, 중복 제목 줄이기 ── */
+.site-title {
+	color: var(--sl-color-white);
+	font-weight: 600;
+}
+/* 홈: 제목은 헤더 로고와 같아서 화면에서 숨긴다 (마지막 확인일은 맨 아래) */
+:root:has(.rally) h1#_top,
+:root:has(.rally) .page-eyebrow {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+:root:has(.rally) .page-verified {
+	margin: 0;
+	font-size: var(--sl-text-xs);
+}
+/* 제목을 숨긴 빈 윗칸과 그 아래 구분선 */
+:root:has(.rally) .content-panel:first-of-type {
+	padding: 0;
+}
+:root:has(.rally) .content-panel + .content-panel {
+	border-top: 0;
+}
+.rally-tab-label,
+.rally-card-label,
+.rally-top,
+.rally-btn,
+.rally-btn-ghost {
+	font-weight: 600;
+}
+.rally-btn {
+	box-shadow: none;
+}
+.rally-btn:active {
+	transform: scale(0.98);
+	box-shadow: none;
+}
+/* 시기 제목: 탭 아래 한 줄 */
+.sl-markdown-content .rally-phase-title,
+.rally-phase-title {
+	margin: 0;
+	font-size: var(--sl-text-h1);
+	font-weight: 600;
+	line-height: var(--leading-tight);
+	color: var(--sl-color-accent);
+}
+.rally-card .due-badge {
+	margin-left: 0;
+	padding: 0 var(--space-2);
+	border: 1px solid var(--jsg-line);
+	background: none;
+	color: var(--jsg-muted);
+	font-weight: 500;
+}
+
+/* 마감 일정·주제: 같은 기준으로 다듬기 */
+.schedule .arrival-set:not([hidden]) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0 var(--space-4);
+}
+.schedule .arrival-summary {
+	margin: 0;
+}
+.phase-tasks [data-kind='estimate'] .task-check {
+	border: 1.5px solid var(--sl-color-gray-4);
+}
+.schedule-kind {
+	color: var(--sl-color-gray-3);
+}
+.my-due-d {
+	font-weight: 600;
+}
+.home-tool {
+	font-weight: 500;
+}
+
+/* 본문·상세 페이지: 굵기는 600까지만 (도장 글자는 그대로) */
+.stat-v,
+.row-v,
+.task-step-title,
+.task-page-card-head h2,
+.task-page-summary,
+.task-more > summary,
+.home-chip,
+.schedule .schedule-h,
+.schedule .day-head,
+.rally-list > summary,
+.rally-guide > summary {
+	font-weight: 600;
+}
+
+/* 용어집 필터 */
+.glossary-q {
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 44px;
+	margin-bottom: var(--space-4);
+	padding: 0 var(--space-3);
+	border: 1px solid var(--sl-color-gray-4);
+	border-radius: var(--radius-lg);
+	background: var(--c-card-bg);
+	color: var(--sl-color-white);
+	font: inherit;
+}
+.glossary-q:focus-visible {
+	outline: 2px solid var(--sl-color-text-accent);
+	outline-offset: 2px;
+}
+.glossary-hint {
+	margin: 0 0 var(--space-3);
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.glossary-hint[hidden],
+.glossary-grid[hidden] {
+	display: none;
+}
+
+/* 눌리는 영역 44px 확보: 모양과 배치는 그대로 두고 보이지 않는 영역만 넓힌다 (문장 속 링크는 제외) */
+.page-eyebrow a {
+	position: relative;
+}
+.page-eyebrow a::after {
+	content: '';
+	position: absolute;
+	inset: -0.75rem -0.375rem;
+}
+/* 머리글 제목은 부모가 넘치는 부분을 잘라서 보이지 않는 영역이 안 먹는다: 높이를 직접 키운다 */
+.site-title {
+	min-height: 44px;
+}
+.rally-ics {
+	min-height: 44px;
+}
+
+/* 지금 할 일 카드: 입국일 입력을 카드 안에 두고, 좁은 화면에서는 작게 */
+.rally-card[data-rally-card] {
+	gap: var(--space-3);
+	padding: var(--space-4);
+}
+.rally-now {
+	display: grid;
+	gap: var(--space-1) var(--space-3);
+}
+.rally-now[hidden] {
+	display: none;
+}
+/* 넓은 화면: 버튼이 제목 아래에 놓이므로 제목과 16px 띄운다 */
+.rally-now > .rally-btn {
+	margin-top: var(--space-4);
+}
+.rally-card[data-rally-card] .arrival {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+}
+.rally-now:not([hidden]) + .arrival {
+	padding-top: var(--space-3);
+	border-top: 1px solid var(--sl-color-hairline);
+}
+.rally-card .arrival-label {
+	margin-bottom: var(--space-1);
+	font-size: var(--sl-text-sm);
+}
+/* 저장 위치 안내는 화면 맨 아래에 있어 카드에서는 줄인다 */
+.rally-card .arrival-hint {
+	display: none;
+}
+.rally-card .arrival-set:not([hidden]) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-2);
+}
+.rally-card .arrival-summary {
+	margin: 0;
+}
+.rally-card .arrival-actions {
+	flex: none;
+}
+/* 카드가 목록 위에 쌓이는 화면: 시작하기를 제목 옆으로 보내 한 줄을 줄인다 */
+@media (max-width: 71.9375rem) {
+	.rally-now {
+		grid-template-columns: minmax(0, 1fr) auto;
+	}
+	.rally-now > * {
+		grid-column: 1;
+	}
+	.rally-now > .rally-btn {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		align-self: center;
+		margin-top: 0;
+		padding-inline: var(--space-4);
+	}
+	.rally-bubble-title {
+		font-size: var(--sl-text-base);
+		font-weight: 600;
+		line-height: var(--leading-tight);
+	}
+}
+
+/* 할 일 페이지: 이전·다음 할 일 (두 칸 버튼, 좁은 화면은 한 줄씩) */
+.task-pager {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-2);
+}
+.task-pager-link {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	min-height: 44px;
+	padding: var(--space-4);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-lg);
+	color: inherit;
+	text-decoration: none;
+}
+.task-pager-link:hover {
+	border-color: var(--sl-color-accent);
+}
+.task-pager-link::before,
+.task-pager-link::after {
+	color: var(--sl-color-text-accent);
+	font-weight: 600;
+}
+.task-pager-link.is-prev::before {
+	content: '←';
+}
+.task-pager-link.is-next {
+	justify-content: flex-end;
+	text-align: end;
+	grid-column: 2;
+}
+.task-pager-link.is-next::after {
+	content: '→';
+}
+.task-pager-text {
+	display: grid;
+	gap: var(--space-0h);
+	min-width: 0;
+}
+.task-pager-label,
+.task-pager-phase {
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.task-pager-title {
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+@media (max-width: 39.9375rem) {
+	.task-pager {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.task-pager-link.is-next {
+		grid-column: 1;
+	}
+}
+
+/* 간격 규칙: 가까울수록 한 묶음. 0.5rem 한 줄 안·목록 항목 / 1rem 묶음 안 / 1.5rem 컴포넌트 사이 / 2rem 구역 사이 */
+.rally,
+.rally-main,
+.task-page,
+.task-layout {
+	gap: var(--space-6);
+}
+.rally-foot {
+	margin-top: var(--space-4);
+}
+.rally-phase {
+	gap: var(--space-4);
+}
+.rally-step {
+	margin-top: var(--space-5);
+}
+.rally-step + .rally-nodes {
+	margin-top: calc(var(--space-1h) * -1);
+}
+.rally-goal {
+	padding-top: var(--space-4);
+}
+.task-main {
+	gap: var(--space-10);
+}
+/* 한 구역 안: 같은 정보는 가깝게(12). 구역끼리는 .task-main의 40 */
+.stage-section {
+	gap: var(--space-3);
+}
+/* 요약 · 전문가 안내 · 자세히 보기는 서로 다른 정보라 24씩 띄운다 */
+#stage-learn {
+	gap: var(--space-6);
+}
+/* 출처 → 이전·다음 → 돌아가기는 서로 다른 묶음이라 24씩 띄우고, 이전·다음 두 카드만 붙인다 */
+#stage-stamp {
+	gap: var(--space-6);
+}
+
+/* 도장 칸: 위쪽(모바일은 맨 위, 데스크톱은 오른쪽 고정 칸). 도장 전엔 큰 빈 도장 자리, 받은 뒤엔 큰 도장과 다음 할 일 보기 */
+.stamp-panel {
+	padding: var(--space-4);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: var(--c-card-bg);
+}
+.stamp-panel-todo {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 0 var(--space-4);
+}
+.stamp-slot {
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 7rem;
+	height: 7rem;
+	border: 2px dashed var(--sl-color-gray-4);
+	border-radius: 50%;
+	background: none;
+	font: inherit;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	line-height: var(--leading-tight);
+	color: var(--sl-color-gray-3);
+	cursor: pointer;
+}
+.stamp-slot:hover {
+	border-color: var(--jsg-hanko);
+	color: var(--jsg-hanko);
+}
+.stamp-panel-text {
+	display: grid;
+	gap: var(--space-1);
+	margin: 0;
+	min-width: 0;
+}
+.stamp-panel-text strong {
+	font-size: var(--sl-text-lg);
+}
+.stamp-panel-text span {
+	font-size: var(--sl-text-sm);
+	color: var(--jsg-muted);
+}
+.stamp-panel-text .arrival-link {
+	justify-self: start;
+	padding-inline: 0;
+	font-size: var(--sl-text-sm);
+}
+.stamp-panel-done {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 0 var(--space-4);
+}
+.stamp-panel-done .stamp-lg {
+	--s: 7rem;
+}
+.stamp-panel-body {
+	display: grid;
+	justify-items: start;
+	gap: var(--space-1h);
+	min-width: 0;
+}
+.stamp-result-title {
+	margin: 0;
+	font-size: var(--sl-text-lg);
+}
+.stamp-result-title:focus {
+	outline: none;
+}
+.stamp-result-note {
+	margin: 0;
+	font-size: var(--sl-text-sm);
+	color: var(--jsg-muted);
+}
+.stamp-panel-body :is(.rally-btn, .rally-btn-ghost) {
+	width: 100%;
+	margin-top: var(--space-1);
+}
+.stamp-panel-body .arrival-link {
+	font-size: var(--sl-text-sm);
+}
+@media (min-width: 72rem) {
+	.stamp-panel-todo {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		text-align: center;
+	}
+	.stamp-panel-text .arrival-link {
+		justify-self: center;
+	}
+	.stamp-slot {
+		width: 9rem;
+		height: 9rem;
+	}
+	.stamp-panel-text {
+		justify-items: center;
+		margin-top: var(--space-3);
+	}
+	.stamp-panel-done {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		text-align: center;
+	}
+	.stamp-panel-done .stamp-lg {
+		--s: 9rem;
+	}
+	.stamp-panel-body {
+		justify-items: center;
+		width: 100%;
+		margin-top: var(--space-3);
+	}
+}
+
+/* 도장 후 진행 현황: 카드 두 장 + 막대 */
+.stamp-stats {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--space-2);
+	width: 100%;
+	margin: var(--space-1) 0;
+}
+.stamp-stats > div {
+	display: grid;
+	gap: var(--space-1);
+	padding: var(--space-2) var(--space-3);
+	border: 1px solid var(--jsg-line);
+	border-radius: var(--radius-lg);
+	text-align: start;
+}
+.stamp-stats dt {
+	font-size: var(--sl-text-xs);
+	color: var(--jsg-muted);
+	word-break: keep-all;
+}
+.stamp-stats dd {
+	margin: 0;
+	font-size: var(--sl-text-lg);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.stamp-bar {
+	display: block;
+	height: 0.375rem;
+	border-radius: 999px;
+	background: var(--jsg-line);
+	overflow: hidden;
+}
+.stamp-bar > span {
+	display: block;
+	height: 100%;
+	border-radius: inherit;
+	background: var(--jsg-hanko);
+}
+
+/* 모바일 도장 칸: 평소엔 작은 한 줄(본문을 밀지 않게), 도장을 찍은 직후에만 세로로 크게 */
+@media (max-width: 71.9375rem) {
+	.stamp-slot {
+		width: 4.5rem;
+		height: 4.5rem;
+		font-size: var(--sl-text-xs);
+	}
+	.stamp-panel-done .stamp-lg {
+		--s: 4.5rem;
+	}
+	.stamp-panel-done:not(.is-fresh) :is(.stamp-stats, .stamp-result-note, .rally-btn, .rally-btn-ghost) {
+		display: none;
+	}
+	.stamp-panel-done.is-fresh {
+		grid-template-columns: minmax(0, 1fr);
+		justify-items: center;
+		text-align: center;
+	}
+	.stamp-panel-done.is-fresh .stamp-lg {
+		--s: 7rem;
+	}
+	.stamp-panel-done.is-fresh .stamp-panel-body {
+		justify-items: center;
+		width: 100%;
+		margin-top: var(--space-3);
+	}
+}
+
+/* 홈 히어로: 중립색 판 + 짧은 포인트 선 + 카피 제목 + 서비스 소개. */
+.home-hero {
+	margin-block: var(--space-4) var(--space-6);
+	padding: var(--space-6) var(--space-5);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: color-mix(in srgb, var(--jsg-indigo) 6%, var(--c-card-bg));
+}
+.home-hero::before {
+	content: '';
+	display: block;
+	width: 2.5rem;
+	height: 4px;
+	margin-bottom: var(--space-4);
+	border-radius: 2px;
+	background: var(--jsg-indigo);
+}
+.home-hero .home-hero-title {
+	margin: 0;
+	font-size: var(--sl-text-2xl);
+	color: var(--sl-color-white);
+	font-weight: 600;
+	line-height: var(--leading-tight);
+	text-wrap: balance;
+	word-break: keep-all; /* 어절 중간에서 끊지 않는다 */
+}
+.home-hero-lead {
+	margin: var(--space-3) 0 0;
+	color: var(--sl-color-gray-2);
+	font-size: var(--sl-text-sm);
+	line-height: var(--leading-body);
+}
+.home-hero-link {
+	display: inline-block;
+	margin-top: var(--space-3);
+	color: inherit;
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	text-underline-offset: 0.2em;
+}
+@media (min-width: 50rem) {
+	.home-hero {
+		margin-top: var(--space-6);
+		padding: var(--space-8);
+	}
+	.home-hero .home-hero-title {
+		font-size: var(--sl-text-4xl);
+	}
+	.home-hero-lead {
+		max-width: 40rem;
+		margin-top: var(--space-4);
+		font-size: var(--sl-text-base);
+	}
+}
+
+/* ── KRDS 아코디언·모달 규격에 맞춘 정리 ── */
+/* 아코디언(이 시기 안내): 자세히 보기와 같은 박스 — 제목 왼쪽, 화살표 오른쪽, 안쪽 글은 제목과 같은 왼쪽 선 */
+.rally-guide {
+	padding: 0 var(--space-5);
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: var(--radius-xl);
+	background: var(--c-card-bg);
+}
+.rally-guide[open] {
+	padding-bottom: var(--space-5);
+}
+.rally-guide > summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 52px;
+	font-weight: 600;
+	list-style: none;
+	cursor: pointer;
+}
+.rally-guide[open] > summary {
+	margin-bottom: var(--space-2);
+}
+.rally-guide .sl-markdown-content {
+	padding-bottom: 0;
+}
+
+/* 확인 창(진행 상황 초기화): KRDS 모달 — 오른쪽 위 닫기, 제목·본문, 아래 오른쪽 버튼(취소는 테두리, 위험 동작은 채움) */
+.confirm-dialog {
+	position: relative;
+	width: min(26rem, calc(100vw - 2rem));
+	padding: var(--space-4) var(--space-6) var(--space-6); /* 맨 위 줄은 닫기 버튼 자리 */
+	border-radius: var(--radius-2xl);
+	box-shadow: 0 0 0.125rem rgb(0 0 0 / 0.12), 0 1rem 1.5rem rgb(0 0 0 / 0.16);
+}
+.confirm-dialog::backdrop {
+	background: var(--c-scrim);
+}
+.confirm-close {
+	position: absolute;
+	top: var(--space-4);
+	right: var(--space-3);
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--sl-color-gray-2);
+	cursor: pointer;
+}
+.confirm-close:hover {
+	background: var(--sl-color-gray-6);
+}
+.confirm-close svg {
+	width: 1.5rem;
+	height: 1.5rem;
+}
+/* .sl-markdown-content h2(위 여백 48, 글자 1.6rem)보다 앞서도록 선택자를 한 단계 높였다 */
+.confirm-dialog .confirm-title {
+	margin: calc(2.75rem + var(--space-3)) 0 var(--space-2); /* 닫기 버튼 줄(44) 아래 12 띄워 시작 */
+	font-size: var(--sl-text-lg); /* 본문(14px)의 약 1.3배 */
+	font-weight: 600;
+	line-height: var(--leading-tight);
+	text-wrap: balance;
+	word-break: keep-all;
+}
+.confirm-text {
+	margin: 0 0 var(--space-6);
+	line-height: var(--leading-snug);
+	word-break: keep-all;
+}
+.confirm-actions {
+	justify-content: flex-end;
+	gap: var(--space-3);
+}
+.confirm-actions > * {
+	flex: 1 1 0;
+	min-height: 3rem;
+	font-weight: 600;
+}
+@media (min-width: 40rem) {
+	.confirm-actions > * {
+		flex: 0 0 auto;
+		min-width: 7.5rem;
+	}
+}
+/* 지우기(확인) 버튼: 사이트의 다른 주 버튼과 같은 포인트 색 채움. 되돌릴 수 없다는 경고는 제목·본문이 맡는다 */
+.confirm-actions .reset-btn.is-danger {
+	border-color: var(--jsg-indigo);
+	background: var(--jsg-indigo);
+	color: var(--jsg-on-indigo);
+}
+.confirm-actions .reset-btn.is-danger:hover {
+	filter: brightness(1.15);
+	border-color: var(--jsg-indigo);
+	background: var(--jsg-indigo);
+	color: var(--jsg-on-indigo);
+}
+
+/* 사용 방법 페이지: 기능 하나에 짧은 글, 그 아래 화면 한 판 (모든 폭에서 세로 배치).
+   바뀌는 기능은 전 → 후 두 캡처로 보여 준다. PC·모바일 캡처는 <picture>로 나눈다 */
+.howto-feature {
+	display: grid;
+	gap: var(--space-5);
+	margin-block: var(--space-10);
+}
+/* 섹션은 not-content라 본문 스타일이 빠진다. 간격은 gap으로만 준다 */
+.howto-feature * {
+	margin: 0;
+}
+.howto-copy {
+	display: grid;
+	gap: var(--space-2);
+}
+.howto-step {
+	font-size: var(--sl-text-sm);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--jsg-muted);
+}
+/* 본문 h2의 margin-top(.sl-markdown-content h2)을 이긴다 */
+.howto-copy h2 {
+	margin: 0;
+	font-size: var(--sl-text-2xl);
+	font-weight: 600;
+	line-height: var(--leading-tight);
+}
+.howto-copy p:not(.howto-step) {
+	line-height: var(--leading-body);
+	color: var(--sl-color-gray-2);
+}
+/* 이미지는 '페이지 일부 + 떠 있는 카드' 합성본(배경 투명, 그림자·둥근 모서리 포함). 회색 상자는 여기서 그리고 넘치는 곳을 자른다 */
+.howto-visual {
+	overflow: hidden;
+	border-radius: var(--radius-2xl);
+	background: var(--sl-color-gray-6);
+}
+.howto-visual img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+@media (min-width: 50rem) {
+	.howto-feature {
+		gap: var(--space-6);
+	}
+}
+
+/* 소제목에 마우스를 올리면 나오는 링크 아이콘(앵커 링크)은 쓰지 않는다 */
+.sl-anchor-link {
+	display: none;
+}
+
+/* 제목 영역과 본문 사이 구분선은 쓰지 않고, 제목·확인일·안내 바로 아래에 본문이 이어지게 한다 */
+.content-panel + .content-panel {
+	border-top: 0;
+	padding-top: 0;
+}
+.content-panel:first-of-type {
+	padding-bottom: var(--space-2);
+}
+:root:has(.task-page) .content-panel + .content-panel {
+	padding-top: var(--space-3);
+}
+
+/* 푸터: 모든 페이지 맨 아래. 화면 끝까지 회색 띠(box-shadow + clip-path로 본문 폭 밖까지 채우고 아래로도 이어 탭바 뒤까지 덮는다).
+   본문과 48 띄운다. 고지·링크는 같은 묶음이라 8, 서비스 이름은 한 단계 더 띄운다 */
+.site-footer {
+	display: grid;
+	gap: var(--space-2);
+	margin-block: var(--space-12) calc(var(--space-6) * -1); /* 아래 -24는 본문 칸의 아래 여백을 지워 위아래 여백을 같게 한다 */
+	/* 모바일: 아래는 탭바(56)만큼 더 채워 글자와 탭바 사이가 위쪽 여백(40)과 같다 */
+	padding-block: var(--space-10) calc(var(--space-10) + 56px + env(safe-area-inset-bottom));
+	background: var(--sl-color-gray-6);
+	box-shadow: 0 0 0 100vmax var(--sl-color-gray-6);
+	clip-path: inset(0 -100vmax -100vmax);
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+}
+@media (min-width: 50rem) {
+	.site-footer {
+		padding-bottom: var(--space-10);
+	}
+}
+/* Starlight가 main 아래에 주는 여백(3vh)도 지워 푸터가 바닥에 닿게 한다 */
+main:has(> .content-panel .site-footer) {
+	padding-bottom: 0;
+}
+.site-footer p {
+	margin: 0;
+}
+.site-footer-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-2) var(--space-4);
+}
+.site-footer-link {
+	width: fit-content;
+	color: var(--sl-color-gray-2);
+	text-underline-offset: 0.2em;
+}
+.site-footer-link:hover {
+	color: var(--sl-color-text-accent);
+}
+.header-theme label {
+	--sl-select-width: 9em !important; /* 인라인 6.25em은 '라이트 테마'가 잘린다 */
+}
+@media (min-width: 50rem) {
+	.header-theme {
+		display: none;
+	}
+}
+.site-footer-copy {
+	margin-top: var(--space-4);
+}
+
+/* 글 사이 간격의 위계 (맨 끝에 두어 위의 일반 규칙을 이긴다).
+   가까울수록 한 묶음: 제목과 바로 아래 내용 8~12 / 같은 묶음의 문단·목록 16 / 소제목 앞(묶음이 바뀌는 곳) 32~64 */
+.sl-markdown-content:not(.task-body) .sl-heading-wrapper.level-h2 {
+	margin-top: var(--space-16);
+}
+.sl-markdown-content:not(.task-body) .sl-heading-wrapper.level-h3 {
+	margin-top: var(--space-8);
+}
+.sl-markdown-content .sl-heading-wrapper > :is(h2, h3) {
+	margin-top: 0;
+}
+/* 소제목 바로 아래 첫 내용은 붙여서 그 제목의 내용임을 보인다 (표·상자 24, 문단 16보다 가깝게) */
+.sl-markdown-content > .sl-heading-wrapper + * {
+	margin-top: var(--space-3);
+}
+/* 할 일 본문(자세히 보기): 문단은 16, 소제목 앞은 32, 소제목과 아래 내용은 8 */
+.task-body > * + * {
+	margin-top: var(--space-4);
+}
+/* Starlight 소제목 여백(1.5em)보다 앞서도록 선택자를 한 단계 높였다 */
+.sl-markdown-content.task-body > :is(h2, h3) {
+	margin-top: var(--space-8);
+}
+.task-body > :is(h2, h3) + * {
+	margin-top: var(--space-2);
 }

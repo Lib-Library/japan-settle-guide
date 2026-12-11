@@ -1,0 +1,222 @@
+---
+// 시기별 할 일 (홈 `/`). 시기마다 탭이 있고 고른 시기의 할 일만 한 줄씩 보인다 (도장 칸 + 제목 + 기한 문장).
+// 탭은 주소 #시기id 로 기억한다. 줄마다 id="t-할일id"가 있어 할 일 페이지에서 돌아올 때 그 시기·그 줄로 온다.
+// 시기 설명 글은 src/content/phase-intro/시기id.mdx 에 있다. 노드는 빌드 때 모두 그리고,
+// 탭 전환·도장·지금 할 일·지남 표시는 브라우저에서 칠한다 (src/scripts/rally.ts). 계산 규칙: src/lib/rally.ts (검사: scripts/check-rally.mjs)
+import ArrivalInput from './ArrivalInput.astro';
+import StampMark from './StampMark.astro';
+import VerifyText from './VerifyText.astro';
+import { buildRally } from '../lib/rally';
+import { getRallyTasks, toJson } from '../lib/rally-tasks';
+import { formatDate, isStale } from '../lib/taxonomy';
+import { ARRIVAL_ENABLED } from '../lib/features';
+
+const tasks = await getRallyTasks();
+const { lastVerified } = Astro.locals.starlightRoute.entry.data;
+const all = buildRally(tasks);
+const phases = all.filter((p) => p.tasks.length > 0);
+const intros = import.meta.glob('../content/phase-intro/*.mdx', { eager: true }) as Record<string, { default: any }>;
+---
+
+<div class="rally not-content" data-rally data-full>
+	<div class="rally-top">
+		<span class="rally-count">
+			<StampMark size="sm" label="" />
+			완료한 일 <b data-rally-done>0</b>
+			<span class="rally-count-total">/ {tasks.filter((t) => !t.optional).length}</span>
+			{
+				tasks.some((t) => t.optional) && (
+					<span class="rally-count-opt">
+						선택 <b data-rally-opt-done>0</b> / {tasks.filter((t) => t.optional).length}
+					</span>
+				)
+			}
+		</span>
+		<span class="rally-top-actions">
+			{ARRIVAL_ENABLED && <button type="button" class="rally-ics" data-rally-ics hidden>캘린더에 추가</button>}
+		</span>
+	</div>
+	<div class="rally-body">
+		<div class="rally-main">
+			<div class="rally-tabs" role="tablist" aria-label="시기">
+				{
+					phases.map((p, i) => (
+						<button
+							type="button"
+							role="tab"
+							class="rally-tab"
+							id={`tab-${p.id}`}
+							aria-controls={`panel-${p.id}`}
+							aria-selected={i === 0 ? 'true' : 'false'}
+							tabindex={i === 0 ? 0 : -1}
+							data-rally-tab={p.id}
+						>
+							<span class="rally-tab-label">{p.label}</span>
+							<span class="rally-tab-bar" aria-hidden="true">
+								<span class="rally-tab-fill" data-rally-tab-fill />
+							</span>
+							<span class="rally-tab-count" data-rally-tab-count>
+								0 / {p.tasks.filter((t) => !t.optional).length}
+							</span>
+						</button>
+					))
+				}
+			</div>
+			<noscript>
+				<style>
+					.rally-tabs {
+						display: none;
+					}
+					.rally-phase[hidden] {
+						display: grid !important;
+					}
+				</style>
+			</noscript>
+			<div class="rally-map">
+				{
+					phases.map((p, pi) => {
+						const Intro = intros[`../content/phase-intro/${p.id}.mdx`]?.default;
+						return (
+							<section class="rally-phase" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} data-rally-phase={p.id} hidden={pi > 0}>
+								<h2 class="rally-phase-title">{p.tagline}</h2>
+								{Intro && (
+									<details class="rally-guide rally-guide-main">
+										<summary>이 시기에 알아 둘 점</summary>
+										<div class="sl-markdown-content">
+											<Intro />
+										</div>
+									</details>
+								)}
+								{p.steps.map((s) => (
+									<Fragment>
+										<p class="rally-step">{s.label}</p>
+										<ol class="rally-nodes">
+											{s.tasks.map((t) => {
+												// 번호는 필수 항목끼리만 센다 (선택 항목은 번호 없이 '선택')
+												const n = t.optional ? 0 : p.tasks.filter((x) => !x.optional).indexOf(t) + 1;
+												return (
+													<li id={`t-${t.id}`} class="rally-node" data-rally-node={t.id} data-state="todo" data-optional={t.optional ? '' : undefined}>
+														<a class="rally-node-link" href={`/tasks/${t.id}/`}>
+															<span class="rally-dot" aria-hidden="true">
+																<span class="rally-dot-num">{t.optional ? '선택' : n}</span>
+																<StampMark size="md" label="" tilt={n % 2 ? -8 : 6} />
+																<svg class="rally-dot-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+																	<path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+																</svg>
+															</span>
+															<span class="rally-node-text">
+																<span class="rally-node-title">
+																	<span class="sr-only">{t.optional ? '선택 항목' : `${n}번째 할 일`}, </span>
+																	{t.title}
+																	<span class="sr-only">, <span data-rally-state>미완료</span></span>
+																</span>
+																<span class="rally-node-when" data-rally-when hidden />
+																<span class="rally-node-doneon" data-rally-doneon hidden />
+																	<span class="rally-node-deadline">
+																	<VerifyText text={t.deadline ?? ''} />
+																</span>
+																<span class="rally-late" data-rally-late hidden />
+															</span>
+														</a>
+													</li>
+												);
+											})}
+										</ol>
+									</Fragment>
+								))}
+								<div class="rally-goal" data-rally-goal={p.id}>
+									<span class="rally-goal-empty">
+										완료
+										<br />
+										도장
+									</span>
+									<StampMark size="sm" label={`${p.label} 완주`} />
+									<p class="rally-goal-text rally-goal-todo">
+										{p.label} 할 일을 모두 마치면 도장이 찍힙니다.
+											<br />
+											선택 항목은 제외합니다.
+									</p>
+									<p class="rally-goal-text rally-goal-done">
+										{p.label} 할 일을 모두 마쳤습니다.
+										<span class="rally-goal-opt" data-rally-goal-opt hidden />
+									</p>
+								</div>
+							</section>
+						);
+					})
+				}
+			</div>
+		</div>
+		<aside class="rally-side" aria-label="지금 할 일 요약">
+			<section class="rally-card" data-rally-card>
+				<div class="rally-now" data-rally-now hidden>
+					<p class="rally-bubble-meta">
+						<span class="rally-card-label">지금 할 일</span>
+						<span class="rally-bubble-d" data-b-d />
+					</p>
+					<p class="rally-bubble-title" data-b-title />
+					<p class="rally-bubble-term" data-b-term hidden />
+					<span class="due-badge" data-b-badge hidden />
+					<a class="rally-btn" data-b-link href="/">
+						할 일 보기
+					</a>
+				</div>
+				{/* 선택이 아닌 할 일을 모두 끝내면 지금 할 일 카드 자리에 완료 안내를 보인다 */}
+				<div class="rally-now" data-rally-finish hidden>
+					<p class="rally-card-label">완료</p>
+					<p class="rally-bubble-title">모든 할 일을 마쳤습니다</p>
+					<p data-rally-finish-opt hidden></p>
+					<a class="rally-btn" data-rally-finish-link href="/" hidden>
+						남은 선택 항목 보기
+					</a>
+				</div>
+				{ARRIVAL_ENABLED && <ArrivalInput id="arrival-home" showCta={false} />}
+			</section>
+			{/* 넓은 화면: 시기 안내는 오른쪽 칸에 둔다(탭 따라 바뀜). 좁은 화면은 목록 안의 것을 쓴다 */}
+			{phases.map((p, pi) => {
+				const Intro = intros[`../content/phase-intro/${p.id}.mdx`]?.default;
+				return (
+					Intro && (
+						<details class="rally-guide rally-guide-side" open data-rally-phase={p.id} hidden={pi > 0}>
+							<summary>이 시기에 알아 둘 점</summary>
+							<div class="sl-markdown-content">
+								<Intro />
+							</div>
+						</details>
+					)
+				);
+			})}
+		</aside>
+	</div>
+	<div class="rally-foot">
+		<button type="button" class="reset-btn" data-progress-reset>진행 상황 초기화</button>
+		<dialog class="confirm-dialog" aria-labelledby="reset-confirm-title" data-reset-confirm>
+			<button type="button" class="confirm-close" data-reset-cancel aria-label="닫기">
+				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+			</button>
+			<h2 class="confirm-title" id="reset-confirm-title">도장 기록을 모두 지울까요?</h2>
+			<p class="confirm-text">완료한 할 일 기록이 모두 지워집니다. 지운 뒤에는 되돌릴 수 없습니다.{ARRIVAL_ENABLED && ' 입국일은 그대로 남습니다.'}</p>
+			<div class="confirm-actions">
+				<button type="button" class="reset-btn" data-reset-cancel autofocus>취소</button>
+				<button type="button" class="reset-btn is-danger" data-reset-yes>초기화</button>
+			</div>
+		</dialog>
+		<p class="task-hint">{ARRIVAL_ENABLED ? '입국일과 완료한 일은' : '완료한 일은'} 지금 쓰는 브라우저에만 저장됩니다. 다른 기기에서는 보이지 않습니다.</p>
+		{lastVerified && (
+			<p class:list={['page-verified', { 'is-stale': isStale(lastVerified) }]}>
+				최종 확인일: <time datetime={lastVerified.toISOString().slice(0, 10)}>{formatDate(lastVerified)}</time>
+				{isStale(lastVerified) && <span> · 확인한 지 6개월이 지났습니다. 바뀐 내용이 있을 수 있습니다.</span>}
+			</p>
+		)}
+	</div>
+	<script type="application/json" data-rally-data set:html={toJson(tasks)} />
+</div>
+
+<script>
+	import { initArrival } from '../scripts/arrival';
+	import { initChecklist } from '../scripts/checklist';
+	import { initRally } from '../scripts/rally';
+	initChecklist();
+	initArrival();
+	initRally();
+</script>

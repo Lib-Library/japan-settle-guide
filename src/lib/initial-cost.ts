@@ -10,8 +10,8 @@ export const EXTRAS = [
 
 export const PRESETS = {
 	std: { label: '도쿄 일반', shiki: 1, rei: 1, fee: 1.1, guar: 0.5, next: true, extras: ['fire', 'key'] },
-	zero: { label: '시키레이 제로', shiki: 0, rei: 0, fee: 1.1, guar: 1, next: true, extras: ['fire', 'key'] },
-	// UR 공식 안내: 입주 때 내는 돈은 시키킨(2개월분)과 일할 집세·공익비뿐
+	zero: { label: '보증금·사례금 없음', shiki: 0, rei: 0, fee: 1.1, guar: 1, next: true, extras: ['fire', 'key'] },
+	// UR 공식 안내: 입주 때 내는 돈은 보증금(2개월분)과 입주 달 집세·공익비뿐
 	ur: { label: 'UR 임대', shiki: 2, rei: 0, fee: 0, guar: 0, next: false, extras: [] },
 } as const;
 
@@ -44,22 +44,22 @@ export function calcCost(s: CostInput) {
 	const valid = d !== null && !Number.isNaN(d.getTime());
 
 	let prorate = 0;
-	let prorateLabel = '이번 달 일할 집세';
+	let prorateLabel = '이번 달 집세 (입주일부터)';
 	let prorateNote = '';
 	if (valid) {
 		const inMonth = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
 		const days = inMonth - d.getDate() + 1;
 		prorate = Math.floor((base * days) / inMonth);
-		prorateLabel = `${d.getMonth() + 1}월 일할 집세`;
+		prorateLabel = `${d.getMonth() + 1}월 집세 (입주일부터)`;
 		prorateNote = days === inMonth ? '1일 입주, 한 달 전체' : `${days}일 / ${inMonth}일 · 관리비 포함`;
 	}
 
 	const items: CostItem[] = [
-		{ label: '시키킨', note: `${s.shiki}개월분`, amount: s.rent * s.shiki, keep: true },
-		{ label: '레이킨', note: `${s.rei}개월분`, amount: s.rent * s.rei },
+		{ label: '보증금', note: `${s.shiki}개월분`, amount: s.rent * s.shiki, keep: true },
+		{ label: '사례금', note: `${s.rei}개월분`, amount: s.rent * s.rei },
 		{ label: '중개수수료', note: s.fee ? `${s.fee}개월분 (부가세 포함)` : '없음', amount: share(s.rent, s.fee) },
 		{
-			label: '보증회사 보증료',
+			label: '보증회사 이용료',
 			note: s.guar ? `${Math.round(s.guar * 100)}% × (집세+관리비)` : '연대보증인 등',
 			amount: share(base, s.guar),
 		},

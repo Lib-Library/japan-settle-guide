@@ -1,0 +1,40 @@
+---
+// 찾아보기(/topics/): 주제 카드(계산기 제외, sidebar.order 순서) + 도구·용어집·소개.
+import { getCollection } from 'astro:content';
+import TopicIcon from './TopicIcon.astro';
+import { topicOf, type TopicId } from '../lib/taxonomy';
+
+const tasks = await getCollection('tasks');
+const topics = (await getCollection('docs', ({ id }) => id.startsWith('topics/') && id !== 'topics/initial-cost-calculator'))
+	.sort((a, b) => (a.data.sidebar.order ?? 99) - (b.data.sidebar.order ?? 99))
+	.map((d) => {
+		const id = d.id.slice('topics/'.length) as TopicId;
+		return { id, label: topicOf(id)?.label ?? d.data.title, count: tasks.filter((t) => t.data.topic === id).length };
+	});
+---
+
+<div class="home not-content">
+	<section aria-label="주제">
+		<div class="home-tools">
+			{
+				topics.map((t) => (
+					<a class="home-card home-tool home-topic" href={`/topics/${t.id}/`}>
+						<TopicIcon topic={t.id} />
+						<span>{t.label}</span>
+						{t.count > 0 && <span class="home-topic-count">할 일 {t.count}개</span>}
+					</a>
+				))
+			}
+		</div>
+	</section>
+
+	<section aria-labelledby="guide-tools-title">
+		<h2 id="guide-tools-title" class="home-card-title">도구</h2>
+		<div class="home-tools">
+			<a class="home-card home-tool" href="/topics/initial-cost-calculator/">
+				<TopicIcon topic="calculator" />
+				집 초기비용 계산기
+			</a>
+		</div>
+	</section>
+</div>

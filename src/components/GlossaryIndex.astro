@@ -1,0 +1,78 @@
+---
+// 용어집 첫 페이지의 카테고리 목록: 주제 이름·용어 개수·대표 원어 3개. 누르면 /glossary/<주제>/.
+import { glossaryTopics } from '../lib/glossary';
+
+const sections = await glossaryTopics();
+// 필터용 데이터: 원어·독음·뜻과 속한 분야
+const data = sections.flatMap(({ topic, terms }) =>
+	terms.map((x) => ({ ja: x.id, r: x.data.r, m: x.data.meaning, t: topic.id, tl: topic.label })),
+);
+---
+
+<div class="glossary-filter not-content">
+	<label class="sr-only" for="glossary-q">용어 검색</label>
+	<input id="glossary-q" class="glossary-q" type="search" placeholder="용어 검색" autocomplete="off" data-glossary-q />
+	<p class="glossary-hint" data-glossary-hint role="status" aria-live="polite" hidden></p>
+	<ul class="glossary-grid" data-glossary-results hidden></ul>
+</div>
+<script type="application/json" data-glossary-data set:html={JSON.stringify(data).replace(/</g, '<')} />
+
+<ul class="glossary-grid not-content" data-glossary-topics>
+	{
+		sections.map(({ topic, terms }) => (
+			<li>
+				<a class="home-card glossary-topic-card" href={`/glossary/${topic.id}/`}>
+					<span class="glossary-topic-name">
+						{topic.label} <span class="home-topic-count">{terms.length}개</span>
+					</span>
+					<span class="glossary-topic-sample" lang="ja">
+						{/* 용어 안에서는 줄을 바꾸지 않고 용어 사이에서만 */}
+						{terms.slice(0, 3).map((x, i) => (
+							<>
+								{i > 0 && '・'}
+								<span class="glossary-topic-term">{x.id}</span>
+							</>
+						))}
+					</span>
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<script>
+	// 용어 필터: 원어·독음·뜻 어디든 포함되면 보인다 (띄어쓰기·대소문자 무시). 비우면 분야 목록으로 돌아간다
+	const q = document.querySelector<HTMLInputElement>('[data-glossary-q]');
+	const results = document.querySelector<HTMLElement>('[data-glossary-results]');
+	const hint = document.querySelector<HTMLElement>('[data-glossary-hint]');
+	const topics = document.querySelector<HTMLElement>('[data-glossary-topics]');
+	const raw = document.querySelector('[data-glossary-data]')?.textContent;
+	if (q && results && hint && topics && raw) {
+		const data = JSON.parse(raw) as { ja: string; r: string; m: string; t: string; tl: string }[];
+		const norm = (s: string) => s.normalize('NFC').toLowerCase().replace(/\s+/g, '');
+		const index = data.map((d) => ({ d, key: norm(`${d.ja}${d.r}${d.m}`) }));
+		const el = (tag: string, cls: string, text: string) => Object.assign(document.createElement(tag), { className: cls, textContent: text });
+		const run = () => {
+			const k = norm(q.value);
+			results.hidden = hint.hidden = !k;
+			topics.hidden = Boolean(k);
+			if (!k) return;
+			const hit = index.filter((x) => x.key.includes(k)).map((x) => x.d);
+			hint.textContent = hit.length ? `${hit.length}개` : '검색 결과가 없습니다. 다른 단어로 검색해 보세요.';
+			results.replaceChildren(
+				...hit.map((d) => {
+					const li = el('li', 'home-card glossary-card', '');
+					const ja = el('p', 'glossary-ja', d.ja);
+					ja.lang = 'ja';
+					const a = el('a', '', `${d.tl} 보기 →`);
+					a.href = `/glossary/${d.t}/`;
+					const more = el('p', 'glossary-meaning', '');
+					more.append(a);
+					li.append(ja, el('p', 'glossary-reading', d.r), el('p', 'glossary-meaning', d.m), more);
+					return li;
+				}),
+			);
+		};
+		q.addEventListener('input', run);
+	}
+</script>

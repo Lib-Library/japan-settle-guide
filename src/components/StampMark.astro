@@ -1,0 +1,25 @@
+---
+// 도장(済) 하나. 지도 노드·할 일·진행 현황·도장 대화상자가 같이 쓴다.
+// 사용법: <StampMark size="md" label="" />(장식) · <StampMark size="lg" sub="" date="" label="도장" />(대화상자에서 글자를 채움)
+interface Props {
+	size?: 'xs' | 'sm' | 'md' | 'lg';
+	char?: string;
+	sub?: string;
+	date?: string;
+	tilt?: number;
+	label?: string;
+}
+const { size = 'md', char = '済', sub, date, tilt = -8, label = '완료' } = Astro.props;
+---
+
+<span
+	class={`stamp stamp-${size}`}
+	style={`--tilt:${tilt}deg`}
+	role={label ? 'img' : undefined}
+	aria-label={label || undefined}
+	aria-hidden={label ? undefined : 'true'}
+>
+	<span class="stamp-char" lang="ja" aria-hidden="true">{char}</span>
+	{sub !== undefined && <span class="stamp-sub" lang="ja" aria-hidden="true" data-stamp-sub>{sub}</span>}
+	{date !== undefined && <span class="stamp-date" aria-hidden="true" data-stamp-date>{date}</span>}
+</span>

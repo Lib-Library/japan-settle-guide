@@ -1,0 +1,56 @@
+---
+// 할 일 개별 페이지 위쪽의 "내 마감일" 띠. 입국일이 없으면 입력칸을 보여 준다.
+// 날짜를 만들 수 없는 항목(귀국 시기 등)은 그리지 않는다. 완료는 아래 도장 버튼이 맡는다.
+import type { CollectionEntry } from 'astro:content';
+import ArrivalInput from './ArrivalInput.astro';
+import { ARRIVAL_ENABLED } from '../lib/features';
+
+interface Props {
+	task: CollectionEntry<'tasks'>;
+}
+const { task } = Astro.props;
+const { phase, due, deadline, title } = task.data;
+// 정해진 기한이 있는 일만 띠를 그린다 (근거 없는 권장 날짜는 보여 주지 않는다)
+const datable = ARRIVAL_ENABLED && Boolean(due) && due!.kind !== 'none';
+---
+
+{
+	datable && (
+		<section
+			class="my-due not-content"
+			data-my-due
+			data-id={task.id}
+			data-title={title}
+			data-phase={phase}
+			data-due={due ? JSON.stringify(due) : ''}
+			data-deadline={deadline}
+			aria-label="내 마감일"
+		>
+			<div data-my-due-result hidden>
+				<p class="my-due-line">
+					<span class="my-due-d" data-my-due-d />
+					<strong data-my-due-text tabindex="-1" />
+					<span class="due-badge" data-my-due-badge hidden />
+				</p>
+				<p class="my-due-basis" data-my-due-basis />
+				<div class="my-due-links">
+					<button type="button" class="arrival-link" data-ics-one>
+						캘린더에 추가
+					</button>
+				</div>
+			</div>
+			<div data-my-due-empty>
+				<h2 id="my-due-title" class="my-due-title">
+					내 마감일
+				</h2>
+				<ArrivalInput id="arrival-task" />
+			</div>
+		</section>
+	)
+}
+
+<script>
+	import { initMyDue } from '../scripts/my-due';
+	const box = document.querySelector<HTMLElement>('[data-my-due]');
+	if (box) initMyDue(box);
+</script>

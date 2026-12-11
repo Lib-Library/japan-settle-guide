@@ -1,5 +1,7 @@
 ---
 title: 우리 동네 쓰레기 배출 규칙 확인하기
+short: 쓰레기 규칙
+summary: "쓰레기를 내놓는 요일, 시간, 장소와 분리 방법은 시·구·정·촌마다 다릅니다. 첫 쓰레기를 내놓기 전에 확인하세요."
 term: { ja: ごみの分別, reading: 고미노 분베쓰 }
 phase: arrival-2w
 topic: living

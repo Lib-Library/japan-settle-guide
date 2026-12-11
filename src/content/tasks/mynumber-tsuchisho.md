@@ -1,5 +1,7 @@
 ---
 title: 마이넘버 통지서 받고 회사에 알리기
+short: 마이넘버 통지서
+summary: "전입신고 약 2~3주 뒤 우편으로 옵니다. 받으면 바로 회사에 번호를 알리세요. 통지서는 신분증으로 쓸 수 없습니다."
 term: { ja: 個人番号通知書, reading: 고진방고 쓰치쇼 }
 phase: first-3m
 topic: registration

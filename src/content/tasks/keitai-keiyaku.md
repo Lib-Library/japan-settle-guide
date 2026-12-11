@@ -1,5 +1,7 @@
 ---
 title: 휴대폰 개통하기
+short: 휴대폰 개통
+summary: "재류카드로 계약하니 주소가 적힌 전입신고 뒤에 가세요. 신용카드가 있으면 휴대폰을 먼저 개통하고 그 번호로 계좌를 엽니다."
 term: { ja: 携帯電話, reading: 게이타이 덴와 }
 phase: arrival-2w
 topic: living

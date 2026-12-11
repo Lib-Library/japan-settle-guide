@@ -1,0 +1,47 @@
+---
+// 용어집 카드: 한 주제의 카드 격자(원어·독음·뜻·관련 할 일). 카테고리 페이지(src/pages/glossary/[topic].astro)에서 쓴다.
+import { getEntry } from 'astro:content';
+import type { Term } from '../lib/glossary';
+
+interface Props {
+	terms: Term[];
+}
+const { terms } = Astro.props;
+
+const cards = await Promise.all(
+	terms.map(async (x) => ({
+		...x,
+		tasks: await Promise.all(
+			x.data.tasks.map(async (ref) => {
+				// 없는 할 일은 Astro가 경고만 하고 넘어가므로 여기서 빌드를 멈춘다
+				const task = await getEntry(ref);
+				if (!task) throw new Error(`용어집 ${x.id}: 없는 할 일 ${ref.id}`);
+				return task;
+			}),
+		),
+	})),
+);
+---
+
+<ul class="glossary-grid not-content">
+	{
+		cards.map((x) => (
+			<li class="home-card glossary-card">
+				<p class="glossary-ja" lang="ja">
+					{x.id}
+				</p>
+				<p class="glossary-reading">{x.data.r}</p>
+				<p class="glossary-meaning">{x.data.meaning}</p>
+				{x.tasks.length > 0 && (
+					<ul class="glossary-tasks">
+						{x.tasks.map((k) => (
+							<li>
+								<a href={`/tasks/${k.id}/`}>→ {k.data.title}</a>
+							</li>
+						))}
+					</ul>
+				)}
+			</li>
+		))
+	}
+</ul>
