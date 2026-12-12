@@ -29,5 +29,5 @@ lastVerified: 2026-11-08
 
 제도가 바뀌었거나 틀린 내용, 열리지 않는 링크를 발견하면 알려 주세요. 근거가 되는 공식 안내 페이지 주소를 함께 적어 주시면 더 빨리 고칠 수 있습니다.
 
-- **누구나 (계정 불필요)**: [오류 제보하기 (구글 폼)](https://forms.gle/pa8brvejKJhNQ1WH8)
+- **누구나 (계정 불필요)**: [오류 제보하기 (구글 폼)](https://forms.gle/tk7uq1ihAwM7a1AK7)
 - **GitHub 계정이 있다면**: [오류 제보하기 (GitHub Issue)](https://github.com/Lib-Library/japan-settle-guide/issues/new?template=error-report.yml)
