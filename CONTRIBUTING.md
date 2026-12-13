@@ -98,6 +98,27 @@ npm run check      # [확인 필요] 목록, 오래된 페이지 리포트
 npm run build      # 배포 전 최종 확인 (양식 오류가 있으면 여기서 실패)
 ```
 
+## 브랜치 이름과 작업 순서
+
+- **기준 브랜치는 `renewal`입니다.** 모든 작업은 `renewal`에서 새 브랜치를 만들고, 끝나면 `renewal`로 Pull Request를 보냅니다. `main`에는 직접 올리지 않습니다.
+- **작업 브랜치 이름은 `renewal/이름-작업내용`입니다.** 이름은 성(`park`, `ahn`)을 씁니다. 작업내용은 영문 소문자와 하이픈으로 2~4단어만 씁니다.
+  - 예: `renewal/park-content-task-deadline`, `renewal/ahn-style-stamp-button`
+- 한 작업에 브랜치 하나를 씁니다. 여러 작업을 한 브랜치에 계속 쌓지 않습니다.
+
+```bash
+git fetch origin
+git checkout -b renewal/park-작업내용 origin/renewal
+# 수정 후
+npm run build && npm run check
+git push -u origin renewal/park-작업내용
+```
+
+1. `renewal/이름-작업내용` 브랜치에서 수정하고 `npm run build`, `npm run check`를 통과시킵니다.
+2. 푸시한 뒤 GitHub에서 대상 브랜치를 `renewal`로 하고 Pull Request를 엽니다.
+3. 상대가 내용을 확인한 뒤 Merge합니다.
+4. Merge한 브랜치는 지웁니다. 다음 작업 전에는 `git fetch origin`으로 `renewal`을 최신으로 받습니다.
+5. 같은 파일(예: `src/content/tasks/` 안의 같은 항목)을 두 사람이 고치면 먼저 상대와 이야기합니다.
+
 ## 배포
 
 완전 정적 사이트이므로 Cloudflare Pages와 Vercel 모두 다음 설정으로 배포할 수 있습니다.
