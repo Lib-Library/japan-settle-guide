@@ -100,24 +100,26 @@ npm run build      # 배포 전 최종 확인 (양식 오류가 있으면 여기
 
 ## 브랜치 이름과 작업 순서
 
-- **기준 브랜치는 `renewal`입니다.** 모든 작업은 `renewal`에서 새 브랜치를 만들고, 끝나면 `renewal`로 Pull Request를 보냅니다. `main`에는 직접 올리지 않습니다.
-- **작업 브랜치 이름은 `renewal/이름-작업내용`입니다.** 이름은 성(`park`, `ahn`)을 씁니다. 작업내용은 영문 소문자와 하이픈으로 2~4단어만 씁니다.
-  - 예: `renewal/park-content-task-deadline`, `renewal/ahn-style-stamp-button`
-- 한 작업에 브랜치 하나를 씁니다. 여러 작업을 한 브랜치에 계속 쌓지 않습니다.
+- **기준 브랜치는 `renewal`입니다.** `main`에는 직접 올리지 않습니다. 수정은 개인 브랜치에서 하고, `renewal`로 Pull Request를 보내 합칩니다.
+- **개인 브랜치 이름은 `renewal_이름`입니다.** 이름은 성을 씁니다. 현재 예시는 `renewal_park`와 `renewal_ahn`입니다.
+- 개인 브랜치는 한 사람이 계속 씁니다. 작업마다 새 브랜치를 만들지 않습니다.
 
 ```bash
 git fetch origin
-git checkout -b renewal/park-작업내용 origin/renewal
+git checkout renewal_park        # 처음 한 번은 git checkout -b renewal_park origin/renewal
+git merge origin/renewal        # 작업 시작 전에 기준 브랜치를 가져옵니다
 # 수정 후
 npm run build && npm run check
-git push -u origin renewal/park-작업내용
+git push origin renewal_park
 ```
 
-1. `renewal/이름-작업내용` 브랜치에서 수정하고 `npm run build`, `npm run check`를 통과시킵니다.
-2. 푸시한 뒤 GitHub에서 대상 브랜치를 `renewal`로 하고 Pull Request를 엽니다.
-3. 상대가 내용을 확인한 뒤 Merge합니다.
-4. Merge한 브랜치는 지웁니다. 다음 작업 전에는 `git fetch origin`으로 `renewal`을 최신으로 받습니다.
-5. 같은 파일(예: `src/content/tasks/` 안의 같은 항목)을 두 사람이 고치면 먼저 상대와 이야기합니다.
+1. 작업 시작 전에 `renewal`의 최신 내용을 내 브랜치로 가져옵니다 (`git merge origin/renewal`).
+2. 개인 브랜치에서 수정하고 `npm run build`, `npm run check`를 통과시킵니다.
+3. 푸시한 뒤 GitHub에서 대상 브랜치를 `renewal`로 하고 Pull Request를 엽니다.
+4. 상대가 내용을 확인한 뒤 Merge합니다.
+5. Merge 후에는 다시 `git fetch origin`과 `git merge origin/renewal`로 내 브랜치를 맞춥니다.
+6. 같은 파일(예: `src/content/tasks/` 안의 같은 항목)을 두 사람이 고치면 먼저 상대와 이야기합니다.
+7. 한 번에 올리는 변경은 작게 나눕니다. 한 PR은 한 가지 목적만 다룹니다.
 
 ## 배포
 
