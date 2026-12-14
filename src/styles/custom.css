@@ -140,6 +140,10 @@ h1 {
 :root:not([data-has-sidebar]) {
 	--sl-content-width: 47rem;
 }
+/* Starlight는 72rem 이상에서만 본문을 가운데 둔다: 태블릿(50~72rem)에서 왼쪽으로 쏠리지 않게 */
+:root:not([data-has-sidebar]) .sl-container {
+	margin-inline: auto;
+}
 /* 모바일: 화면 좌우 여백을 16px에서 20px로 (아래 시기 탭의 모바일 규칙과 같은 경계) */
 @media (max-width: 49.9375rem) {
 	:root {

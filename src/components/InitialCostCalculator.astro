@@ -416,7 +416,7 @@ const SEGMENTS = [
 			gone: yen(r.gone),
 			keepRatio: r.total ? r.keep / r.total : 0,
 			items: r.items.filter((it) => it.amount).map((it) => ({ label: it.label, amount: yen(it.amount) })),
-			footer: ['일본 정착 가이드', location.host],
+			footer: ['일본 이주 가이드', location.host],
 		});
 		const file = new File([png], FILE_NAME, { type: 'image/png' });
 		URL.revokeObjectURL(image.src);
