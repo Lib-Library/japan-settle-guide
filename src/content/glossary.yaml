@@ -25,6 +25,21 @@
   meaning: "재류카드. 중장기 체류자의 신분증, 항상 휴대"
   topic: pre-arrival
   tasks: [zairyu-card-kuko, tennyu-todoke]
+特定在留カード:
+  r: "도쿠테이 자이류 카도"
+  meaning: "특정재류카드. 재류카드와 마이넘버카드를 합친 카드(2026년 6월부터, 선택)"
+  topic: registration
+  tasks: [tennyu-todoke]
+在留期間更新:
+  r: "자이류 기칸 고신"
+  meaning: "재류기간 갱신. 2026년 10월부터 수수료가 허가 기간별로 달라짐"
+  topic: registration
+  tasks: []
+子ども・子育て支援金:
+  r: "고도모 고소다테 시엔킨"
+  meaning: "어린이·육아 지원금. 2026년 4월분부터 건강보험료와 함께 급여에서 공제"
+  topic: insurance-tax
+  tasks: [shakai-hoken-kanyu]
 携帯品・別送品申告書:
   r: "게이타이힌·벳소힌 신코쿠쇼"
   meaning: "휴대품·별송품 신고서. 이삿짐을 따로 보냈다면 입국 때 2통 제출"

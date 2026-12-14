@@ -19,12 +19,16 @@ sources:
     url: https://www.mhlw.go.jp/stf/newpage_08277.html
   - label: 전국건강보험협회(協会けんぽ) – 医療費の立替（療養費）
     url: https://www.kyoukaikenpo.or.jp/benefit/medical_expenses/001/index.html
-lastVerified: 2026-10-05
+  - label: 어린이가정청 – 子ども・子育て支援金制度について
+    url: https://www.cfa.go.jp/policies/kodomokosodateshienkinseido
+lastVerified: 2026-12-13
 ---
 
 법인 회사에 정규로 고용되면 **국적과 상관없이** 회사의 건강보험(健康保険)과 후생연금(厚生年金)에 가입합니다. 가입 신고는 회사가 하므로, 본인은 필요한 정보를 빨리 넘겨주고 가입이 됐는지 확인하면 됩니다. 보험료는 급여에서 자동으로 빠집니다.
 
 회사에서 건강보험에 가입하면 시·구·정·촌의 국민건강보험(国民健康保険, 고쿠민 겐코호켄)에는 따로 가입하지 않습니다.
+
+2026년 4월분 보험료(5월 급여)부터는 건강보험료와 함께 <strong>어린이·육아 지원금(子ども・子育て支援金, 고도모 고소다테 시엔킨)</strong>도 급여에서 공제됩니다. 2026년도 요율은 표준보수월액의 0.23%이고 회사와 절반씩 냅니다. 급여명세서에 처음 보는 공제 항목이 있어도 잘못된 것이 아닙니다.
 
 ## 병원에 갈 때 쓰는 것
 
