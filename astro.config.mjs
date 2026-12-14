@@ -11,6 +11,8 @@ const CF_BEACON_TOKEN = process.env.PUBLIC_CF_BEACON_TOKEN;
 // https://astro.build/config
 export default defineConfig({
 	site: SITE,
+	// 압축기가 min-width를 (width>=…)로 바꾸면 Safari 16.4 미만 아이패드가 화면 폭 규칙을 모두 무시한다
+	vite: { build: { cssTarget: 'safari15' } },
 	// 스탬프북·마감 일정·시기별 페이지는 홈(시기 탭)으로 합쳤다 (예전 링크·공유 주소용)
 	redirects: {
 		'/stamps/': '/',
