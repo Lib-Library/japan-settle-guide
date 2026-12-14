@@ -147,7 +147,7 @@ const ev = taskEvent(
 );
 assert.equal(ev.uid, 'tennyu-todoke@japan-settle-guide');
 assert.equal(ev.url, 'https://example.com/tasks/tennyu-todoke/');
-assert.equal(ev.title, '[일본 정착] 전입신고 하기 (주소 등록) 마감');
+assert.equal(ev.title, '[일본 이주] 전입신고 하기 (주소 등록) 마감');
 assert.ok(ev.description.startsWith('예상 날짜입니다'));
 const ics = buildIcs([ev], new Date(Date.UTC(2026, 10, 8, 3, 0, 0)));
 const unfolded = ics.replace(/\r\n /g, '');
@@ -156,7 +156,7 @@ assert.ok(ics.endsWith('END:VCALENDAR\r\n'));
 assert.ok(unfolded.includes('DTSTART;VALUE=DATE:20261215\r\n'));
 assert.ok(unfolded.includes('DTEND;VALUE=DATE:20261216\r\n'));
 assert.ok(unfolded.includes('DTSTAMP:20261108T030000Z\r\n'));
-assert.ok(unfolded.includes('SUMMARY:[일본 정착] 전입신고 하기 (주소 등록) 마감\r\n'));
+assert.ok(unfolded.includes('SUMMARY:[일본 이주] 전입신고 하기 (주소 등록) 마감\r\n'));
 assert.ok(unfolded.includes('DESCRIPTION:예상 날짜입니다 (입국일로 어림). 자세한 내용: https://example.com/tasks/tennyu-todoke/\r\n'));
 assert.ok(unfolded.includes('METHOD:PUBLISH\r\n'));
 // 쉼표·세미콜론은 이스케이프

@@ -63,7 +63,7 @@ export function taskEvent(task: { id: string; title: string }, item: PlanItem, o
 	return {
 		uid: `${task.id}@japan-settle-guide`,
 		date: item.date!,
-		title: `[일본 정착] ${task.title} 마감`,
+		title: `[일본 이주] ${task.title} 마감`,
 		description: `${note}자세한 내용: ${url}`,
 		url,
 	};
