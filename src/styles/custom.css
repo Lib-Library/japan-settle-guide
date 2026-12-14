@@ -2846,6 +2846,7 @@ body {
 }
 .rally-tab-fill {
 	display: block;
+	width: 0; /* 스크립트가 진행도를 넣기 전에는 빈 막대 (없으면 100%로 그려졌다 줄어든다) */
 	height: 100%;
 	background: var(--jsg-hanko);
 }
